@@ -36,7 +36,7 @@ func setup(_hud: Node, _data: Variant) -> void:
 		var esc := HBoxContainer.new()
 		esc.add_child(UIKit.keycap("Esc"))
 		head.add_child(esc)
-	v.add_child(head)
+	UIKit.top_of(v).add_child(head)
 	_tabs = TabContainer.new()
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(_tabs)
@@ -97,7 +97,7 @@ func _build_order_tab() -> void:
 	_fill_catalog()
 	# cart
 	var right := UIKit.panel(16, Color(0.045, 0.048, 0.055, 1.0))
-	right.custom_minimum_size.x = 420
+	right.custom_minimum_size.x = 360
 	root.add_child(right)
 	var rv := VBoxContainer.new()
 	right.add_child(rv)
@@ -170,9 +170,13 @@ func _fill_catalog() -> void:
 		h.add_child(thumb)
 		var nv := VBoxContainer.new()
 		nv.add_theme_constant_override("separation", 0)
-		nv.custom_minimum_size.x = 430
-		nv.add_child(UIKit.label(Catalog.display_name(sku), 16, UIKit.TEXT, UIKit.F_SEMI))
-		nv.add_child(UIKit.label("%s · %s" % [Catalog.category_name(p.category), tr("PC_SELLS_FOR") % UIKit.money(Game.price_of(sku))], 14, UIKit.DIM))
+		nv.custom_minimum_size.x = 330
+		var nl := UIKit.label(Catalog.display_name(sku), 16, UIKit.TEXT, UIKit.F_SEMI)
+		nl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		nv.add_child(nl)
+		var sl := UIKit.label("%s · %s" % [Catalog.category_name(p.category), tr("PC_SELLS_FOR") % UIKit.money(Game.price_of(sku))], 14, UIKit.DIM)
+		sl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		nv.add_child(sl)
 		h.add_child(nv)
 		h.add_child(_cell("×%d" % Catalog.per_box(sku), 90))
 		h.add_child(_cell(UIKit.money(Catalog.box_cost(sku)), 120))
@@ -193,7 +197,7 @@ func _cell(text: String, w: int) -> Label:
 func _row(cols: Array, header := false) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 14)
-	var widths := [62, 430, 90, 120, 110, 80]
+	var widths := [62, 330, 90, 120, 110, 80]
 	for i in cols.size():
 		var l := UIKit.caption(cols[i]) if header else UIKit.label(cols[i], 15)
 		l.custom_minimum_size.x = widths[i]

@@ -44,6 +44,17 @@ func _ready() -> void:
 	var pc: Node = world.store.find_child("OfficePC", true, false)
 	check(pc != null and pc.has_method("get_prompts"), "office computer in the storeroom")
 	check(world.director.register() == null, "no register before a counter is bought")
+	# the entrance is walkable (no wall across the doorway) and the storeroom door is solid
+	var space: PhysicsDirectSpaceState3D = world.get_world_3d().direct_space_state
+	for h in [0.15, 0.4, 1.0]:
+		var q := PhysicsRayQueryParameters3D.create(Vector3(8.0, h, 1.2), Vector3(8.0, h, -1.6), 1)
+		var hit := space.intersect_ray(q)
+		check(hit.is_empty(), "entrance clear at %.2f m (%s)" % [h, str(hit.get("collider", ""))])
+	var sd: Node = world.find_child("StoreroomDoor", true, false)
+	check(sd != null and world.find_child("LeafBody", true, false) != null, "storeroom door has a solid leaf")
+	var qd := PhysicsRayQueryParameters3D.create(Vector3(14.0, 1.0, 11.0), Vector3(14.0, 1.0, 13.0), 1)
+	check(not space.intersect_ray(qd).is_empty(), "closed storeroom door blocks the doorway")
+	check(get_tree().get_nodes_in_group("recycle_bins").size() >= 1, "recycling bin in the storeroom")
 	# --- buy furniture
 	check(Game.buy_furniture("checkout_counter"), "bought checkout counter")
 	check(not Game.buy_furniture("checkout_counter"), "second checkout refused (limit 1)")

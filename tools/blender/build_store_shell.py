@@ -189,14 +189,15 @@ def build_walls():
     w.box((BACKDOOR_X[0], BACKDOOR_H, D), (BACKDOOR_X[1], H, D + T), p)
     w.done()
     # front wall: stall riser + head above the glazing
-    for i, (xa, xb) in enumerate(((0, 8.0), (8.0, W))):
+    # (the riser stops at the door opening; the head runs across above it)
+    for i, (xa, xb) in enumerate(((0, DOOR_X[0]), (DOOR_X[1], W))):
         w = Builder(f"walls_front_{i}-col")
         w.box((xa, 0, -T), (xb, GLASS_Y[0], 0), p)
+        w.done()
+    for i, (xa, xb) in enumerate(((0, 8.0), (8.0, W))):
+        w = Builder(f"walls_front_head_{i}-col")
         w.box((xa, GLASS_Y[1], -T), (xb, H, 0), p)
         w.done()
-    w = Builder("walls_door_sill-col")
-    w.box((DOOR_X[0], -0.01, -T), (DOOR_X[1], 0.0, 0), p)
-    w.done()
 
     # storeroom back wall with roller shutter opening
     s = Builder("walls_storeroom-col")

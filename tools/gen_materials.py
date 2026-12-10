@@ -67,6 +67,9 @@ MATERIALS = {
     "plastic_black": dict(albedo=(0.03, 0.03, 0.032), roughness=0.45),
     "plastic_white": dict(albedo=(0.82, 0.82, 0.8), roughness=0.35),
     "plastic_grey": dict(albedo=(0.3, 0.31, 0.32), roughness=0.5),
+    "plastic_bin_blue": dict(albedo=(0.05, 0.2, 0.46), roughness=0.62, specular=0.4),
+    "plastic_bin_lid": dict(albedo=(0.06, 0.065, 0.07), roughness=0.55),
+    "rubber_tyre": dict(albedo=(0.025, 0.025, 0.025), roughness=0.9),
     # ---------------------------------------------------------------- glass / light
     "glass_clear": dict(albedo=(0.85, 0.92, 0.92), alpha=0.1, roughness=0.02, specular=0.6, cull="disabled",
                         transparent=True),

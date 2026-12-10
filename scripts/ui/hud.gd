@@ -59,12 +59,19 @@ func _ready() -> void:
 		_touch.name = "Touch"
 		_touch.hud = self
 		add_child(_touch)
-		# make room for the touch buttons: tasks under the top-right buttons (hidden until
-		# asked for), the carried box under the status panel, away from the move stick
-		_place(_tasks_panel, Vector2(1, 0), Vector2(1, 0), Rect2(-412, 100, 380, 0))
+		# touch layout: the right edge belongs to the buttons (menu row on top, action
+		# chips stacked above Crouch), so the carried box and the task list (hidden until
+		# asked for) go down the left side under the clock
 		_tasks_panel.visible = false
+		_tasks_panel.custom_minimum_size.x = 360
+		_tasks_panel.grow_horizontal = Control.GROW_DIRECTION_END
 		_place(_held_panel, Vector2(0, 0), Vector2(0, 0), Rect2(32, 150, 340, 88))
 		_held_panel.grow_vertical = Control.GROW_DIRECTION_END
+		_tasks_panel.visibility_changed.connect(_layout_touch)
+		_held_panel.visibility_changed.connect(_layout_touch)
+		_layout_touch()
+	get_viewport().size_changed.connect(_apply_safe_area)
+	_apply_safe_area.call_deferred()
 	_modal_layer = Control.new()
 	_modal_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_modal_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -77,6 +84,38 @@ func _ready() -> void:
 	Game.day_started.connect(func(_d): _refresh_clock())
 	Settings.language_changed.connect(func(_c): _refresh_all())
 	_refresh_all()
+
+
+## Touch: stack the left column (status, carried box, tasks) without overlaps.
+func _layout_touch() -> void:
+	if _touch == null:
+		return
+	var y := 150.0
+	if _held_panel.visible:
+		y += 100.0
+	_place(_tasks_panel, Vector2(0, 0), Vector2(0, 0), Rect2(32, y, 360, 0))
+	_touch.show_stick_hint = not _tasks_panel.visible
+
+
+## Keep the HUD inside the display's safe area (camera cut-outs, rounded corners).
+func _apply_safe_area() -> void:
+	if not Settings.is_mobile():
+		return
+	var win := Vector2(DisplayServer.window_get_size())
+	if win.x <= 0.0:
+		return
+	var safe := Rect2(DisplayServer.get_display_safe_area())
+	var k := get_viewport().get_visible_rect().size.x / win.x
+	var l := maxf(safe.position.x, 0.0) * k
+	var t := maxf(safe.position.y, 0.0) * k
+	var r := maxf(win.x - safe.end.x, 0.0) * k
+	var b := maxf(win.y - safe.end.y, 0.0) * k
+	for c: Control in [_root, _touch, _modal_layer]:
+		if c:
+			c.offset_left = l
+			c.offset_top = t
+			c.offset_right = -r
+			c.offset_bottom = -b
 
 
 func bind_player(p: Player) -> void:

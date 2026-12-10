@@ -148,29 +148,49 @@ static func modal(width := 720, height := 0) -> Array:
 	root.add_child(center)
 	var p := panel(26)
 	center.add_child(p)
+	var frame := VBoxContainer.new()
+	frame.add_theme_constant_override("separation", 12)
+	p.add_child(frame)
+	# header row(s) stay fixed above the scrolling content so the close button is
+	# always on screen (see header() / top_of())
+	var top := VBoxContainer.new()
+	top.add_theme_constant_override("separation", 12)
+	frame.add_child(top)
 	# content scrolls when the screen is smaller than the panel (phones, small windows)
 	var sc := ScrollContainer.new()
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	p.add_child(sc)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	frame.add_child(sc)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.add_child(v)
+	v.set_meta("modal_top", top)
 	var fit := func():
 		if not is_instance_valid(root) or not root.is_inside_tree():
 			return
 		var need := v.get_combined_minimum_size()
-		var avail := root.get_viewport_rect().size - Vector2(52 + 32, 52 + 32)
-		sc.custom_minimum_size = Vector2(minf(maxf(width, need.x), avail.x), minf(maxf(height, need.y), avail.y))
+		var top_h := top.get_combined_minimum_size().y + 12.0 if top.get_child_count() > 0 else 0.0
+		var avail := root.get_viewport_rect().size - Vector2(52 + 32, 52 + 32 + top_h)
+		var w := minf(maxf(width, need.x), avail.x)
+		top.custom_minimum_size.x = 0.0
+		sc.custom_minimum_size = Vector2(w, minf(maxf(height - top_h, need.y), avail.y))
 	v.minimum_size_changed.connect(fit)
+	top.minimum_size_changed.connect(fit)
 	root.ready.connect(fit)
 	root.resized.connect(fit)
 	return [root, v]
 
 
+## The fixed (non-scrolling) header area of a modal created by modal().
+static func top_of(v: VBoxContainer) -> VBoxContainer:
+	return v.get_meta("modal_top") if v.has_meta("modal_top") else v
+
+
 static func header(v: VBoxContainer, text: String, on_close: Callable) -> void:
+	v = top_of(v)
 	var h := HBoxContainer.new()
 	h.add_child(title(text, 30))
 	h.add_child(hspacer())

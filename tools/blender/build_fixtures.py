@@ -37,6 +37,8 @@ def mats():
         "glass_clear": (0.8, 0.9, 0.9, 0.2), "sisal": (0.7, 0.6, 0.4, 1), "carpet_cat": (0.6, 0.55, 0.5, 1),
         "rubber_mat": (0.03, 0.03, 0.03, 1), "sign_face": (0.02, 0.02, 0.02, 1),
         "wood_pallet": (0.75, 0.62, 0.45, 1),
+        "plastic_bin_blue": (0.07, 0.25, 0.55, 1), "plastic_bin_lid": (0.08, 0.09, 0.1, 1),
+        "rubber_tyre": (0.02, 0.02, 0.02, 1),
     }.items():
         M[n] = lib.mat(n, c)
 
@@ -423,8 +425,54 @@ def pallet():
     save("pallet", [{"id": "deck", "pos": [0.0, H, 0.0], "size": [L, D], "clear": 1.0, "facing": [0, 0, 1]}])
 
 
+def _frustum(b, y0, y1, w0, d0, w1, d1, m, zc=0.0, bottom=True, top=True):
+    """Tapered box (bottom w0 x d0 at y0, top w1 x d1 at y1), centred on x=0, z=zc."""
+    lo = [(-w0 / 2, y0, zc - d0 / 2), (w0 / 2, y0, zc - d0 / 2), (w0 / 2, y0, zc + d0 / 2), (-w0 / 2, y0, zc + d0 / 2)]
+    hi = [(-w1 / 2, y1, zc - d1 / 2), (w1 / 2, y1, zc - d1 / 2), (w1 / 2, y1, zc + d1 / 2), (-w1 / 2, y1, zc + d1 / 2)]
+    for i in range(4):
+        j = (i + 1) % 4
+        b.quad([lo[i], hi[i], hi[j], lo[j]], m)
+    if bottom:
+        b.quad(lo, m)
+    if top:
+        b.quad(list(reversed(hi)), m)
+
+
+def recycling_bin():
+    """240 l wheelie bin for flattened cartons (front = +z, wheels and handle at the back)."""
+    fresh()
+    body = Builder("recycling_bin-col", bevel=0.006)
+    m, lid, tyre = M["plastic_bin_blue"], M["plastic_bin_lid"], M["rubber_tyre"]
+    H = 1.0
+    # tapered body with a moulded rim band and vertical ribs
+    _frustum(body, 0.05, H - 0.06, 0.50, 0.58, 0.58, 0.70, m, zc=0.0)
+    _frustum(body, H - 0.06, H, 0.60, 0.72, 0.60, 0.72, m, zc=0.0, bottom=False)
+    for x in (-0.18, 0.18):
+        body.box((x - 0.012, 0.12, 0.29), (x + 0.012, H - 0.12, 0.33), m)
+    # feet at the front, axle housing at the back
+    body.box((-0.24, 0.0, 0.18), (0.24, 0.06, 0.26), m)
+    body.box((-0.27, 0.04, -0.33), (0.27, 0.16, -0.25), m)
+    # handle bar along the back top
+    body.box((-0.25, H - 0.13, -0.39), (0.25, H - 0.09, -0.36), lid)
+    for x in (-0.25, 0.22):
+        body.box((x, H - 0.13, -0.37), (x + 0.03, H - 0.06, -0.33), lid)
+    body.done(uv_scale=1.0)
+    # lid (slightly domed via two steps, overhangs the rim)
+    lb = Builder("recycling_bin_lid", bevel=0.008)
+    lb.box((-0.31, H, -0.37), (0.31, H + 0.035, 0.38), lid)
+    lb.box((-0.28, H + 0.035, -0.34), (0.28, H + 0.05, 0.35), lid)
+    lb.box((-0.12, H - 0.04, 0.37), (0.12, H + 0.02, 0.4), lid)      # grip lip
+    lb.done(uv_scale=1.0)
+    wh = Builder("recycling_bin_wheels", bevel=0.0)
+    for x in (-0.3, 0.3):
+        wh.cyl((x if x > 0 else x - 0.06, 0.1, -0.29), 0.1, 0.06, tyre, axis="x", seg=20)
+    wh.box((-0.3, 0.09, -0.3), (0.3, 0.11, -0.28), M["metal_brushed"])
+    wh.done()
+    save("recycling_bin")
+
+
 BUILDERS = {
-    "pallet": pallet,
+    "pallet": pallet, "recycling_bin": recycling_bin,
     "track_rail": track_rail, "track_spot": track_spot, "gondola_module": gondola_module,
     "gondola_endcap": gondola_endcap, "pegboard_wall": pegboard_wall, "peg_hook": peg_hook,
     "checkout_counter": checkout_counter, "pos_set": pos_set, "display_plinths": display_plinths,

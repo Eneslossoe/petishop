@@ -234,6 +234,8 @@ func _update_interaction(delta: float) -> void:
 		if not _has_action(prompts, "open_box"):
 			prompts.append({"action": "open_box", "text": tr("PROMPT_CLOSE_BOX") if held.is_open else tr("PROMPT_OPEN_BOX")})
 		prompts.append({"action": "drop", "text": tr("PROMPT_DROP_BOX")})
+		if held.count == 0 and not (tgt and tgt.is_in_group("recycle_bins")):
+			prompts.append({"action": "", "text": tr("HINT_EMPTY_BOX"), "enabled": false, "info": true})
 	_prompts = prompts
 	var sig := str(prompts)
 	if sig != _prompt_sig:

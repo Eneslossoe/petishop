@@ -318,8 +318,11 @@ func _props() -> void:
 	_inst(PH % "hand_truck", sr, Vector3(6.2, 0, 15.7), 160.0)
 	_inst(PH % "plastic_crate_01", sr, Vector3(0.4, 0, 12.7), 5.0)
 	_inst(PH % "plastic_crate_01", sr, Vector3(0.42, 0.264, 12.72), -8.0)
-	var bin := _inst(PH % "plastic_container", sr, Vector3(0.6, 0, 13.7), 90.0, "RecyclingBin")
-	_attach_marker(bin, "res://scripts/store/recycle_bin.gd", {}, "Recycle")
+	# cardboard recycling: two wheelie bins by the delivery shutter
+	for i in 2:
+		var bin := _inst("res://assets/models/fixtures/recycling_bin.glb", sr,
+				Vector3(0.55, 0, 13.35 + i * 0.85), 90.0, "RecyclingBin%d" % i)
+		_attach_marker(bin, "res://scripts/store/recycle_bin.gd", {}, "Recycle")
 	_inst(PH % "multi_cleaner_bottle", sr, Vector3(15.3, 0.79, 14.3), 0.0)
 	_box_body(sr, "CollisionShelves", Vector3(11.1, 1.15, 15.85), Vector3(5.6, 2.3, 0.72))
 	_box_body(sr, "CollisionDesk", Vector3(15.45, 0.4, 13.6), Vector3(0.95, 0.8, 2.0))
@@ -375,4 +378,5 @@ func _gameplay() -> void:
 		_own(m, gp)
 		m.position = marks[k]
 	_attach_marker(store, "res://scripts/store/store_door.gd", {"center": Vector3(8.0, 0.0, 0.0)}, "EntranceDoors")
+	_attach_marker(store, "res://scripts/store/swing_door.gd", {}, "StoreroomDoor")
 	_attach_marker(gp, "res://scripts/store/delivery_zone.gd", {}, "Deliveries")

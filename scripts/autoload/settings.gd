@@ -179,6 +179,9 @@ func apply() -> void:
 		if DisplayServer.window_get_mode() != mode:
 			DisplayServer.window_set_mode(mode)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	elif is_mobile() and DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+		# Android: fullscreen = immersive (status and navigation bars hidden)
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	Engine.max_fps = max_fps
 	get_viewport().scaling_3d_scale = render_scale
 	var upscale := Viewport.SCALING_3D_MODE_FSR if is_mobile_renderer() else Viewport.SCALING_3D_MODE_FSR2

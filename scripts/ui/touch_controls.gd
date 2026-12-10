@@ -29,23 +29,29 @@ var _sys: HBoxContainer
 var _crouch: Control
 var _crouched := false
 var _sprinting := false
+var show_stick_hint := true:
+	set(v):
+		show_stick_hint = v
+		queue_redraw()
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chips = VBoxContainer.new()
-	_chips.alignment = BoxContainer.ALIGNMENT_CENTER
+	# action chips stack upward from just above the Crouch button
+	_chips.alignment = BoxContainer.ALIGNMENT_END
 	_chips.add_theme_constant_override("separation", 10)
 	_chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chips.anchor_left = 1.0
 	_chips.anchor_right = 1.0
-	_chips.anchor_top = 0.5
-	_chips.anchor_bottom = 0.5
+	_chips.anchor_top = 1.0
+	_chips.anchor_bottom = 1.0
 	_chips.offset_left = -CHIP.x - 28
 	_chips.offset_right = -28
-	_chips.offset_top = -120
-	_chips.offset_bottom = 200
+	_chips.offset_bottom = -28 - 60 - 16
+	_chips.offset_top = _chips.offset_bottom - 5 * (CHIP.y + 10)
+	_chips.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(_chips)
 	_sys = HBoxContainer.new()
 	_sys.add_theme_constant_override("separation", 10)
@@ -115,10 +121,12 @@ func set_prompts(prompts: Array) -> void:
 	for k in _held_by.keys():
 		if not is_instance_valid(_held_by[k]) or (_held_by[k] as Node).get_parent() == _chips:
 			_release_button(k)
+	var shown := 0
 	for p: Dictionary in prompts:
 		var action: String = p.get("action", "")
-		if action == "" or action == "build":
+		if action == "" or action == "build" or shown >= 5:
 			continue
+		shown += 1
 		var chip := _button(p.get("text", ""), action, CHIP)
 		var en: bool = p.get("enabled", true)
 		chip.set_meta("enabled", en)
@@ -260,7 +268,7 @@ func _draw() -> void:
 			k = k.normalized() * STICK_R
 		var col := BG_DOWN if _sprinting else Color(1, 1, 1, 0.55)
 		draw_circle(_stick_origin + k, 30.0, col)
-	else:
+	elif show_stick_hint:
 		# resting hint where the thumb usually lands
 		var c := Vector2(170, size.y - 170)
 		draw_arc(c, STICK_R, 0, TAU, 64, Color(1, 1, 1, 0.12), 2.0, true)
