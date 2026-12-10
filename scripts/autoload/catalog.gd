@@ -9,11 +9,11 @@ const LABEL := "res://assets/products/labels/%s.png"
 const ORM := "res://assets/products/orm/%s.png"
 const MESH_LAYOUT := {
 	"bag_large": "bag", "bag_medium": "bag", "bag_litter": "bag", "pouch_standup": "bag",
-	"can": "can", "can_small": "can", "box_carton": "box", "canister": "canister", "bottle": "bottle",
+	"can": "can", "can_small": "can", "box_carton": "box", "box_cage": "box", "canister": "canister", "bottle": "bottle",
 	"ball": "ball", "rope_toy": "rope", "card_leash": "card", "card_collar": "card", "bowl": "bowl",
 }
 ## How many layers may be stacked on a shelf (0 = cannot stack).
-const STACK := {"can": 3, "can_small": 4, "box_carton": 2, "canister": 2, "bowl": 6}
+const STACK := {"can": 3, "can_small": 4, "box_carton": 2, "box_cage": 2, "canister": 2, "bowl": 6}
 ## Bags can lie flat on deep, low shelves / pallets.
 const CAN_LIE := ["bag_large", "bag_medium", "bag_litter"]
 ## Delivery box (outer carton) per packaging type: size in metres.
@@ -26,13 +26,19 @@ const BOX_SIZE := {
 }
 
 const FURNITURE_DATA := "res://data/furniture.json"
+const ANIMAL_DATA := "res://data/animals.json"
+## Live animals are sold as products "an_<species>" (scanned at the till in a carrier).
+const ANIMAL_PREFIX := "an_"
 
 var categories: Dictionary = {}
 var products: Dictionary = {}      # id -> Dictionary
 var furniture: Dictionary = {}     # id -> Dictionary (data/furniture.json)
 var furniture_order: Array[String] = []
 var furniture_categories: Array = []
-var order: Array[String] = []      # catalogue order
+var order: Array[String] = []      # catalogue order (supplier products; animals excluded)
+var animals: Dictionary = {}       # species id -> Dictionary (data/animals.json)
+var animal_order: Array[String] = []
+var animal_groups: Dictionary = {}
 var _meshes: Dictionary = {}       # mesh type -> Mesh
 var _materials: Dictionary = {}    # sku -> Material
 var _plastic_normal: Texture2D
@@ -52,8 +58,48 @@ func _ready() -> void:
 		for it: Dictionary in fd.get("items", []):
 			furniture[it.id] = it
 			furniture_order.append(it.id)
+	_load_animals()
 	if ResourceLoader.exists("res://assets/textures/generated/label_plastic/label_plastic_nor_gl.png"):
 		_plastic_normal = load("res://assets/textures/generated/label_plastic/label_plastic_nor_gl.png")
+
+
+func _load_animals() -> void:
+	var fa := FileAccess.open(ANIMAL_DATA, FileAccess.READ)
+	if fa == null:
+		return
+	var ad: Dictionary = JSON.parse_string(fa.get_as_text())
+	animal_groups = ad.get("groups", {})
+	for sp: Dictionary in ad.get("species", []):
+		var model_id: String = sp.get("model", sp.id)
+		if not ResourceLoader.exists("res://assets/characters/animals/%s.glb" % model_id):
+			continue
+		animals[sp.id] = sp
+		animal_order.append(sp.id)
+		products[ANIMAL_PREFIX + sp.id] = {
+			"id": ANIMAL_PREFIX + sp.id, "en": sp.en, "tr": sp.tr, "category": "live_animals",
+			"price": sp.price, "cost": sp.cost, "mesh": "pet_carrier", "display": "habitat",
+			"per_box": 1, "animal": sp.id,
+		}
+
+
+func animal(id: String) -> Dictionary:
+	return animals.get(id, {})
+
+
+func animal_species() -> Array:
+	var out := []
+	for id in animal_order:
+		out.append(animals[id])
+	return out
+
+
+func is_animal(sku: String) -> bool:
+	return sku.begins_with(ANIMAL_PREFIX) and products.has(sku)
+
+
+func animal_group_name(group: String) -> String:
+	var g: Dictionary = animal_groups.get(group, {})
+	return g.get(Settings.language if Settings else "en", group)
 
 
 func furniture_def(id: String) -> Dictionary:
@@ -106,6 +152,8 @@ func get_mesh(id: String) -> Mesh:
 
 
 func get_material(id: String) -> Material:
+	if is_animal(id):
+		return null        # the carrier keeps its own materials
 	if _materials.has(id):
 		return _materials[id]
 	var t := mesh_type(id)
@@ -134,6 +182,9 @@ func get_material(id: String) -> Material:
 
 ## Front face of the label atlas as a small texture for UI lists.
 func thumbnail(id: String) -> Texture2D:
+	if is_animal(id):
+		var p := "res://assets/ui/animals/%s.png" % id.substr(ANIMAL_PREFIX.length())
+		return load(p) if ResourceLoader.exists(p) else null
 	var tex: Texture2D = load(LABEL % id)
 	var region := {
 		"bag": Rect2(0, 0, 512, 1024), "card": Rect2(0, 0, 512, 1024), "can": Rect2(0, 256, 512, 768),
@@ -182,4 +233,5 @@ func box_cost(id: String) -> float:
 func demand_weight(id: String) -> float:
 	var cat: String = get_product(id).get("category", "")
 	return {"dog_food": 1.4, "cat_food": 1.4, "treats": 1.1, "litter": 0.9, "aquatics": 0.7,
-		"birds_small": 0.6, "care": 0.6, "toys": 0.9, "accessories": 0.6}.get(cat, 0.6)
+		"birds_small": 0.6, "care": 0.6, "toys": 0.9, "accessories": 0.6, "live_animals": 0.5,
+		"reptiles": 0.4, "habitats": 0.3}.get(cat, 0.6)

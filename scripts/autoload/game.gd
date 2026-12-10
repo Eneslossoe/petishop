@@ -216,6 +216,45 @@ func place_order(lines: Array) -> bool:
 	return true
 
 
+# ------------------------------------------------------------------------- live animals
+## Buys an animal from the breeder; it moves straight into the first habitat of its
+## kind with room. Returns "" on success, else the translation key of the reason.
+func buy_animal(species_id: String) -> String:
+	var sp := Catalog.animal(species_id)
+	if sp.is_empty():
+		return "ANIMAL_NEEDS_HABITAT"
+	var cost := float(sp.get("cost", 0.0))
+	if not can_afford(cost):
+		return "NOTIFY_CANNOT_AFFORD"
+	var target: Node = null
+	var reason := "ANIMAL_NEEDS_HABITAT"
+	for h in get_tree().get_nodes_in_group("habitats"):
+		if not h.levels.has(species_id):
+			continue
+		var r: String = h.refusal(species_id)
+		if r == "":
+			target = h
+			break
+		reason = r
+	if target == null:
+		return reason
+	add_money(-cost, "animals")
+	stats.orders += cost
+	target.add_animal(species_id)
+	notify.emit(tr("NOTIFY_ANIMAL_ARRIVED") % [Catalog.display_name("an_" + species_id),
+		Catalog.furniture_name(target.habitat_id)], "good")
+	report("animal_buy")
+	return ""
+
+
+## How many of a species live in the shop.
+func animals_owned(species_id: String) -> int:
+	var n := 0
+	for h in get_tree().get_nodes_in_group("habitats"):
+		n += h.count_of(species_id)
+	return n
+
+
 # ------------------------------------------------------------------------- furniture
 func furniture_placed(id: String) -> int:
 	var n := 0

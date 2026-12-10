@@ -95,6 +95,13 @@ environment/screen_space_reflection/roughness_quality=2
 global_illumination/voxel_gi/quality=1
 environment/defaults/default_clear_color=Color(0.055, 0.058, 0.063, 1)
 
+[shader_globals]
+
+night_factor={
+"type": "float",
+"value": 0.0
+}
+
 [input_devices]
 
 pointing/emulate_mouse_from_touch=true

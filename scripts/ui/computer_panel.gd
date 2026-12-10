@@ -14,6 +14,8 @@ var _catalog_box: VBoxContainer
 var _tabs: TabContainer
 var _price_edits: Dictionary = {}
 var _money_l: Label
+var _animal_box: VBoxContainer
+var _animal_filter := ""
 
 
 func setup(_hud: Node, _data: Variant) -> void:
@@ -42,6 +44,7 @@ func setup(_hud: Node, _data: Variant) -> void:
 	v.add_child(_tabs)
 	_build_order_tab()
 	_build_furniture_tab()
+	_build_animals_tab()
 	_build_prices_tab()
 	_build_stock_tab()
 	_build_finance_tab()
@@ -52,6 +55,7 @@ func _on_money(v: float, _d: float) -> void:
 	if is_instance_valid(_money_l):
 		_money_l.text = UIKit.money(v)
 	_fill_furniture()
+	_fill_animals()
 
 
 func on_escape() -> void:
@@ -369,6 +373,109 @@ func _fill_furniture() -> void:
 func _buy_furniture(id: String) -> void:
 	if Game.buy_furniture(id):
 		_fill_furniture()
+
+
+# ------------------------------------------------------------------------- animals
+func _build_animals_tab() -> void:
+	var root := VBoxContainer.new()
+	root.name = tr("PC_TAB_ANIMALS")
+	_tabs.add_child(root)
+	var fh := HBoxContainer.new()
+	var group := ButtonGroup.new()
+	var all := UIKit.button(tr("PC_ALL"))
+	all.toggle_mode = true
+	all.button_pressed = true
+	all.button_group = group
+	all.pressed.connect(func(): _animal_filter = ""; _fill_animals())
+	fh.add_child(all)
+	for g in Catalog.animal_groups:
+		var b := UIKit.button(Catalog.animal_group_name(g))
+		b.toggle_mode = true
+		b.button_group = group
+		b.pressed.connect(func(): _animal_filter = g; _fill_animals())
+		fh.add_child(b)
+	root.add_child(fh)
+	root.add_child(UIKit.label(tr("PC_ANIMALS_HINT"), 15, UIKit.DIM))
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	root.add_child(sc)
+	_animal_box = VBoxContainer.new()
+	_animal_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_animal_box.add_theme_constant_override("separation", 6)
+	sc.add_child(_animal_box)
+	_fill_animals()
+
+
+func _fill_animals() -> void:
+	if not is_instance_valid(_animal_box):
+		return
+	for c in _animal_box.get_children():
+		c.queue_free()
+	for sp: Dictionary in Catalog.animal_species():
+		if _animal_filter != "" and sp.get("group", "") != _animal_filter:
+			continue
+		var id: String = sp.id
+		var row := PanelContainer.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(1, 1, 1, 0.025)
+		sb.set_corner_radius_all(4)
+		sb.set_content_margin_all(10)
+		row.add_theme_stylebox_override("panel", sb)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 16)
+		row.add_child(h)
+		var thumb := Catalog.thumbnail("an_" + id)
+		if thumb:
+			var t := TextureRect.new()
+			t.texture = thumb
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			t.custom_minimum_size = Vector2(84, 84)
+			h.add_child(t)
+		var nv := VBoxContainer.new()
+		nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nv.add_theme_constant_override("separation", 2)
+		nv.add_child(UIKit.label(Catalog.display_name("an_" + id), 18, UIKit.TEXT, UIKit.F_SEMI))
+		var foods := []
+		for f in sp.get("food", []):
+			foods.append(Catalog.display_name(f))
+		nv.add_child(UIKit.label(tr("PC_ANIMAL_INFO") % [Catalog.furniture_name(sp.habitat), ", ".join(foods)], 14, UIKit.DIM))
+		nv.add_child(UIKit.label(tr("PC_ANIMAL_PRICES") % [UIKit.money(Game.price_of("an_" + id)), UIKit.money(float(sp.price))], 14, UIKit.FAINT, UIKit.F_MONO))
+		h.add_child(nv)
+		var owned := Game.animals_owned(id)
+		var own_l := UIKit.label(tr("PC_IN_SHOP") % owned if owned > 0 else "", 15, UIKit.DIM)
+		own_l.custom_minimum_size.x = 120
+		own_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(own_l)
+		h.add_child(_cell(UIKit.money(float(sp.cost)), 120))
+		var buy := UIKit.button(tr("PC_BUY"), true)
+		buy.custom_minimum_size = Vector2(150, 44)
+		buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var why := _animal_block(id)
+		buy.disabled = why != "" or not Game.can_afford(float(sp.cost))
+		if why != "":
+			buy.text = tr(why + "_SHORT")
+		buy.pressed.connect(func():
+			var r := Game.buy_animal(id)
+			if r != "":
+				Game.notify.emit(tr(r) % Catalog.furniture_name(sp.habitat) if r == "ANIMAL_NEEDS_HABITAT" else tr(r), "warn")
+			_fill_animals())
+		h.add_child(buy)
+		_animal_box.add_child(row)
+
+
+## "" when some habitat can take one more of this species, else the reason key.
+func _animal_block(id: String) -> String:
+	var reason := "ANIMAL_NEEDS_HABITAT"
+	for hb in get_tree().get_nodes_in_group("habitats"):
+		if not hb.levels.has(id):
+			continue
+		var r: String = hb.refusal(id)
+		if r == "":
+			return ""
+		reason = r
+	return reason
 
 
 # ------------------------------------------------------------------------- prices

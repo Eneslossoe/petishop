@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_diff_1k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_nor_gl_1k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_arm_1k.jpg" id="3"]
+
+[resource]
+resource_name = "lawn"
+albedo_color = Color(1, 1, 1, 1.0)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+uv1_scale = Vector3(0.45455, 0.45455, 0.45455)
+texture_filter = 5

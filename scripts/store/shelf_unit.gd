@@ -430,7 +430,7 @@ static func _sound_kind(sku: String) -> String:
 		return "bag"
 	if t.begins_with("can") or t == "bowl":
 		return "can"
-	if t == "box_carton" or t.begins_with("card"):
+	if t.begins_with("box") or t.begins_with("card"):
 		return "box"
 	return "soft"
 

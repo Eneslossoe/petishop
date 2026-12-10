@@ -97,6 +97,9 @@ func _build() -> void:
 		n.set("hooks_json", p.hooks_json)
 		n.set("display_id", uid)
 		model.add_child(n)
+	if def.has("habitat"):
+		# live animals: child of the furniture so animals share its local frame
+		add_child(Habitat.create(furniture_id, uid, def.habitat))
 	if def.get("special", "") == "checkout":
 		_build_checkout()
 

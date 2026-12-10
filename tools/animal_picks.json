@@ -7,7 +7,9 @@
   "author_url": "https://sketchfab.com/somitsu",
   "licence": "by",
   "url": "https://sketchfab.com/3d-models/5adcbf784df540a0b46dae8950bd3ec6",
-  "import": {},
+  "import": {
+   "yaw": 180
+  },
   "imported": true
  },
  "betta": {
@@ -19,7 +21,8 @@
   "licence": "by",
   "url": "https://sketchfab.com/3d-models/8a16e526271c488f8dcad766cc746c76",
   "import": {
-   "rig": "fish"
+   "rig": "fish",
+   "yaw": 90
   },
   "imported": true
  },
@@ -75,7 +78,8 @@
   "url": "https://sketchfab.com/3d-models/eedf3a271ae742129282ff74ab8603f9",
   "import": {
    "fit_height": true,
-   "rig": "bird"
+   "rig": "bird",
+   "yaw": -90
   },
   "imported": true
  },
@@ -105,7 +109,9 @@
   "author_url": "https://sketchfab.com/victory_mirosya",
   "licence": "by",
   "url": "https://sketchfab.com/3d-models/ce07bc73ca66435680e227767725f3f8",
-  "import": {},
+  "import": {
+   "yaw": 90
+  },
   "imported": true
  },
  "tokay_gecko": {
@@ -116,18 +122,22 @@
   "author_url": "https://sketchfab.com/DigitalLife3D",
   "licence": "by",
   "url": "https://sketchfab.com/3d-models/27231576e5d44349891dd5e7d43056a9",
-  "import": {},
+  "import": {
+   "yaw": 180
+  },
   "imported": true
  },
  "ball_python": {
   "source": "objaverse",
-  "uid": "74166573c34c40bc977c7a8db5b92ff4",
-  "name": "Ball python",
-  "author": "bluekiwi.dog",
-  "author_url": "https://sketchfab.com/bluekiwi.dog",
+  "uid": "b386cde691a5419b847b2730ac652371",
+  "name": "Snake Animate",
+  "author": "yaman.serhan",
+  "author_url": "https://sketchfab.com/yaman.serhan",
   "licence": "by",
-  "url": "https://sketchfab.com/3d-models/74166573c34c40bc977c7a8db5b92ff4",
-  "import": {},
+  "url": "https://sketchfab.com/3d-models/b386cde691a5419b847b2730ac652371",
+  "import": {
+   "tris": 24000
+  },
   "imported": true
  },
  "chameleon": {
@@ -142,7 +152,8 @@
    "drop": [
     "branch"
    ],
-   "tris": 20000
+   "tris": 20000,
+   "yaw": 90
   },
   "imported": true
  },

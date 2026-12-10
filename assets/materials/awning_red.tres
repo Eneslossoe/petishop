@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "awning_red"
+albedo_color = Color(0.42, 0.07, 0.06, 1.0)
+roughness = 0.95

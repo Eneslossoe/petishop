@@ -15,8 +15,13 @@ OUT = os.path.join(ROOT, "assets", "materials")
 
 TEX = "res://assets/textures/{n}/{n}_{k}_{r}.jpg"
 GEN = "res://assets/textures/generated/{n}/{n}_{k}.png"   # tools/textures/gen_procedural.py
+# Poly Haven facade kit textures (extracted next to the kit .glb by the importer)
+KIT = "res://assets/models/polyhaven/modular_urban_apartments_facade_modular_urban_apartments_facade_{p}_{k}_1k.{e}"
+KIT_EXT = {("plaster", "arm"): "png", ("trim_01", "arm"): "png", ("trim_02", "arm"): "png"}
 
 # name: dict(tex=(polyhaven_name, res), uv_m=metres, + BaseMaterial3D properties)
+# (shader materials kept by hand, not generated: window_interior, window_shop, skyline,
+#  shop_sign, lamp_glow -> shaders/*.gdshader)
 MATERIALS = {
     # ---------------------------------------------------------------- architecture
     "floor_concrete": dict(tex=("plastered_wall_04", "2k"), uv_m=3.2, albedo=(0.86, 0.86, 0.85),
@@ -100,6 +105,38 @@ MATERIALS = {
     "tape": dict(albedo=(0.62, 0.47, 0.28), roughness=0.22, specular=0.6, clearcoat=0.6, clearcoat_roughness=0.1),
     "product": dict(albedo=(0.8, 0.8, 0.8), roughness=0.5),
     "screen_off": dict(albedo=(0.01, 0.01, 0.012), roughness=0.08, specular=0.6),
+    # ---------------------------------------------------------------- city (tools/blender/build_city.py)
+    # kit UVs: one UV unit = one 3 m module -> tiling textures use uv_m = 2/3 (2 m texture)
+    "kit_plaster": dict(kit="plaster"),
+    "kit_plaster_ochre": dict(kit="plaster", albedo=(1.2, 1.3, 1.08)),
+    "kit_plaster_rose": dict(kit="plaster", albedo=(0.92, 0.82, 0.86)),
+    "kit_objects": dict(kit="objects"),
+    "kit_trim1": dict(kit="trim_01"),
+    "kit_trim2": dict(kit="trim_02"),
+    "city_plaster_white": dict(tex=("painted_plaster_wall", "2k"), uv_m=0.6667, albedo=(1.18, 1.16, 1.1),
+                               roughness=1.0),
+    "city_plaster_grey": dict(tex=("painted_plaster_wall", "2k"), uv_m=0.6667, albedo=(0.82, 0.84, 0.86),
+                              roughness=1.0),
+    "city_plaster_cream": dict(tex=("painted_plaster_wall", "2k"), uv_m=0.6667, albedo=(1.16, 1.06, 0.86),
+                               roughness=1.0),
+    "city_brick": dict(tex=("brick_wall_02", "2k"), uv_m=0.6667, aniso=True),
+    "city_brick_dark": dict(tex=("brick_wall_02", "2k"), uv_m=0.6667, albedo=(0.72, 0.62, 0.58), aniso=True),
+    # world-metre UVs (box projected by the builder)
+    "wall_side_plaster": dict(tex=("painted_plaster_wall", "2k"), uv_m=2.0, albedo=(0.95, 0.93, 0.9)),
+    "wall_side_brick": dict(tex=("brick_wall_02", "2k"), uv_m=2.0, albedo=(0.9, 0.84, 0.8)),
+    "roof_gravel": dict(tex=("floor_pebbles_01", "1k"), uv_m=1.6, albedo=(0.62, 0.62, 0.62)),
+    "roof_membrane": dict(tex=("concrete_floor_02", "1k"), uv_m=3.0, albedo=(0.42, 0.42, 0.44), roughness=0.85),
+    "lawn": dict(tex=("leafy_grass", "1k"), uv_m=2.2, aniso=True),
+    "paving_park": dict(tex=("patterned_paving", "1k"), uv_m=2.0, aniso=True),
+    "granite_curb": dict(tex=("granite_tile", "1k"), uv_m=1.5, albedo=(0.9, 0.9, 0.9), aniso=True),
+    "mulch": dict(tex=("aerial_wood_snips", "1k"), uv_m=0.8, albedo=(0.55, 0.45, 0.38)),
+    "road_paint": dict(albedo=(0.86, 0.86, 0.82), roughness=0.72),
+    "road_paint_yellow": dict(albedo=(0.85, 0.66, 0.16), roughness=0.72),
+    "building_core": dict(albedo=(0.05, 0.05, 0.05), roughness=1.0),
+    "awning_green": dict(albedo=(0.09, 0.26, 0.17), roughness=0.95),
+    "awning_red": dict(albedo=(0.42, 0.07, 0.06), roughness=0.95),
+    "awning_stripe": dict(albedo=(0.82, 0.8, 0.74), roughness=0.95),
+    "stone_basin": dict(tex=("granite_tile", "1k"), uv_m=1.2, albedo=(0.85, 0.84, 0.8)),
 }
 
 
@@ -112,6 +149,11 @@ def write(name, d):
     if "gen" in d:
         for key, kind in (("albedo_texture", "diff"), ("normal_texture", "nor_gl"), ("orm_texture", "arm")):
             ext.append((key, GEN.format(n=d["gen"], k=kind)))
+    if "kit" in d:
+        for key, kind in (("albedo_texture", "diff"), ("normal_texture", "nor_gl"), ("orm_texture", "arm")):
+            ext.append((key, KIT.format(p=d["kit"], k=kind, e=KIT_EXT.get((d["kit"], kind), "jpg"))))
+    if d.get("sign"):
+        ext.append(("albedo_texture", "res://assets/textures/generated/city/shop_signs.png"))
     if "tex" in d:
         tn, res = d["tex"]
         for key, kind in (("albedo_texture", "diff"), ("normal_texture", "nor_gl"), ("orm_texture", "arm")):
@@ -152,7 +194,7 @@ def write(name, d):
     if "uv_m" in d:
         s = round(1.0 / d["uv_m"], 5)
         lines.append(f"uv1_scale = Vector3({s}, {s}, {s})")
-    if d.get("aniso") or "tex" in d or "gen" in d:
+    if d.get("aniso") or "tex" in d or "gen" in d or "kit" in d:
         lines.append("texture_filter = 5")
     head = f'[gd_resource type="{rtype}" format=3]\n\n'
     for i, (_, path) in enumerate(ext):

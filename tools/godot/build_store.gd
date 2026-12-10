@@ -84,14 +84,13 @@ func _environment() -> void:
 	var env := Environment.new()
 	var sky := Sky.new()
 	var sm := ShaderMaterial.new()
-	sm.shader = load("res://shaders/sky_blend.gdshader")
-	sm.set_shader_parameter("day_hdri", load("res://assets/hdri/urban_street_01_2k.hdr"))
-	sm.set_shader_parameter("night_hdri", load("res://assets/hdri/cobblestone_street_night_2k.hdr"))
-	sm.set_shader_parameter("day_energy", 1.0)
-	sm.set_shader_parameter("night_energy", 1.6)
-	sm.set_shader_parameter("rotation", 0.25)
+	# procedural sky (sun, clouds, sunset, stars); the city around the store is real
+	# geometry (scenes/city/city.scn), so no photo backdrop
+	sm.shader = load("res://shaders/sky_city.gdshader")
+	sm.set_shader_parameter("cloud_cover", 0.45)
 	sky.sky_material = sm
 	sky.radiance_size = Sky.RADIANCE_SIZE_256
+	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
@@ -120,6 +119,15 @@ func _environment() -> void:
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.04
 	env.adjustment_saturation = 1.04
+	# distance haze: blends the far streets and skyline into the sky colour
+	env.fog_enabled = true
+	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	env.fog_density = 0.0042
+	env.fog_light_color = Color(0.66, 0.74, 0.84)
+	env.fog_light_energy = 1.0
+	env.fog_sun_scatter = 0.12
+	env.fog_aerial_perspective = 0.6
+	env.fog_sky_affect = 0.0
 	env.volumetric_fog_enabled = false
 	env.volumetric_fog_density = 0.006
 	env.volumetric_fog_albedo = Color(0.92, 0.9, 0.86)
@@ -175,7 +183,8 @@ func _architecture() -> void:
 	var arch := _group("Architecture")
 	var shell := _inst(STORE % "store_shell", arch, Vector3.ZERO, 0.0, "Shell")
 	_inst(STORE % "ceiling_ducts", arch, Vector3.ZERO, 0.0, "Ducts")
-	_inst(STORE % "street_facade", arch, Vector3.ZERO, 0.0, "StreetFacade")
+	# the district around the store: streets, buildings, park (tools/godot/build_city.gd)
+	_inst("res://scenes/city/city.scn", arch, Vector3.ZERO, 0.0, "City")
 
 
 # ------------------------------------------------------------------------------ lighting
@@ -332,7 +341,8 @@ func _props() -> void:
 func _exterior() -> void:
 	var ex := _group("Exterior")
 	for x in [-1.5, 17.5]:
-		var sl := _inst(PH % "street_lamp_01", ex, Vector3(x, 0, -4.6), 0.0)
+		var sl := _inst(PH % "street_lamp_01", ex, Vector3(x, 0, -4.6), 0.0, "StreetLamp" + ("L" if x < 8.0 else "R"))
+		_glow_bulb(sl)
 		var ol := OmniLight3D.new()
 		ol.name = "Lamp"
 		ol.light_color = Color(1.0, 0.78, 0.5)
@@ -352,13 +362,21 @@ func _exterior() -> void:
 		ol.add_to_group("night_lights", true)
 		_own(ol, wl)
 		ol.position = Vector3(0, 0.2, -0.15)
-	_inst(PH % "fire_hydrant", ex, Vector3(13.6, 0, -4.4), 90.0)
 	_inst(PH % "utility_box_01", ex, Vector3(-3.5, 0, -0.6), 180.0)
 	_inst(PH % "standing_chalkboard_01", ex, Vector3(10.3, 0, -1.6), 160.0, "Chalkboard")
-	# invisible bounds: the player may step onto the pavement but not into the road
-	_box_body(ex, "CurbBlocker", Vector3(8, 1.5, -5.1), Vector3(60, 3, 0.2))
-	_box_body(ex, "SideBlockerL", Vector3(-12, 1.5, -2.6), Vector3(0.2, 3, 5.2))
-	_box_body(ex, "SideBlockerR", Vector3(28, 1.5, -2.6), Vector3(0.2, 3, 5.2))
+	# (no invisible walls: the city streets around the store are walkable;
+	#  its outer edge is closed by buildings)
+
+
+func _glow_bulb(lamp: Node) -> void:
+	var glow: Material = load("res://assets/materials/lamp_glow.tres")
+	store.set_editable_instance(lamp, true)     # keep the override in the packed scene
+	for mi in lamp.find_children("*", "MeshInstance3D", true, false):
+		var m: Mesh = (mi as MeshInstance3D).mesh
+		for i in m.get_surface_count():
+			var sm := m.surface_get_material(i)
+			if sm and sm.resource_name == "street_lamp_01_bulb":
+				(mi as MeshInstance3D).set_surface_override_material(i, glow)
 
 
 # ------------------------------------------------------------------------------ gameplay

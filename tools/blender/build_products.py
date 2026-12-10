@@ -346,6 +346,7 @@ SPECS = {
     "can": lambda n: can(n, 0.0425, 0.112),
     "can_small": lambda n: can(n, 0.037, 0.044),
     "box_carton": lambda n: box_carton(n, 0.21, 0.13, 0.075),
+    "box_cage": lambda n: box_carton(n, 0.44, 0.34, 0.26),
     "canister": lambda n: canister(n, 0.0375, 0.11),
     "bottle": lambda n: bottle(n, 0.033, 0.20),
     "ball": lambda n: ball(n),

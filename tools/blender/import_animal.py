@@ -189,6 +189,20 @@ def main():
     print(f"oriented: forward was {tuple(round(v, 2) for v in fwd)}, scale {s:.4f}, size {tuple(round(v, 3) for v in (hi2 - lo2))}")
 
     # ---------------------------------------------------------------- static models: automatic rig
+    if arms and not used:
+        # a skeleton without a single clip is no use: drop it (rest pose) and rig like a static model
+        for o in meshes:
+            mw = o.matrix_world.copy()
+            o.parent = None
+            o.matrix_world = mw
+            for m in [m for m in o.modifiers if m.type == "ARMATURE"]:
+                o.modifiers.remove(m)
+            o.vertex_groups.clear()
+        for a in arms:
+            objs.remove(a)
+            bpy.data.objects.remove(a)
+        arms = []
+        print("skeleton had no clips: replaced by an automatic rig")
     if not arms:
         rig = autorig(spec, meshes)
         if rig is not None:

@@ -6,10 +6,10 @@ extends RigidBody3D
 const CARTON := {
 	"bag_large": "xl", "bag_medium": "l", "bag_litter": "xl", "pouch_standup": "m", "can": "m",
 	"can_small": "flat", "box_carton": "l", "canister": "m", "bottle": "s", "ball": "m",
-	"rope_toy": "m", "card_leash": "m", "card_collar": "m", "bowl": "s",
+	"rope_toy": "m", "card_leash": "m", "card_collar": "m", "bowl": "s", "box_cage": "cage",
 }
 const SIZES := {"s": Vector3(0.32, 0.22, 0.26), "m": Vector3(0.42, 0.28, 0.32), "l": Vector3(0.56, 0.34, 0.42),
-	"xl": Vector3(0.64, 0.42, 0.44), "flat": Vector3(0.40, 0.14, 0.32)}
+	"xl": Vector3(0.64, 0.42, 0.44), "flat": Vector3(0.40, 0.14, 0.32), "cage": Vector3(0.6, 0.4, 0.6)}
 const WALL := 0.004
 const INTERACT_LAYER := 1 << 2
 const ITEMS_LAYER := 1 << 3
@@ -236,6 +236,7 @@ func _update_mass() -> void:
 		"can": unit = 0.45
 		"can_small": unit = 0.1
 		"box_carton": unit = 1.0
+		"box_cage": unit = 4.5
 	mass = 0.6 + unit * count
 
 

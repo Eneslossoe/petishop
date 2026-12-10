@@ -69,6 +69,11 @@
   0.25,
   0.283
  ],
+ "concrete_road_barrier_02": [
+  1.565,
+  0.442,
+  1.111
+ ],
  "cornice_end_01": [
   0.14,
   0.14,
@@ -133,6 +138,11 @@
   3.0,
   0.04,
   0.2
+ ],
+ "covered_car": [
+  1.793,
+  4.378,
+  1.411
  ],
  "crown_end_01": [
   0.43,
@@ -414,6 +424,11 @@
   0.255,
   2.26
  ],
+ "exterior_aircon_unit": [
+  1.8,
+  0.375,
+  0.928
+ ],
  "fern_02": [
   1.973,
   1.724,
@@ -453,6 +468,11 @@
   0.352,
   0.355,
   0.883
+ ],
+ "metal_trash_can": [
+  1.779,
+  0.556,
+  0.906
  ],
  "modular_airduct_circular_01/modular_airduct_circular_bend_half": [
   0.371,
@@ -613,6 +633,181 @@
   0.552,
   0.111,
   0.42
+ ],
+ "modular_fire_escape/modular_fire_escape_ladder_bottom": [
+  0.775,
+  0.064,
+  6.466
+ ],
+ "modular_fire_escape/modular_fire_escape_platform_bottom": [
+  4.793,
+  1.364,
+  0.772
+ ],
+ "modular_fire_escape/modular_fire_escape_platform_middle": [
+  4.793,
+  1.364,
+  0.772
+ ],
+ "modular_fire_escape/modular_fire_escape_platform_railing": [
+  2.234,
+  0.73,
+  0.986
+ ],
+ "modular_fire_escape/modular_fire_escape_railing_bottom": [
+  4.711,
+  1.408,
+  0.984
+ ],
+ "modular_fire_escape/modular_fire_escape_railing_middle": [
+  4.711,
+  1.387,
+  0.984
+ ],
+ "modular_fire_escape/modular_fire_escape_stairs": [
+  2.995,
+  1.372,
+  4.006
+ ],
+ "modular_metal_gutter/modular_metal_gutter": [
+  1.511,
+  0.389,
+  0.137
+ ],
+ "modular_metal_gutter/modular_metal_gutter_bend": [
+  0.158,
+  0.346,
+  0.341
+ ],
+ "modular_metal_gutter/modular_metal_gutter_bracing": [
+  0.198,
+  0.283,
+  0.1
+ ],
+ "modular_metal_gutter/modular_metal_gutter_corner": [
+  1.508,
+  1.515,
+  0.137
+ ],
+ "modular_metal_gutter/modular_metal_gutter_coupler": [
+  0.157,
+  0.158,
+  0.154
+ ],
+ "modular_metal_gutter/modular_metal_gutter_funnel": [
+  0.343,
+  0.344,
+  0.363
+ ],
+ "modular_metal_gutter/modular_metal_gutter_gutter_bracing": [
+  0.036,
+  0.403,
+  0.48
+ ],
+ "modular_metal_gutter/modular_metal_gutter_gutter_coupler": [
+  0.03,
+  0.394,
+  0.147
+ ],
+ "modular_metal_gutter/modular_metal_gutter_gutter_plug": [
+  0.012,
+  0.394,
+  0.145
+ ],
+ "modular_metal_gutter/modular_metal_gutter_outlet": [
+  0.153,
+  0.261,
+  0.404
+ ],
+ "modular_metal_gutter/modular_metal_gutter_section": [
+  0.157,
+  0.161,
+  1.0
+ ],
+ "modular_metal_gutter/modular_metal_gutter_shower_receiver": [
+  0.424,
+  0.389,
+  0.31
+ ],
+ "modular_street_seating/arm_rest_01": [
+  0.081,
+  0.599,
+  0.228
+ ],
+ "modular_street_seating/arm_rest_02": [
+  0.081,
+  0.448,
+  0.166
+ ],
+ "modular_street_seating/back_support_l": [
+  0.13,
+  0.173,
+  0.442
+ ],
+ "modular_street_seating/back_support_r": [
+  0.13,
+  0.173,
+  0.442
+ ],
+ "modular_street_seating/connector_30": [
+  0.351,
+  0.612,
+  0.03
+ ],
+ "modular_street_seating/connector_45": [
+  0.499,
+  0.631,
+  0.026
+ ],
+ "modular_street_seating/connector_60": [
+  0.608,
+  0.649,
+  0.029
+ ],
+ "modular_street_seating/connector_90": [
+  0.701,
+  0.704,
+  0.031
+ ],
+ "modular_street_seating/crossbar": [
+  1.862,
+  0.042,
+  0.047
+ ],
+ "modular_street_seating/legs_double": [
+  0.185,
+  0.6,
+  0.45
+ ],
+ "modular_street_seating/legs_single": [
+  0.133,
+  0.6,
+  0.45
+ ],
+ "modular_street_seating/seat": [
+  1.84,
+  0.603,
+  0.029
+ ],
+ "modular_street_seating/seat_back": [
+  1.68,
+  0.087,
+  0.363
+ ],
+ "modular_street_seating/seat_bench": [
+  1.84,
+  0.603,
+  0.028
+ ],
+ "modular_street_seating/suspended_support_01": [
+  0.107,
+  0.568,
+  0.201
+ ],
+ "modular_street_seating/suspended_support_02": [
+  0.185,
+  0.6,
+  0.226
  ],
  "modular_urban_apartments_facade/base_angled_large_01": [
   3.2,
@@ -1364,6 +1559,21 @@
   0.66,
   0.022
  ],
+ "outdoor_table_chair_set_01": [
+  0.742,
+  1.718,
+  0.859
+ ],
+ "painted_wooden_bench": [
+  1.165,
+  0.497,
+  0.889
+ ],
+ "planter_box_01": [
+  0.913,
+  0.414,
+  0.425
+ ],
  "plastic_container": [
   0.895,
   0.626,
@@ -1389,6 +1599,21 @@
   0.185,
   0.267
  ],
+ "rollershutter_door": [
+  3.08,
+  0.3,
+  2.4
+ ],
+ "rollershutter_window_01": [
+  5.1,
+  0.3,
+  1.851
+ ],
+ "rollershutter_window_02": [
+  3.6,
+  0.168,
+  1.561
+ ],
  "rubber_duck_toy": [
   0.214,
   0.3,
@@ -1398,6 +1623,21 @@
   0.17,
   0.554,
   0.286
+ ],
+ "security_light": [
+  0.323,
+  0.417,
+  0.531
+ ],
+ "shrub_03": [
+  1.367,
+  0.151,
+  0.403
+ ],
+ "shrub_04": [
+  0.584,
+  0.146,
+  0.219
  ],
  "single_root": [
   0.555,
@@ -1439,8 +1679,23 @@
   0.386,
   3.871
  ],
+ "street_lamp_02": [
+  0.387,
+  0.807,
+  1.675
+ ],
+ "trashbag": [
+  0.528,
+  0.463,
+  0.575
+ ],
  "utility_box_01": [
   0.52,
+  0.432,
+  1.12
+ ],
+ "utility_box_02": [
+  0.92,
   0.432,
   1.12
  ],

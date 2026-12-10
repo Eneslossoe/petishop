@@ -8,7 +8,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = 'import_script/path="res://addons/petishop_pipeline/post_import_remap.gd"'
-DIRS = ("store", "fixtures", "products", "props")
+DIRS = ("store", "fixtures", "products", "props", "city")
 
 
 def main():

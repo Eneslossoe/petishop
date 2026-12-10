@@ -29,8 +29,8 @@ func _init() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	var sky := Sky.new()
-	var mat := PanoramaSkyMaterial.new()
-	mat.panorama = load("res://assets/hdri/urban_street_01_2k.hdr")
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/sky_city.gdshader")
 	sky.sky_material = mat
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = Color(0.16, 0.16, 0.17)

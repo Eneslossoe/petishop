@@ -17,6 +17,13 @@ const SHOTS := {
 	"aquatics": [Vector3(3.2, 0.05, 3.0), -30.0, -6.0, ""],
 	"storeroom": [Vector3(6.0, 0.05, 13.2), -60.0, -14.0, ""],
 	"night": [Vector3(8.0, 0.05, -3.6), 0.0, 2.0, "night"],
+	"street": [Vector3(8.0, 0.05, -3.6), 0.0, 2.0, ""],
+	"storefront": [Vector3(9.0, 0.05, -16.2), 180.0, 9.0, ""],
+	"storefront_night": [Vector3(9.0, 0.05, -16.2), 180.0, 9.0, "night"],
+	"street_west": [Vector3(1.0, 0.05, -3.8), 90.0, 1.0, ""],
+	"street_east": [Vector3(16.0, 0.05, -9.5), -90.0, 1.0, ""],
+	"street_west_night": [Vector3(1.0, 0.05, -3.8), 90.0, 1.0, "night"],
+	"park": [Vector3(8.0, 0.05, -19.5), 0.0, -3.0, ""],
 }
 
 var world: Node
@@ -90,7 +97,7 @@ func _ready() -> void:
 				world.hud.open_panel("computer")
 			"price":
 				world.hud.open_panel("price", "sw_kitten_2kg")
-		for i in 12:
+		for i in (40 if p.global_position.z < 0.0 else 12):
 			await get_tree().process_frame
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(out.path_join(n + ".png"))

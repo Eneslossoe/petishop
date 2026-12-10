@@ -3,7 +3,6 @@
     python3 tools/blender/build_kit_assemblies.py
 
 * ceiling_ducts.glb   - two round duct runs + hangers under the roof trusses
-* street_facade.glb   - 4-storey apartment frontage across the street (faces +z)
 Linked duplicates share mesh data, so the glTF stores every kit piece once.
 """
 import math
@@ -165,4 +164,4 @@ def build_facade():
 
 if __name__ == "__main__":
     build_ducts()
-    build_facade()
+    # (the old street_facade set piece is replaced by the city: build_city.py)

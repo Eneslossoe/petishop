@@ -13,6 +13,9 @@ to the furniture entry in data/furniture.json ("habitat").
   small_cage    plastic-base rodent cage with wire top on a side table: bedding, house, wheel, bottle
   terrarium     front-opening glass terrarium on a cabinet: sand, mesh lid, heat lamp, water dish
   pet_pen       low glass-walled display pen for kittens and puppies: fleece floor, bowls
+  pet_carrier   plastic carrier a sold animal leaves in (a checkout item: assets/models/products)
+Food / water contents are separate objects (<habitat>_food, <habitat>_water) so the
+game can show them empty or full.
 """
 import math
 import os
@@ -305,9 +308,16 @@ def bird_cage():
     pe.done()
     # seed and water cups hooked inside the front bars, small mirror toy
     cu = Builder("bird_cage_cups", bevel=0.002)
-    for x, m in ((-0.2, M["seed_mix"]), (0.2, M["water_still"])):
-        cu.box((x - 0.045, 0.98, D / 2 - 0.05), (x + 0.045, 1.035, D / 2 - 0.008), M["plastic_white"])
-        cu.box((x - 0.04, 1.03, D / 2 - 0.046), (x + 0.04, 1.031, D / 2 - 0.012), m)
+    for x, m, n in ((-0.2, M["seed_mix"], "food"), (0.2, M["water_still"], "water")):
+        cu.box((x - 0.045, 0.98, D / 2 - 0.05), (x + 0.045, 0.985, D / 2 - 0.008), M["plastic_white"])
+        cu.box((x - 0.045, 0.985, D / 2 - 0.05), (x - 0.04, 1.035, D / 2 - 0.008), M["plastic_white"])
+        cu.box((x + 0.04, 0.985, D / 2 - 0.05), (x + 0.045, 1.035, D / 2 - 0.008), M["plastic_white"])
+        cu.box((x - 0.04, 0.985, D / 2 - 0.05), (x + 0.04, 1.035, D / 2 - 0.046), M["plastic_white"])
+        cu.box((x - 0.04, 0.985, D / 2 - 0.012), (x + 0.04, 1.035, D / 2 - 0.008), M["plastic_white"])
+        # contents: own object so the game can show the cup empty / full
+        fill = Builder("bird_cage_" + n)
+        fill.box((x - 0.04, 0.986, D / 2 - 0.046), (x + 0.04, 1.03, D / 2 - 0.012), m)
+        fill.done()
     cu.done()
     mi = Builder("bird_cage_mirror")
     disc(mi, (0.2, 1.33, -0.16), 0.03, M["plastic_teal"], 20)
@@ -342,9 +352,11 @@ def parrot_cage():
     _rod(pe, (-W / 2 + 0.03, 1.28, -0.12), (0.12, 1.28, -0.12), 0.014, M["perch_wood"], 14)
     pe.done()
     bw = Builder("parrot_cage_bowls")
-    for x, m in ((-0.2, M["seed_mix"]), (0.2, M["water_still"])):
+    for x, m, n in ((-0.2, M["seed_mix"], "food"), (0.2, M["water_still"], "water")):
         bowl(bw, (x, 0.82, D / 2 - 0.08), 0.06, 0.05, M["metal_brushed"])
-        disc(bw, (x, 0.85, D / 2 - 0.08), 0.052, m, 24)
+        fill = Builder("parrot_cage_" + n)
+        disc(fill, (x, 0.85, D / 2 - 0.08), 0.052, m, 24)
+        fill.done()
         _rod(bw, (x - 0.07, 0.86, D / 2 - 0.02), (x + 0.07, 0.86, D / 2 - 0.02), 0.004, M["metal_black"], 8)
     bw.done()
     save("parrot_cage")
@@ -420,7 +432,9 @@ def small_cage():
     wh.done()
     bo = Builder("small_cage_bowl")
     bowl(bo, (0.0, y0 + 0.045, 0.12), 0.055, 0.035, M["ceramic_white"])
-    disc(bo, (0.0, y0 + 0.068, 0.12), 0.046, M["seed_mix"], 24)
+    fill = Builder("small_cage_food")
+    disc(fill, (0.0, y0 + 0.068, 0.12), 0.046, M["seed_mix"], 24)
+    fill.done()
     water_bottle(bo, (W / 2 + 0.025, 1.1, 0.12), 0.13, 0.028, (-0.06, 0.0))
     bo.done()
     save("small_cage")
@@ -480,7 +494,9 @@ def terrarium():
     lp.done()
     dish = Builder("terrarium_dish")
     bowl(dish, (-0.25, y0 + 0.06, 0.1), 0.06, 0.025, M["ceramic_white"])
-    disc(dish, (-0.25, y0 + 0.077, 0.1), 0.05, M["water_still"], 24)
+    fill = Builder("terrarium_water")
+    disc(fill, (-0.25, y0 + 0.077, 0.1), 0.05, M["water_still"], 24)
+    fill.done()
     dish.done()
     save("terrarium")
 
@@ -519,16 +535,58 @@ def pet_pen():
         gl.box((W / 2 - 0.004, 0.08, z0), (W / 2 + 0.004, 0.08 + h, z1), gm)
     gl.done()
     bw = Builder("pet_pen_bowls")
-    for x, m in ((0.38, M["seed_mix"]), (0.52, M["water_still"])):
+    for x, m, n in ((0.38, M["seed_mix"], "food"), (0.52, M["water_still"], "water")):
         bowl(bw, (x, 0.09, 0.28), 0.075, 0.05, M["metal_brushed"])
-        disc(bw, (x, 0.118, 0.28), 0.06, m, 24)
+        fill = Builder("pet_pen_" + n)
+        disc(fill, (x, 0.118, 0.28), 0.06, m, 24)
+        fill.done()
     lathe(bw, [(0.08, 0.0), (0.08, 0.004)], (0.45, 0.087, 0.28), M["rubber_mat"], 24)
     bw.done()
     save("pet_pen")
 
 
+def pet_carrier():
+    """Plastic pet carrier: what a sold animal goes home in (scanned at the checkout).
+    Saved with the product meshes (assets/models/products/pet_carrier.glb)."""
+    fresh()
+    W, H, L = 0.32, 0.3, 0.48
+    sh = Builder("pet_carrier_shell", bevel=0.012)
+    sh.box((-W / 2, 0.0, -L / 2), (W / 2, 0.15, L / 2), M["plastic_grey"])                 # base tub
+    sh.box((-W / 2 + 0.004, 0.15, -L / 2 + 0.004), (W / 2 - 0.004, H - 0.01, L / 2 - 0.004), M["plastic_white"])
+    sh.box((-W / 2 - 0.004, 0.142, -L / 2 - 0.004), (W / 2 + 0.004, 0.158, L / 2 + 0.004), M["plastic_grey"])  # rim
+    sh.done()
+    ve = Builder("pet_carrier_vents")
+    for side in (-1, 1):                                                                      # side air slots
+        x = side * (W / 2 - 0.002)
+        for k in range(5):
+            z = -0.15 + k * 0.06
+            ve.box((x - 0.004, 0.19, z - 0.012), (x + 0.004, 0.25, z + 0.012), M["plastic_black"])
+    ve.done()
+    dr = Builder("pet_carrier_door")
+    z = L / 2 + 0.004
+    x0, x1, y0, y1 = -0.115, 0.115, 0.035, 0.255
+    for a, c in (((x0, y0, z), (x1, y0, z)), ((x0, y1, z), (x1, y1, z)), ((x0, y0, z), (x0, y1, z)), ((x1, y0, z), (x1, y1, z))):
+        _rod(dr, a, c, 0.005, M["metal_white"], 8)
+    for i in range(1, 8):
+        x = x0 + (x1 - x0) * i / 8
+        _rod(dr, (x, y0, z), (x, y1, z), 0.0022, M["metal_white"], 6)
+    for j in (1, 2):
+        y = y0 + (y1 - y0) * j / 3
+        _rod(dr, (x0, y, z), (x1, y, z), 0.0022, M["metal_white"], 6)
+    dr.box((x1 - 0.01, 0.13, z), (x1 + 0.012, 0.16, z + 0.012), M["plastic_grey"])           # latch
+    dr.done()
+    ha = Builder("pet_carrier_handle")
+    pts = [(0.0, H - 0.01 + 0.05 * math.sin(math.pi * i / 10), -0.09 + 0.18 * i / 10) for i in range(11)]
+    for a, c in zip(pts, pts[1:]):
+        _rod(ha, a, c, 0.011, M["plastic_grey"], 10)
+    ha.done()
+    # one mesh (Catalog.get_mesh takes the first MeshInstance of a product scene)
+    lib.join([o for o in bpy.context.scene.objects if o.type == "MESH"], "pet_carrier")
+    lib.export_glb(os.path.join(lib.ROOT, "assets", "models", "products", "pet_carrier.glb"))
+
+
 BUILDERS = {"aquarium": aquarium, "bird_cage": bird_cage, "parrot_cage": parrot_cage, "small_cage": small_cage,
-            "terrarium": terrarium, "pet_pen": pet_pen}
+            "terrarium": terrarium, "pet_pen": pet_pen, "pet_carrier": pet_carrier}
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(BUILDERS):

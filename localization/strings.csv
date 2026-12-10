@@ -287,3 +287,43 @@ PC_SCREEN_DELIVERIES,Deliveries on the way: %d,Yoldaki teslimatlar: %d
 PC_SCREEN_FURNITURE,Furniture waiting to be placed: %d,Yerleştirilmeyi bekleyen mobilya: %d
 UI_CANCEL,Cancel,İptal
 UI_DONE,Done,Tamam
+PC_TAB_ANIMALS,Animals,Hayvanlar
+PC_ANIMALS_HINT,"Live animals move straight into a free habitat of their kind (buy habitats under Furniture). Feed, water and clean them at the habitat.","Canlı hayvanlar türlerine uygun boş bir yaşam alanına doğrudan yerleşir (yaşam alanlarını Mobilya sekmesinden al). Yem, su ve temizliği yaşam alanının başında yap."
+PC_ANIMAL_INFO,Lives in: %s  ·  Eats: %s,Yaşam alanı: %s  ·  Yemi: %s
+PC_ANIMAL_PRICES,Your price %s  ·  usual %s,Senin fiyatın %s  ·  piyasa %s
+PC_IN_SHOP,In shop: %d,Mağazada: %d
+ANIMAL_NEEDS_HABITAT,Needs a %s first (Furniture tab).,Önce bir %s gerekli (Mobilya sekmesi).
+ANIMAL_NEEDS_HABITAT_SHORT,Needs habitat,Yaşam alanı yok
+ANIMAL_HABITAT_FULL,No room left in your habitats for this animal.,Yaşam alanlarında bu hayvana yer kalmadı.
+ANIMAL_HABITAT_FULL_SHORT,No room,Yer yok
+ANIMAL_HABITAT_OTHER,Your habitats of this kind already hold another species.,Bu türdeki yaşam alanlarında başka bir tür var.
+ANIMAL_HABITAT_OTHER_SHORT,Habitat taken,Alan dolu
+ANIMAL_WRONG_HABITAT,This animal cannot live there.,Bu hayvan orada yaşayamaz.
+ANIMAL_WRONG_HABITAT_SHORT,Wrong habitat,Uygun değil
+NOTIFY_ANIMAL_ARRIVED,%s moved into the %s.,%s geldi ve %s içine yerleşti.
+NOTIFY_HABITAT_HUNGRY,Animals in the %s need food and water.,%s içindeki hayvanların yeme ve suya ihtiyacı var.
+NOTIFY_NO_MONEY,Not enough money.,Yeterli paran yok.
+HAB_FOOD,Food %d%%,Yem %%%d
+HAB_WATER,Water %d%%,Su %%%d
+HAB_CLEAN,Clean %d%%,Temizlik %%%d
+HAB_EMPTY,Empty — buy animals at the office computer,Boş — hayvanları ofis bilgisayarından satın al
+HAB_FILL_FOOD,Fill food (%s),Yem doldur (%s)
+HAB_FILL_FOOD_BOX,Fill food from the box,Koliden yem doldur
+HAB_FILL_WATER,Fresh water,Su doldur
+HAB_CLEAN_TANK,Clean the tank,Akvaryumu temizle
+HAB_CLEAN_CAGE,Clean,Temizle
+HAB_MOOD_GOOD,Healthy and happy,Sağlıklı ve mutlu
+HAB_MOOD_OK,Doing OK,İdare ediyor
+HAB_MOOD_BAD,Unwell — needs care,Halsiz — bakım gerekiyor
+FURN_AQUARIUM,Aquarium (120 l),Akvaryum (120 l)
+FURN_AQUARIUM_DESC,Planted glass tank on a cabinet with filter and LED hood. For community fish.,Dolap üstünde bitkili cam tank; filtre ve LED kapaklı. Topluluk balıkları için.
+FURN_BIRD_CAGE,Bird cage,Kuş kafesi
+FURN_BIRD_CAGE_DESC,"Wire cage on a stand with perches, a swing, seed and water cups. For budgies.","Ayaklı tel kafes; tünekler, salıncak, yem ve su kapları. Muhabbet kuşları için."
+FURN_PARROT_CAGE,Parrot cage,Papağan kafesi
+FURN_PARROT_CAGE_DESC,Wrought-iron dome cage on castors with thick perches and steel bowls.,"Tekerlekli, kubbeli ferforje kafes; kalın tünekler ve çelik kaplar."
+FURN_SMALL_CAGE,Small animal cage,Küçük hayvan kafesi
+FURN_SMALL_CAGE_DESC,"Deep-base cage with bedding, a house, wheel, bowl and bottle. Guinea pigs, rabbits, rats.","Derin tabanlı kafes; talaş, yuva, çark, kap ve suluk. Kobay, tavşan ve süs faresi için."
+FURN_TERRARIUM,Terrarium,Teraryum
+FURN_TERRARIUM_DESC,Front-opening glass terrarium with heat lamp and water dish. Reptiles and spiders.,Önden açılan cam teraryum; ısı lambası ve su kabı. Sürüngenler ve örümcekler için.
+FURN_PET_PEN,Puppy & kitten pen,Yavru kedi-köpek bölmesi
+FURN_PET_PEN_DESC,Low glass-walled pen with a fleece floor and bowls.,"Polar zeminli, alçak cam duvarlı bölme ve mama kapları."

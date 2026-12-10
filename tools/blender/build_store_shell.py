@@ -405,10 +405,12 @@ def build_storeroom_parts():
 
 
 def build_exterior():
-    # own building facade (brick) around storefront; extends past neighbours
+    # own building's ground-floor facade (brick) around the storefront; the flats
+    # above (from 4.85 m) and the neighbouring buildings come from the city build
+    # (tools/blender/build_city.py)
     ex = Builder("facade_brick-col")
     b = M["brick"]
-    X0, X1, TOP = -12.0, W + 12.0, 10.0
+    X0, X1, TOP = -0.3, W + 0.3, 4.86
     zf = -T - 0.02
     ex.box((X0, 0, zf - 0.3), (0, TOP, -T + 0.001), b)
     ex.box((W, 0, zf - 0.3), (X1, TOP, -T + 0.001), b)
@@ -424,15 +426,6 @@ def build_exterior():
     sb = Builder("sign_band", bevel=0.006)
     sb.box((1.0, 3.55, zf - 0.42), (W - 1.0, 4.35, zf - 0.3), M["sign_face"])
     sb.done()
-
-    # sidewalk, curb, road, far curb & sidewalk
-    gr = Builder("street_ground-col")
-    gr.box((-30, -0.3, -5.0), (W + 30, -0.01, -T), M["sidewalk"])
-    gr.box((-30, -0.3, -5.25), (W + 30, -0.01, -5.0), M["curb"])
-    gr.box((-30, -0.5, -14.0), (W + 30, -0.16, -5.25), M["asphalt"])
-    gr.box((-30, -0.3, -14.25), (W + 30, -0.01, -14.0), M["curb"])
-    gr.box((-30, -0.3, -19.0), (W + 30, -0.01, -14.25), M["sidewalk"])
-    gr.done(uv_scale=1.0)
 
 
 def build_sign_letters():

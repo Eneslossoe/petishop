@@ -47,6 +47,14 @@
    0.21
   ]
  },
+ "box_cage": {
+  "hang": false,
+  "size": [
+   0.44,
+   0.34,
+   0.26
+  ]
+ },
  "box_carton": {
   "hang": false,
   "size": [

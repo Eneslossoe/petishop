@@ -9,7 +9,9 @@
     "birds_small": {"en": "Birds & Small Pets", "tr": "Kuş ve Küçük Hayvanlar"},
     "care": {"en": "Grooming & Care", "tr": "Bakım"},
     "toys": {"en": "Toys", "tr": "Oyuncaklar"},
-    "accessories": {"en": "Accessories", "tr": "Aksesuarlar"}
+    "accessories": {"en": "Accessories", "tr": "Aksesuarlar"},
+    "reptiles": {"en": "Reptiles & Exotics", "tr": "Sürüngen ve Egzotik"},
+    "habitats": {"en": "Cages & Tanks", "tr": "Kafes ve Akvaryum"}
   },
   "products": [
     {"id": "nv_adult_12kg", "brand": "Nordvale", "line": "ADULT", "variant": "Chicken & Brown Rice", "size_label": "12 kg",
@@ -103,6 +105,29 @@
     {"id": "kf_bowl", "brand": "Kettleform", "line": "STEEL BOWL", "variant": "Non-Slip Base", "size_label": "0.9 L",
      "en": "Kettleform Stainless Bowl 0.9 L", "tr": "Kettleform Paslanmaz Mama Kabı 0,9 L",
      "category": "accessories", "mesh": "bowl", "art": "dog", "palette": ["#2b2b2b", "#f2f2ef", "#c9822e"],
-     "cost": 2.5, "price": 5.99, "per_box": 12, "badge": ""}
+     "cost": 2.5, "price": 5.99, "per_box": 12, "badge": ""},
+    {"id": "sc_mealworms", "brand": "Scalecrest", "line": "MEALWORMS", "variant": "Dried Larvae", "size_label": "250 ml",
+     "en": "Scalecrest Dried Mealworms 250 ml", "tr": "Scalecrest Kurutulmuş Un Kurdu 250 ml",
+     "category": "reptiles", "mesh": "canister", "art": "lizard", "palette": ["#33421c", "#f1ead2", "#d98b2b"],
+     "cost": 3.2, "price": 6.99, "per_box": 24, "badge": "HIGH PROTEIN"},
+    {"id": "sc_feeder_mice", "brand": "Scalecrest", "line": "FEEDER MICE", "variant": "Frozen 10 Pack", "size_label": "10 x 8 g",
+     "en": "Scalecrest Frozen Feeder Mice 10 pack", "tr": "Scalecrest Dondurulmuş Yem Faresi 10'lu",
+     "category": "reptiles", "mesh": "box_carton", "art": "snake", "palette": ["#1c2a33", "#e8eef0", "#79ad46"],
+     "cost": 5.5, "price": 11.49, "per_box": 12, "badge": "KEEP FROZEN"},
+    {"id": "nh_bird_cage", "brand": "Nestora", "line": "BUDGIE CAGE", "variant": "Starter Set with Perches", "size_label": "60 x 40 x 52 cm",
+     "en": "Nestora Budgie Cage Starter Set", "tr": "Nestora Muhabbet Kuşu Kafesi Başlangıç Seti",
+     "category": "habitats", "mesh": "box_cage", "art": "bird", "palette": ["#1f4e5f", "#f4f1e8", "#e9a23b"],
+     "cost": 31.0, "price": 59.99, "per_box": 2, "badge": "",
+     "specs": [["Size", "60 x 40 x 52 cm"], ["Bar spacing", "12 mm"], ["Suitable for", "Budgies, canaries"], ["Includes", "2 perches, 2 cups"]]},
+    {"id": "nh_small_cage", "brand": "Nestora", "line": "SMALL PET HOME", "variant": "Deep Base, Hay Rack", "size_label": "80 x 50 x 45 cm",
+     "en": "Nestora Small Pet Home 80 cm", "tr": "Nestora Küçük Hayvan Kafesi 80 cm",
+     "category": "habitats", "mesh": "box_cage", "art": "rabbit", "palette": ["#3c5a2e", "#f5f2e6", "#d9772f"],
+     "cost": 36.0, "price": 69.99, "per_box": 2, "badge": "",
+     "specs": [["Size", "80 x 50 x 45 cm"], ["Base depth", "15 cm"], ["Suitable for", "Guinea pigs, rats"], ["Includes", "Hay rack, bottle"]]},
+    {"id": "aq_nano_tank", "brand": "Aqualis", "line": "NANO 30", "variant": "Glass Aquarium Kit, LED + Filter", "size_label": "30 L",
+     "en": "Aqualis Nano 30 L Aquarium Kit", "tr": "Aqualis Nano 30 L Akvaryum Seti",
+     "category": "habitats", "mesh": "box_cage", "art": "fish", "palette": ["#0f5c78", "#eaf7fb", "#f0a23b"],
+     "cost": 42.0, "price": 79.99, "per_box": 2, "badge": "",
+     "specs": [["Volume", "30 L"], ["Size", "40 x 25 x 30 cm"], ["Lighting", "6 W LED"], ["Filter", "Internal, 200 L/h"]]}
   ]
 }

@@ -28,7 +28,29 @@ HEIGHT_FIX = {"steel_frame_shelves_01": 2.14}
 KITS = {
     "modular_airduct_circular_01": None,
     "modular_urban_apartments_facade": None,
+    "modular_street_seating": None,
+    "modular_fire_escape": None,
+    "modular_metal_gutter": None,
 }
+# Triangle budgets for dense scans used outdoors (mobile): collapse-decimated on import.
+DECIMATE = {"shrub_04": 9000, "shrub_03": 8000, "concrete_road_barrier_02": 6000,
+            "outdoor_table_chair_set_01": 6000, "street_lamp_02": 8000, "metal_trash_can": 5000,
+            "exterior_aircon_unit": 6000, "modular_street_seating": 8000, "covered_car": 9000}
+
+
+def decimate(objs, target):
+    tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs)
+    if tris <= target:
+        return
+    ratio = max(0.02, target / tris)
+    for o in objs:
+        mod = o.modifiers.new("dec", "DECIMATE")
+        mod.decimate_type = "COLLAPSE"
+        mod.ratio = ratio
+        mod.use_collapse_triangulate = True
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    print("decimated", tris, "->", sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs))
 
 
 def clean():
@@ -97,6 +119,8 @@ def process(name):
     bpy.ops.import_scene.gltf(filepath=src)
     apply_all()
     objs = mesh_objects()
+    if name in DECIMATE:
+        decimate(objs, DECIMATE[name])
     lo, hi = world_bounds(objs)
     if name in HEIGHT_FIX:
         f = HEIGHT_FIX[name] / (hi.z - lo.z)

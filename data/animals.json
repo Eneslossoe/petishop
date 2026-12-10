@@ -1,35 +1,411 @@
 {
-  "_doc": "Live animals sold in the shop. size = metres the model is scaled to (longest horizontal dimension, or height for birds); space = habitat capacity units used; food = product ids that feed it; habitat = furniture id that houses it; solitary = shares a habitat only with its own species; max_per_habitat caps one species. behaviour picks the movement style in scripts/animals/animal.gd. Models: assets/characters/animals/<id>.glb, imported by tools/animal_fetch.py from the picks in tools/animal_picks.json (free CC0 / CC-BY / CC-BY-SA models only, credited in assets/characters/animals/SOURCES.md). search = queries for finding a model.",
-  "groups": {
-    "fish": {"en": "Fish", "tr": "Balıklar"},
-    "birds": {"en": "Birds", "tr": "Kuşlar"},
-    "small": {"en": "Small Pets", "tr": "Küçük Hayvanlar"},
-    "reptiles": {"en": "Reptiles & Spiders", "tr": "Sürüngenler ve Örümcekler"},
-    "kittens": {"en": "Kittens & Puppies", "tr": "Kedi ve Köpek Yavruları"}
+ "_doc": "Live animals sold in the shop. size = metres the model is scaled to (longest horizontal dimension, or height for birds); space = habitat capacity units used; food = product ids that feed it; habitat = furniture id that houses it; solitary = shares a habitat only with its own species; max_per_habitat caps one species. behaviour picks the movement style in scripts/animals/animal.gd. mix = may share a habitat with other \"mix\" species (community fish, budgies); others live only with their own kind. model = use another species' model (hue = colour variety by hue shift). Models: assets/characters/animals/<id>.glb, imported by tools/animal_fetch.py from the picks in tools/animal_picks.json (free CC0 / CC-BY / CC-BY-SA models only, credited in assets/characters/animals/SOURCES.md). search = queries for finding a model.",
+ "groups": {
+  "fish": {
+   "en": "Fish",
+   "tr": "Balıklar"
   },
-  "species": [
-    {"id": "goldfish", "group": "fish", "en": "Comet Goldfish", "tr": "Kuyruklu Japon Balığı", "habitat": "aquarium", "size": 0.09, "space": 2, "cost": 2.0, "price": 6.99, "food": ["aq_flakes"], "behaviour": "swim", "search": ["goldfish"]},
-    {"id": "neon_tetra", "group": "fish", "en": "Neon Tetra", "tr": "Neon Tetra", "habitat": "aquarium", "size": 0.032, "space": 1, "cost": 0.9, "price": 2.49, "food": ["aq_flakes"], "behaviour": "swim", "school": true, "search": ["neon tetra"]},
-    {"id": "guppy", "group": "fish", "en": "Guppy", "tr": "Lepistes", "habitat": "aquarium", "size": 0.045, "space": 1, "cost": 1.0, "price": 2.99, "food": ["aq_flakes"], "behaviour": "swim", "search": ["guppy fish"]},
-    {"id": "betta", "group": "fish", "en": "Betta", "tr": "Beta Balığı", "habitat": "aquarium", "size": 0.065, "space": 3, "cost": 4.5, "price": 11.99, "food": ["aq_flakes"], "behaviour": "swim", "max_per_habitat": 1, "search": ["betta fish", "siamese fighting fish"]},
-    {"id": "angelfish", "group": "fish", "en": "Angelfish", "tr": "Melek Balığı", "habitat": "aquarium", "size": 0.1, "space": 3, "cost": 4.0, "price": 9.99, "food": ["aq_flakes"], "behaviour": "swim", "search": ["freshwater angelfish"]},
-
-    {"id": "budgie", "group": "birds", "en": "Budgerigar (Blue)", "tr": "Muhabbet Kuşu (Mavi)", "habitat": "bird_cage", "size": 0.17, "space": 1, "cost": 9.0, "price": 24.99, "food": ["mf_parakeet"], "behaviour": "perch", "voice": "budgie", "search": ["budgie", "budgerigar", "parakeet"]},
-    {"id": "budgie_green", "group": "birds", "en": "Budgerigar (Green)", "tr": "Muhabbet Kuşu (Yeşil)", "habitat": "bird_cage", "size": 0.17, "space": 1, "cost": 8.0, "price": 22.99, "food": ["mf_parakeet"], "behaviour": "perch", "voice": "budgie", "search": ["budgie", "parakeet"]},
-    {"id": "african_grey", "group": "birds", "en": "African Grey Parrot", "tr": "Jako Papağanı", "habitat": "parrot_cage", "size": 0.32, "space": 2, "cost": 480.0, "price": 1199.0, "food": ["mf_parakeet"], "behaviour": "perch", "voice": "parrot", "search": ["african grey parrot"]},
-    {"id": "scarlet_macaw", "group": "birds", "en": "Scarlet Macaw", "tr": "Kırmızı Ara Papağanı", "habitat": "parrot_cage", "size": 0.62, "space": 4, "cost": 900.0, "price": 2299.0, "food": ["mf_parakeet"], "behaviour": "perch", "solitary": true, "voice": "parrot", "search": ["scarlet macaw", "parrot"]},
-
-    {"id": "guinea_pig", "group": "small", "en": "Guinea Pig", "tr": "Kobay", "habitat": "small_cage", "size": 0.25, "space": 2, "cost": 11.0, "price": 29.99, "food": ["mf_hay"], "behaviour": "scurry", "voice": "guinea_pig", "search": ["guinea pig"]},
-    {"id": "rabbit", "group": "small", "en": "Dutch Dwarf Rabbit", "tr": "Hollanda Cüce Tavşanı", "habitat": "small_cage", "size": 0.3, "space": 4, "cost": 16.0, "price": 44.99, "food": ["mf_hay"], "behaviour": "hop", "solitary": true, "search": ["rabbit", "bunny"]},
-    {"id": "fancy_rat", "group": "small", "en": "Fancy Rat", "tr": "Süs Faresi", "habitat": "small_cage", "size": 0.36, "space": 2, "cost": 5.0, "price": 14.99, "food": ["mf_parakeet", "mf_hay"], "behaviour": "scurry", "search": ["rat"]},
-
-    {"id": "tokay_gecko", "group": "reptiles", "en": "Tokay Gecko", "tr": "Tokay Gekosu", "habitat": "terrarium", "size": 0.28, "space": 2, "cost": 25.0, "price": 59.99, "food": ["sc_mealworms"], "behaviour": "crawl", "solitary": true, "search": ["tokay gecko", "gecko"]},
-    {"id": "chameleon", "group": "reptiles", "en": "Veiled Chameleon", "tr": "Peçeli Bukalemun", "habitat": "terrarium", "size": 0.34, "space": 4, "cost": 45.0, "price": 119.0, "food": ["sc_mealworms"], "behaviour": "crawl", "solitary": true, "search": ["chameleon"]},
-    {"id": "ball_python", "group": "reptiles", "en": "Ball Python", "tr": "Top Piton", "habitat": "terrarium", "size": 0.32, "space": 4, "cost": 65.0, "price": 159.0, "food": ["sc_feeder_mice"], "behaviour": "slither", "solitary": true, "voice": "snake_hiss", "search": ["ball python"]},
-    {"id": "painted_turtle", "group": "reptiles", "en": "Painted Turtle", "tr": "Boyalı Kaplumbağa", "habitat": "terrarium", "size": 0.16, "space": 2, "cost": 12.0, "price": 34.99, "food": ["sc_mealworms"], "behaviour": "crawl", "search": ["painted turtle", "turtle"]},
-    {"id": "tarantula", "group": "reptiles", "en": "Tarantula", "tr": "Tarantula", "habitat": "terrarium", "size": 0.13, "space": 4, "cost": 22.0, "price": 59.99, "food": ["sc_mealworms"], "behaviour": "crawl", "solitary": true, "search": ["tarantula", "spider"]},
-
-    {"id": "kitten_ginger", "group": "kittens", "en": "Ginger Tabby Kitten", "tr": "Sarman Kedi Yavrusu", "habitat": "pet_pen", "size": 0.36, "space": 2, "cost": 60.0, "price": 189.0, "food": ["sw_kitten_2kg", "sw_tuna_can", "sw_pouch_box"], "behaviour": "walk", "voice": "kitten_meow", "search": ["kitten", "cat"]},
-    {"id": "puppy_shiba", "group": "kittens", "en": "Shiba Inu Puppy", "tr": "Shiba Inu Yavrusu", "habitat": "pet_pen", "size": 0.5, "space": 2, "cost": 300.0, "price": 799.0, "food": ["nv_puppy_3kg", "eo_chicken_can", "eo_beef_can"], "behaviour": "walk", "voice": "puppy_bark", "search": ["shiba inu", "puppy", "dog"]}
-  ]
+  "birds": {
+   "en": "Birds",
+   "tr": "Kuşlar"
+  },
+  "small": {
+   "en": "Small Pets",
+   "tr": "Küçük Hayvanlar"
+  },
+  "reptiles": {
+   "en": "Reptiles & Spiders",
+   "tr": "Sürüngenler ve Örümcekler"
+  },
+  "kittens": {
+   "en": "Kittens & Puppies",
+   "tr": "Kedi ve Köpek Yavruları"
+  }
+ },
+ "species": [
+  {
+   "id": "goldfish",
+   "group": "fish",
+   "en": "Comet Goldfish",
+   "tr": "Kuyruklu Japon Balığı",
+   "habitat": "aquarium",
+   "size": 0.09,
+   "space": 2,
+   "cost": 2.0,
+   "price": 6.99,
+   "food": [
+    "aq_flakes"
+   ],
+   "behaviour": "swim",
+   "search": [
+    "goldfish"
+   ],
+   "mix": true
+  },
+  {
+   "id": "neon_tetra",
+   "group": "fish",
+   "en": "Neon Tetra",
+   "tr": "Neon Tetra",
+   "habitat": "aquarium",
+   "size": 0.032,
+   "space": 1,
+   "cost": 0.9,
+   "price": 2.49,
+   "food": [
+    "aq_flakes"
+   ],
+   "behaviour": "swim",
+   "school": true,
+   "search": [
+    "neon tetra"
+   ],
+   "mix": true
+  },
+  {
+   "id": "guppy",
+   "group": "fish",
+   "en": "Guppy",
+   "tr": "Lepistes",
+   "habitat": "aquarium",
+   "size": 0.045,
+   "space": 1,
+   "cost": 1.0,
+   "price": 2.99,
+   "food": [
+    "aq_flakes"
+   ],
+   "behaviour": "swim",
+   "search": [
+    "guppy fish"
+   ],
+   "mix": true
+  },
+  {
+   "id": "betta",
+   "group": "fish",
+   "en": "Betta",
+   "tr": "Beta Balığı",
+   "habitat": "aquarium",
+   "size": 0.065,
+   "space": 3,
+   "cost": 4.5,
+   "price": 11.99,
+   "food": [
+    "aq_flakes"
+   ],
+   "behaviour": "swim",
+   "max_per_habitat": 1,
+   "search": [
+    "betta fish",
+    "siamese fighting fish"
+   ],
+   "mix": true
+  },
+  {
+   "id": "angelfish",
+   "group": "fish",
+   "en": "Angelfish",
+   "tr": "Melek Balığı",
+   "habitat": "aquarium",
+   "size": 0.1,
+   "space": 3,
+   "cost": 4.0,
+   "price": 9.99,
+   "food": [
+    "aq_flakes"
+   ],
+   "behaviour": "swim",
+   "search": [
+    "freshwater angelfish"
+   ],
+   "mix": true
+  },
+  {
+   "id": "budgie",
+   "group": "birds",
+   "en": "Budgerigar (Blue)",
+   "tr": "Muhabbet Kuşu (Mavi)",
+   "habitat": "bird_cage",
+   "size": 0.17,
+   "space": 1,
+   "cost": 9.0,
+   "price": 24.99,
+   "food": [
+    "mf_parakeet"
+   ],
+   "behaviour": "perch",
+   "voice": "budgie",
+   "search": [
+    "budgie",
+    "budgerigar",
+    "parakeet"
+   ],
+   "mix": true
+  },
+  {
+   "id": "budgie_green",
+   "group": "birds",
+   "en": "Budgerigar (Green)",
+   "tr": "Muhabbet Kuşu (Yeşil)",
+   "habitat": "bird_cage",
+   "size": 0.17,
+   "space": 1,
+   "cost": 8.0,
+   "price": 22.99,
+   "food": [
+    "mf_parakeet"
+   ],
+   "behaviour": "perch",
+   "voice": "budgie",
+   "search": [
+    "budgie",
+    "parakeet"
+   ],
+   "mix": true,
+   "model": "budgie",
+   "hue": -0.26
+  },
+  {
+   "id": "african_grey",
+   "group": "birds",
+   "en": "African Grey Parrot",
+   "tr": "Jako Papağanı",
+   "habitat": "parrot_cage",
+   "size": 0.32,
+   "space": 2,
+   "cost": 480.0,
+   "price": 1199.0,
+   "food": [
+    "mf_parakeet"
+   ],
+   "behaviour": "perch",
+   "voice": "parrot",
+   "search": [
+    "african grey parrot"
+   ]
+  },
+  {
+   "id": "scarlet_macaw",
+   "group": "birds",
+   "en": "Scarlet Macaw",
+   "tr": "Kırmızı Ara Papağanı",
+   "habitat": "parrot_cage",
+   "size": 0.62,
+   "space": 4,
+   "cost": 900.0,
+   "price": 2299.0,
+   "food": [
+    "mf_parakeet"
+   ],
+   "behaviour": "perch",
+   "solitary": true,
+   "voice": "parrot",
+   "search": [
+    "scarlet macaw",
+    "parrot"
+   ]
+  },
+  {
+   "id": "guinea_pig",
+   "group": "small",
+   "en": "Guinea Pig",
+   "tr": "Kobay",
+   "habitat": "small_cage",
+   "size": 0.25,
+   "space": 2,
+   "cost": 11.0,
+   "price": 29.99,
+   "food": [
+    "mf_hay"
+   ],
+   "behaviour": "scurry",
+   "voice": "guinea_pig",
+   "search": [
+    "guinea pig"
+   ]
+  },
+  {
+   "id": "rabbit",
+   "group": "small",
+   "en": "Dutch Dwarf Rabbit",
+   "tr": "Hollanda Cüce Tavşanı",
+   "habitat": "small_cage",
+   "size": 0.3,
+   "space": 4,
+   "cost": 16.0,
+   "price": 44.99,
+   "food": [
+    "mf_hay"
+   ],
+   "behaviour": "hop",
+   "solitary": true,
+   "search": [
+    "rabbit",
+    "bunny"
+   ]
+  },
+  {
+   "id": "fancy_rat",
+   "group": "small",
+   "en": "Fancy Rat",
+   "tr": "Süs Faresi",
+   "habitat": "small_cage",
+   "size": 0.36,
+   "space": 2,
+   "cost": 5.0,
+   "price": 14.99,
+   "food": [
+    "mf_parakeet",
+    "mf_hay"
+   ],
+   "behaviour": "scurry",
+   "search": [
+    "rat"
+   ]
+  },
+  {
+   "id": "tokay_gecko",
+   "group": "reptiles",
+   "en": "Tokay Gecko",
+   "tr": "Tokay Gekosu",
+   "habitat": "terrarium",
+   "size": 0.28,
+   "space": 2,
+   "cost": 25.0,
+   "price": 59.99,
+   "food": [
+    "sc_mealworms"
+   ],
+   "behaviour": "crawl",
+   "solitary": true,
+   "search": [
+    "tokay gecko",
+    "gecko"
+   ]
+  },
+  {
+   "id": "chameleon",
+   "group": "reptiles",
+   "en": "Veiled Chameleon",
+   "tr": "Peçeli Bukalemun",
+   "habitat": "terrarium",
+   "size": 0.34,
+   "space": 4,
+   "cost": 45.0,
+   "price": 119.0,
+   "food": [
+    "sc_mealworms"
+   ],
+   "behaviour": "crawl",
+   "solitary": true,
+   "search": [
+    "chameleon"
+   ]
+  },
+  {
+   "id": "ball_python",
+   "group": "reptiles",
+   "en": "Ball Python",
+   "tr": "Top Piton",
+   "habitat": "terrarium",
+   "size": 0.32,
+   "space": 4,
+   "cost": 65.0,
+   "price": 159.0,
+   "food": [
+    "sc_feeder_mice"
+   ],
+   "behaviour": "slither",
+   "solitary": true,
+   "voice": "snake_hiss",
+   "search": [
+    "ball python"
+   ]
+  },
+  {
+   "id": "painted_turtle",
+   "group": "reptiles",
+   "en": "Painted Turtle",
+   "tr": "Boyalı Kaplumbağa",
+   "habitat": "terrarium",
+   "size": 0.16,
+   "space": 2,
+   "cost": 12.0,
+   "price": 34.99,
+   "food": [
+    "sc_mealworms"
+   ],
+   "behaviour": "crawl",
+   "search": [
+    "painted turtle",
+    "turtle"
+   ]
+  },
+  {
+   "id": "tarantula",
+   "group": "reptiles",
+   "en": "Tarantula",
+   "tr": "Tarantula",
+   "habitat": "terrarium",
+   "size": 0.13,
+   "space": 4,
+   "cost": 22.0,
+   "price": 59.99,
+   "food": [
+    "sc_mealworms"
+   ],
+   "behaviour": "crawl",
+   "solitary": true,
+   "search": [
+    "tarantula",
+    "spider"
+   ]
+  },
+  {
+   "id": "kitten_ginger",
+   "group": "kittens",
+   "en": "Ginger Tabby Kitten",
+   "tr": "Sarman Kedi Yavrusu",
+   "habitat": "pet_pen",
+   "size": 0.36,
+   "space": 2,
+   "cost": 60.0,
+   "price": 189.0,
+   "food": [
+    "sw_kitten_2kg",
+    "sw_tuna_can",
+    "sw_pouch_box"
+   ],
+   "behaviour": "walk",
+   "voice": "kitten_meow",
+   "search": [
+    "kitten",
+    "cat"
+   ]
+  },
+  {
+   "id": "puppy_shiba",
+   "group": "kittens",
+   "en": "Shiba Inu Puppy",
+   "tr": "Shiba Inu Yavrusu",
+   "habitat": "pet_pen",
+   "size": 0.5,
+   "space": 2,
+   "cost": 300.0,
+   "price": 799.0,
+   "food": [
+    "nv_puppy_3kg",
+    "eo_chicken_can",
+    "eo_beef_can"
+   ],
+   "behaviour": "walk",
+   "voice": "puppy_bark",
+   "search": [
+    "shiba inu",
+    "puppy",
+    "dog"
+   ]
+  }
+ ]
 }

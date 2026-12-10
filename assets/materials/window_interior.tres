@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/window_interior.gdshader" id="1"]
+
+[resource]
+resource_name = "window_interior"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/room_width = 3.0
+shader_parameter/floor_height = 3.0
+shader_parameter/room_depth = 4.0
+shader_parameter/y_offset = 0.2
+shader_parameter/shop = 0.0
+shader_parameter/lit_chance = 0.42
+shader_parameter/day_light = 0.22

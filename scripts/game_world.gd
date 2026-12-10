@@ -18,6 +18,8 @@ var _night_lights: Array[Light3D] = []
 var _store_lights: Array[Light3D] = []
 var _street_amb: AudioStreamPlayer3D
 var _env_t := 0.0
+var _sky_night := -1.0
+var _sky_ms := -100000
 var _autosave_t := 0.0
 const AUTOSAVE_EVERY := 90.0   # real seconds: "Continue" always has a recent save
 
@@ -103,8 +105,14 @@ func apply_quality() -> void:
 
 func _update_environment(_force := false) -> void:
 	var night := Game.night_factor()
-	if _sky:
+	RenderingServer.global_shader_parameter_set("night_factor", night)
+	# sky params change the radiance map: push them only when they moved enough
+	var now := Time.get_ticks_msec()
+	if _sky and (_force or absf(night - _sky_night) > 0.004 or now - _sky_ms > 3000):
 		_sky.set_shader_parameter("night_blend", night)
+		_sky.set_shader_parameter("sky_time", now * 0.001)
+		_sky_night = night
+		_sky_ms = now
 	if _sun:
 		_sun.light_energy = lerpf(float(_sun.get_meta("base", 2.2)), 0.0, smoothstep(0.0, 0.7, night))
 		_sun.visible = _sun.light_energy > 0.01
@@ -112,6 +120,7 @@ func _update_environment(_force := false) -> void:
 		_sun.light_color = Color(1.0, 0.96, 0.9).lerp(Color(1.0, 0.72, 0.48), clampf(night * 2.0, 0.0, 1.0))
 	if _env:
 		_env.background_energy_multiplier = lerpf(1.0, 0.55, night)
+		_env.fog_light_color = Color(0.66, 0.74, 0.84).lerp(Color(0.07, 0.065, 0.075), smoothstep(0.0, 0.8, night))
 	for l in _night_lights:
 		if is_instance_valid(l):
 			l.light_energy = smoothstep(0.3, 0.8, night) * float(l.get_meta("night_energy", 6.0))

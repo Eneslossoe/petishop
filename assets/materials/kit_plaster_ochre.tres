@@ -1,0 +1,14 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/polyhaven/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_diff_1k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/models/polyhaven/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_nor_gl_1k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/models/polyhaven/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_arm_1k.png" id="3"]
+
+[resource]
+resource_name = "kit_plaster_ochre"
+albedo_color = Color(1.2, 1.3, 1.08, 1.0)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+texture_filter = 5

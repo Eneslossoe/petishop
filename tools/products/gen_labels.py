@@ -36,13 +36,13 @@ LAYOUTS = {
 }
 MESH_LAYOUT = {
     "bag_large": "bag", "bag_medium": "bag", "bag_litter": "bag", "pouch_standup": "bag", "can": "can",
-    "can_small": "can", "box_carton": "box", "canister": "canister", "bottle": "bottle", "ball": "ball",
+    "can_small": "can", "box_carton": "box", "box_cage": "box", "canister": "canister", "bottle": "bottle", "ball": "ball",
     "rope_toy": "rope", "card_leash": "card", "card_collar": "card", "bowl": "bowl",
 }
 # physical panel sizes (w, h) in metres, used to keep artwork proportions correct
 PANEL = {
     "bag_large": (0.36, 0.56), "bag_medium": (0.26, 0.40), "bag_litter": (0.40, 0.50), "pouch_standup": (0.16, 0.24),
-    "can": (math.pi * 0.085, 0.112), "can_small": (math.pi * 0.074, 0.044), "box_carton": (0.21, 0.13),
+    "can": (math.pi * 0.085, 0.112), "can_small": (math.pi * 0.074, 0.044), "box_carton": (0.21, 0.13), "box_cage": (0.44, 0.34),
     "canister": (math.pi * 0.075, 0.11), "bottle": (math.pi * 0.066, 0.13), "card_leash": (0.11, 0.3),
     "card_collar": (0.11, 0.24),
 }
@@ -110,6 +110,31 @@ def icon(draw, kind, cx, cy, s, col, bg):
         e(-0.24, -0.72, -0.1, -0.2)
         e(-0.08, -0.7, 0.06, -0.2)
         e(-0.16, -0.17, -0.1, -0.11, bg)
+    elif kind == "lizard":
+        # gecko from above, head up, tail curling down-right
+        e(-0.13, -0.30, 0.13, 0.22)                                   # body
+        e(-0.11, -0.50, 0.11, -0.24)                                  # head
+        for sx in (-1, 1):                                            # splayed legs + toe pads
+            p([(0.08 * sx, -0.16), (0.36 * sx, -0.30), (0.40 * sx, -0.25), (0.10 * sx, -0.08)])
+            p([(0.08 * sx, 0.10), (0.36 * sx, 0.26), (0.32 * sx, 0.31), (0.06 * sx, 0.18)])
+            e(0.34 * sx - 0.05, -0.34, 0.34 * sx + 0.05, -0.24)
+            e(0.34 * sx - 0.05, 0.24, 0.34 * sx + 0.05, 0.34)
+        draw.arc((cx - 0.02 * s, cy + 0.10 * s, cx + 0.40 * s, cy + 0.52 * s), 90, 330, fill=col, width=int(0.07 * s))
+        e(-0.07, -0.44, -0.02, -0.39, bg)
+        e(0.02, -0.44, 0.07, -0.39, bg)
+    elif kind == "snake":
+        # S-curved snake gliding left, tail tapering to the right
+        pts = [(cx + (0.42 - 0.84 * t) * s, cy + 0.16 * s * math.sin(t * math.pi * 2.2) + 0.04 * s)
+               for t in [i / 40 for i in range(41)]]
+        for i in range(40):
+            t = i / 40
+            w = int((0.025 + 0.075 * min(1.0, t * 1.8)) * s)
+            draw.line((pts[i], pts[i + 1]), fill=col, width=w)
+            draw.ellipse((pts[i + 1][0] - w / 2, pts[i + 1][1] - w / 2, pts[i + 1][0] + w / 2, pts[i + 1][1] + w / 2), fill=col)
+        hx, hy = pts[-1]
+        draw.ellipse((hx - 0.13 * s, hy - 0.075 * s, hx + 0.03 * s, hy + 0.075 * s), fill=col)
+        draw.ellipse((hx - 0.085 * s, hy - 0.045 * s, hx - 0.05 * s, hy - 0.01 * s), fill=bg)
+        draw.line((hx - 0.13 * s, hy + 0.01 * s, hx - 0.21 * s, hy + 0.01 * s), fill=col, width=max(1, int(0.012 * s)))
     else:  # paw
         e(-0.22, -0.02, 0.22, 0.34)
         for (x, y) in ((-0.3, -0.24), (-0.1, -0.4), (0.1, -0.4), (0.3, -0.24)):
@@ -211,7 +236,8 @@ def front_panel(p, w_m, h_m, px_per_m=1800):
     text_c(d, W / 2, H * 0.045, p["brand"].upper(), fb, c1, tracking=W * 0.008)
     ft = font("Inter_500Medium.ttf", H * 0.018)
     tag = {"toys": "MADE FOR PLAY", "accessories": "OUTDOOR GEAR", "care": "GROOMING ESSENTIALS",
-           "litter": "CLEAN HOME CARE", "aquatics": "AQUARIUM SCIENCE"}.get(p["category"], "CRAFTED NUTRITION")
+           "litter": "CLEAN HOME CARE", "aquatics": "AQUARIUM SCIENCE", "reptiles": "EXOTIC NUTRITION",
+           "habitats": "HOMES FOR SMALL PETS"}.get(p["category"], "CRAFTED NUTRITION")
     text_c(d, W / 2, H * 0.045 + fb.size * 1.12, f"{tag}  ·  EST. 2009", ft, mix(c1, c0, 0.35))
     d.rectangle((m, H * 0.19, W - m, H * 0.19 + H * 0.006), fill=c2)
     # hero window
@@ -250,8 +276,11 @@ def front_panel(p, w_m, h_m, px_per_m=1800):
     fsm = font("Inter_500Medium.ttf", H * 0.017)
     desc = {"dog_food": "Complete food for dogs", "cat_food": "Complete food for cats", "treats": "Complementary treat",
             "litter": "Natural clumping clay", "aquatics": "For tropical aquariums", "birds_small": "Daily nutrition",
-            "care": "Dermatologically tested", "toys": "Durable play", "accessories": "Built to last"}[p["category"]]
-    for i, line in enumerate(wrap(d, desc + ". Made with responsibly sourced ingredients.", fsm, W * 0.5)):
+            "care": "Dermatologically tested", "toys": "Durable play", "accessories": "Built to last",
+            "reptiles": "For insect- and meat-eating reptiles",
+            "habitats": "Easy tool-free assembly"}[p["category"]]
+    tail = ". Built from recyclable materials." if p["category"] == "habitats" else ". Made with responsibly sourced ingredients."
+    for i, line in enumerate(wrap(d, desc + tail, fsm, W * 0.5)):
         d.text((m, H * 0.76 + fs.size * 1.15 + i * fsm.size * 1.3), line, font=fsm, fill=mix(c1, c0, 0.25))
     paw(d, W - m - H * 0.06, H * 0.86, H * 0.11, c2)
     d.rectangle((0, H - H * 0.035, W, H), fill=c2)
@@ -273,6 +302,10 @@ INGREDIENTS = {
             "panthenol, citric acid, preservative.",
     "toys": "Natural rubber / cotton. Supervise play. Replace when worn.",
     "accessories": "Nylon webbing, zinc alloy hardware. Hand wash only.",
+    "habitats": "Powder-coated steel wire, recyclable polypropylene base, glass (aquarium). Contents: frame, base tray, "
+                "feeders, perches / filter, assembly guide. Not a toy. Keep small parts away from children.",
+    "reptiles": "Whole insects / whole prey, nothing added. Thaw frozen items at room temperature before feeding. "
+                "Do not refreeze. Keep out of reach of children.",
 }
 
 
@@ -288,9 +321,16 @@ def back_panel(p, w_m, h_m, px_per_m=1800):
     fh = font("BarlowCondensed_700Bold.ttf", H * 0.03)
     fp = font("Inter_400Regular.ttf", H * 0.0145)
     y = H * 0.15
-    for head, body in (("INGREDIENTS", INGREDIENTS[p["category"]]),
-                       ("ANALYTICAL CONSTITUENTS", "Protein 28%, Fat content 16%, Crude fibre 3%, Crude ash 7.5%, "
-                                                    "Moisture 8%, Calcium 1.2%, Phosphorus 0.9%, Omega-3 0.6%.")):
+    feed_head = "FEEDING GUIDE" if p["category"] == "reptiles" else "FEEDING GUIDE (g/day)"
+    sections = (("INGREDIENTS", INGREDIENTS[p["category"]]),
+                ("ANALYTICAL CONSTITUENTS", "Protein 28%, Fat content 16%, Crude fibre 3%, Crude ash 7.5%, "
+                                            "Moisture 8%, Calcium 1.2%, Phosphorus 0.9%, Omega-3 0.6%."))
+    if p["category"] == "habitats":
+        feed_head = "SPECIFICATIONS"
+        sections = (("MATERIALS & CONTENTS", INGREDIENTS["habitats"]),
+                    ("CARE", "Wipe clean with warm water and a mild detergent. Place away from draughts, "
+                             "direct sunlight and radiators."))
+    for head, body in sections:
         d.text((m, y), head, font=fh, fill=c0)
         y += fh.size * 1.25
         for line in wrap(d, body, fp, W - 2 * m):
@@ -298,10 +338,16 @@ def back_panel(p, w_m, h_m, px_per_m=1800):
             y += fp.size * 1.35
         y += fp.size
     # feeding table
-    d.text((m, y), "FEEDING GUIDE (g/day)", font=fh, fill=c0)
+    d.text((m, y), feed_head, font=fh, fill=c0)
     y += fh.size * 1.3
     rows = [("Weight", "Low activity", "Active"), ("5 kg", "85", "105"), ("10 kg", "140", "175"),
             ("20 kg", "235", "290"), ("30 kg", "320", "395")]
+    if p["category"] == "habitats":
+        rows = [("", "", "")] + [(a, b, "") for a, b in p.get("specs", [])]
+    if p["category"] == "reptiles":
+        rows = [("Animal", "Juvenile", "Adult"), ("Gecko", "5-8 daily", "6-10 / 2 days"),
+                ("Chameleon", "5-10 daily", "8-12 / 2 days"), ("Ball python", "1 / 5 days", "1-2 / 10 days"),
+                ("Turtle", "3-5 daily", "5-8 / 2 days")]
     cw = (W - 2 * m) / 3
     for i, row in enumerate(rows):
         if i % 2 == 0:
@@ -313,8 +359,12 @@ def back_panel(p, w_m, h_m, px_per_m=1800):
     bw, bh = W * 0.42, H * 0.07
     barcode(d, W - m - bw, H - bh - H * 0.08, bw, bh, p["id"])
     fsm = font("Inter_400Regular.ttf", H * 0.012)
-    d.text((m, H - H * 0.1), f"LOT {abs(hash(p['id'])) % 99999:05d}  BEST BEFORE 06/2028", font=fsm, fill=c0)
-    d.text((m, H - H * 0.08), "Store in a cool, dry place. Keep fresh water available.", font=fsm, fill=c0)
+    if p["category"] == "habitats":
+        d.text((m, H - H * 0.1), f"MODEL {p['id'].upper()}  ·  2-YEAR WARRANTY", font=fsm, fill=c0)
+        d.text((m, H - H * 0.08), "Assembly guide inside. Keep packaging for transport.", font=fsm, fill=c0)
+    else:
+        d.text((m, H - H * 0.1), f"LOT {abs(hash(p['id'])) % 99999:05d}  BEST BEFORE 06/2028", font=fsm, fill=c0)
+        d.text((m, H - H * 0.08), "Store in a cool, dry place. Keep fresh water available.", font=fsm, fill=c0)
     d.rectangle((0, H - H * 0.035, W, H), fill=c2)
     return im.resize((W // SS, H // SS), Image.LANCZOS)
 
