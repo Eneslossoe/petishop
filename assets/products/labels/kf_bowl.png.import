@@ -3,26 +3,27 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvtanxbiqxnjl"
-path.s3tc="res://.godot/imported/kf_bowl.png-9c3c762201b3754e98813c377891221a.s3tc.ctex"
+path.bptc="res://.godot/imported/kf_bowl.png-9c3c762201b3754e98813c377891221a.bptc.ctex"
+path.astc="res://.godot/imported/kf_bowl.png-9c3c762201b3754e98813c377891221a.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/products/labels/kf_bowl.png"
-dest_files=["res://.godot/imported/kf_bowl.png-9c3c762201b3754e98813c377891221a.s3tc.ctex"]
+dest_files=["res://.godot/imported/kf_bowl.png-9c3c762201b3754e98813c377891221a.bptc.ctex", "res://.godot/imported/kf_bowl.png-9c3c762201b3754e98813c377891221a.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=2
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

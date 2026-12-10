@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://de4gedqxrywf5"
 path.bptc="res://.godot/imported/fine_grained_wood_nor_gl_2k.jpg-83ac2111b7dce54c309aaa06124c1f5d.bptc.ctex"
+path.astc="res://.godot/imported/fine_grained_wood_nor_gl_2k.jpg-83ac2111b7dce54c309aaa06124c1f5d.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/fine_grained_wood/fine_grained_wood_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/fine_grained_wood_nor_gl_2k.jpg-83ac2111b7dce54c309aaa06124c1f5d.bptc.ctex"]
+dest_files=["res://.godot/imported/fine_grained_wood_nor_gl_2k.jpg-83ac2111b7dce54c309aaa06124c1f5d.bptc.ctex", "res://.godot/imported/fine_grained_wood_nor_gl_2k.jpg-83ac2111b7dce54c309aaa06124c1f5d.astc.ctex"]
 
 [params]
 

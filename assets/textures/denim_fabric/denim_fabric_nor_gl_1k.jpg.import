@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc4qou3brn1lg"
 path.bptc="res://.godot/imported/denim_fabric_nor_gl_1k.jpg-91f5a655f5f6ba2ee1a76897103c0534.bptc.ctex"
+path.astc="res://.godot/imported/denim_fabric_nor_gl_1k.jpg-91f5a655f5f6ba2ee1a76897103c0534.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/denim_fabric/denim_fabric_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/denim_fabric_nor_gl_1k.jpg-91f5a655f5f6ba2ee1a76897103c0534.bptc.ctex"]
+dest_files=["res://.godot/imported/denim_fabric_nor_gl_1k.jpg-91f5a655f5f6ba2ee1a76897103c0534.bptc.ctex", "res://.godot/imported/denim_fabric_nor_gl_1k.jpg-91f5a655f5f6ba2ee1a76897103c0534.astc.ctex"]
 
 [params]
 

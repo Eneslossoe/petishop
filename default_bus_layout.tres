@@ -1,4 +1,9 @@
-[gd_resource type="AudioBusLayout" load_steps=3 format=3]
+[gd_resource type="AudioBusLayout" format=3 uid="uid://i70m4arjpsnf"]
+
+[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_master"]
+resource_name = "Limiter"
+ceiling_db = -0.8
+threshold_db = -3.0
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_store"]
 resource_name = "Reverb"
@@ -8,11 +13,6 @@ spread = 0.8
 hipass = 0.15
 dry = 0.92
 wet = 0.12
-
-[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_master"]
-resource_name = "Limiter"
-ceiling_db = -0.8
-threshold_db = -3.0
 
 [resource]
 bus/0/effect/0/effect = SubResource("AudioEffectLimiter_master")

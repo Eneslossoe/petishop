@@ -147,11 +147,26 @@ static func modal(width := 720, height := 0) -> Array:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
 	var p := panel(26)
-	p.custom_minimum_size = Vector2(width, height)
 	center.add_child(p)
+	# content scrolls when the screen is smaller than the panel (phones, small windows)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	p.add_child(sc)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
-	p.add_child(v)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.add_child(v)
+	var fit := func():
+		if not is_instance_valid(root) or not root.is_inside_tree():
+			return
+		var need := v.get_combined_minimum_size()
+		var avail := root.get_viewport_rect().size - Vector2(52 + 32, 52 + 32)
+		sc.custom_minimum_size = Vector2(minf(maxf(width, need.x), avail.x), minf(maxf(height, need.y), avail.y))
+	v.minimum_size_changed.connect(fit)
+	root.ready.connect(fit)
+	root.resized.connect(fit)
 	return [root, v]
 
 
@@ -159,6 +174,14 @@ static func header(v: VBoxContainer, text: String, on_close: Callable) -> void:
 	var h := HBoxContainer.new()
 	h.add_child(title(text, 30))
 	h.add_child(hspacer())
+	if Settings.touch_active():
+		var cb := button(TranslationServer.translate("UI_CLOSE"))
+		cb.custom_minimum_size = Vector2(120, 52)
+		cb.pressed.connect(on_close)
+		h.add_child(cb)
+		v.add_child(h)
+		v.add_child(hsep())
+		return
 	var esc := HBoxContainer.new()
 	esc.add_theme_constant_override("separation", 6)
 	esc.add_child(keycap("Esc"))

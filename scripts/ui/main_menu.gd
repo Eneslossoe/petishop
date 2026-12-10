@@ -28,6 +28,7 @@ func _ready() -> void:
 	var we := store.find_children("*", "WorldEnvironment", true, false)
 	if not we.is_empty():
 		Settings.apply_environment((we[0] as WorldEnvironment).environment)
+	Settings.apply_light_shadows(store.find_children("*", "Light3D", true, false))
 	_cam = Camera3D.new()
 	_cam.fov = 58.0
 	add_child(_cam)
@@ -182,6 +183,14 @@ func _close_overlay() -> void:
 		_overlay.queue_free()
 		_overlay = null
 	_menu.visible = true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _overlay:
+		if _overlay.has_method("on_escape"):
+			_overlay.on_escape()
+		else:
+			_close_overlay()
 
 
 func _unhandled_input(event: InputEvent) -> void:

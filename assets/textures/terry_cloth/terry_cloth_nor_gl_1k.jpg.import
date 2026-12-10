@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://basmf8xt3k0rc"
 path.bptc="res://.godot/imported/terry_cloth_nor_gl_1k.jpg-87c8f30cfb42613a74b866a1b4a31f70.bptc.ctex"
+path.astc="res://.godot/imported/terry_cloth_nor_gl_1k.jpg-87c8f30cfb42613a74b866a1b4a31f70.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/terry_cloth/terry_cloth_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/terry_cloth_nor_gl_1k.jpg-87c8f30cfb42613a74b866a1b4a31f70.bptc.ctex"]
+dest_files=["res://.godot/imported/terry_cloth_nor_gl_1k.jpg-87c8f30cfb42613a74b866a1b4a31f70.bptc.ctex", "res://.godot/imported/terry_cloth_nor_gl_1k.jpg-87c8f30cfb42613a74b866a1b4a31f70.astc.ctex"]
 
 [params]
 

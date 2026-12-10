@@ -185,13 +185,13 @@ size = Vector3(0.2, 3, 5.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_4lny5"]
 size = Vector3(0.2, 3, 5.2)
 
-[node name="Store" type="Node3D" unique_id=214665446]
+[node name="Store" type="Node3D" unique_id=853599780]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2072781930]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1473120872]
 environment = SubResource("Environment_w3x4o")
 camera_attributes = SubResource("CameraAttributesPractical_7s3bl")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=27758400]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=598301009]
 transform = Transform3D(-0.9083089, 0.22976659, -0.3495459, 0, 0.83563423, 0.5492864, 0.41830015, 0.49892175, -0.75901395, 0, 0, 0)
 light_color = Color(1, 0.95, 0.88, 1)
 light_energy = 2.2
@@ -200,11 +200,11 @@ shadow_enabled = true
 directional_shadow_max_distance = 60.0
 sky_mode = 1
 
-[node name="VoxelGI" type="VoxelGI" parent="." unique_id=358891450]
+[node name="VoxelGI" type="VoxelGI" parent="." unique_id=1525603806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.45, 8.1)
 size = Vector3(16.8, 5, 17)
 
-[node name="ProbeSales" type="ReflectionProbe" parent="." unique_id=891271323]
+[node name="ProbeSales" type="ReflectionProbe" parent="." unique_id=348197768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.3, 6)
 max_distance = 30.0
 size = Vector3(16, 4.6, 12)
@@ -215,7 +215,7 @@ ambient_mode = 2
 ambient_color = Color(0.32, 0.3, 0.28, 1)
 ambient_color_energy = 0.35
 
-[node name="ProbeStoreroom" type="ReflectionProbe" parent="." unique_id=1740154862]
+[node name="ProbeStoreroom" type="ReflectionProbe" parent="." unique_id=295444537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.7, 14.25)
 max_distance = 30.0
 size = Vector3(16, 3.4, 4)
@@ -226,32 +226,32 @@ ambient_mode = 2
 ambient_color = Color(0.32, 0.3, 0.28, 1)
 ambient_color_energy = 0.35
 
-[node name="Architecture" type="Node3D" parent="." unique_id=1413863674]
+[node name="Architecture" type="Node3D" parent="." unique_id=1872181418]
 
-[node name="Shell" type="Node3D" parent="Architecture" unique_id=1278203729 instance=ExtResource("4_yu5ma")]
+[node name="Shell" type="Node3D" parent="Architecture" unique_id=1197857018 instance=ExtResource("4_yu5ma")]
 
 [node name="Ducts" type="Node3D" parent="Architecture" unique_id=1910793661 instance=ExtResource("5_ehu0g")]
 
 [node name="StreetFacade" type="Node3D" parent="Architecture" unique_id=1241315813 instance=ExtResource("6_3j6e1")]
 
-[node name="Lighting" type="Node3D" parent="." unique_id=917257085]
+[node name="Lighting" type="Node3D" parent="." unique_id=1454874474]
 
 [node name="Rail_24" type="Node3D" parent="Lighting" unique_id=2086587195 instance=ExtResource("7_mflk3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 3.86, 1)
 
-[node name="Spot_0" type="Node3D" parent="Lighting" unique_id=1047410616]
+[node name="Spot_0" type="Node3D" parent="Lighting" unique_id=1473276186]
 transform = Transform3D(0.1915103, 0, -0.9814906, 0, 1, 0, 0.9814906, 0, 0.1915103, 2.4, 3.824, 1.6)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_0" unique_id=266614235]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_0" unique_id=339856512]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_0" unique_id=2019482984]
+[node name="Head" type="Node3D" parent="Lighting/Spot_0" unique_id=1903643638]
 transform = Transform3D(1, 0, 0, 0, 0.7823995, 0.6227769, 0, -0.6227769, 0.7823995, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_0/Head" unique_id=574936187]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_0/Head" unique_id=1432173544]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_0/Head" unique_id=2054592073]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_0/Head" unique_id=970718533]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -263,19 +263,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_1" type="Node3D" parent="Lighting" unique_id=350914139]
+[node name="Spot_1" type="Node3D" parent="Lighting" unique_id=493631958]
 transform = Transform3D(-0.1915104, 0, -0.9814906, 0, 1, 0, 0.9814906, 0, -0.1915104, 2.4, 3.824, 3.4)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_1" unique_id=519267785]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_1" unique_id=1088718575]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_1" unique_id=1358815498]
+[node name="Head" type="Node3D" parent="Lighting/Spot_1" unique_id=874143096]
 transform = Transform3D(1, 0, 0, 0, 0.7823995, 0.6227769, 0, -0.6227769, 0.7823995, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_1/Head" unique_id=1229403609]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_1/Head" unique_id=627214992]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_1/Head" unique_id=397968758]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_1/Head" unique_id=1668335298]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -286,19 +286,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_2" type="Node3D" parent="Lighting" unique_id=1649199967]
+[node name="Spot_2" type="Node3D" parent="Lighting" unique_id=1084704398]
 transform = Transform3D(0.19151042, 0, -0.98149055, 0, 1, 0, 0.98149055, 0, 0.19151042, 2.4, 3.824, 5.2)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_2" unique_id=2066314280]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_2" unique_id=221152647]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_2" unique_id=1438469699]
+[node name="Head" type="Node3D" parent="Lighting/Spot_2" unique_id=553072946]
 transform = Transform3D(1, 0, 0, 0, 0.7823995, 0.6227769, 0, -0.6227769, 0.7823995, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_2/Head" unique_id=2143476972]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_2/Head" unique_id=587168955]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_2/Head" unique_id=1068571533]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_2/Head" unique_id=1913524070]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -310,19 +310,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_3" type="Node3D" parent="Lighting" unique_id=1359557686]
+[node name="Spot_3" type="Node3D" parent="Lighting" unique_id=1820956481]
 transform = Transform3D(-0.1915104, 0, -0.9814906, 0, 1, 0, 0.9814906, 0, -0.1915104, 2.4, 3.824, 7)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_3" unique_id=879142937]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_3" unique_id=1186681574]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_3" unique_id=1959355026]
+[node name="Head" type="Node3D" parent="Lighting/Spot_3" unique_id=459239919]
 transform = Transform3D(1, 0, 0, 0, 0.7823995, 0.6227769, 0, -0.6227769, 0.7823995, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_3/Head" unique_id=409838090]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_3/Head" unique_id=2126814684]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_3/Head" unique_id=691696871]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_3/Head" unique_id=1769604638]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -333,19 +333,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_4" type="Node3D" parent="Lighting" unique_id=1466634646]
+[node name="Spot_4" type="Node3D" parent="Lighting" unique_id=74085069]
 transform = Transform3D(0.19151019, 0, -0.9814906, 0, 1, 0, 0.9814906, 0, 0.19151019, 2.4, 3.824, 8.8)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_4" unique_id=1000066516]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_4" unique_id=1590260986]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_4" unique_id=132225983]
+[node name="Head" type="Node3D" parent="Lighting/Spot_4" unique_id=1586055705]
 transform = Transform3D(1, 0, 0, 0, 0.7823995, 0.6227769, 0, -0.6227769, 0.7823995, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_4/Head" unique_id=1105255760]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_4/Head" unique_id=329465228]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_4/Head" unique_id=419627702]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_4/Head" unique_id=1653256769]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -357,19 +357,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_5" type="Node3D" parent="Lighting" unique_id=203711766]
+[node name="Spot_5" type="Node3D" parent="Lighting" unique_id=303098142]
 transform = Transform3D(-0.19151062, 0, -0.98149055, 0, 1, 0, 0.98149055, 0, -0.19151062, 2.4, 3.824, 10.6)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_5" unique_id=254743239]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_5" unique_id=1753354964]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_5" unique_id=284536271]
+[node name="Head" type="Node3D" parent="Lighting/Spot_5" unique_id=1747902120]
 transform = Transform3D(1, 0, 0, 0, 0.7823994, 0.6227769, 0, -0.6227769, 0.7823994, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_5/Head" unique_id=580675531]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_5/Head" unique_id=1114111056]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_5/Head" unique_id=1394925659]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_5/Head" unique_id=840108015]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -380,22 +380,22 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Rail_69" type="Node3D" parent="Lighting" unique_id=1040514735 instance=ExtResource("7_mflk3")]
+[node name="Rail_69" type="Node3D" parent="Lighting" unique_id=707179340 instance=ExtResource("7_mflk3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 3.86, 1)
 
-[node name="Spot_6" type="Node3D" parent="Lighting" unique_id=155721877]
+[node name="Spot_6" type="Node3D" parent="Lighting" unique_id=1838366988]
 transform = Transform3D(0.2169304, 0, -0.97618705, 0, 1, 0, 0.97618705, 0, 0.2169304, 6.9, 3.824, 1.6)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_6" unique_id=1262536103]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_6" unique_id=735971605]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_6" unique_id=1328500313]
+[node name="Head" type="Node3D" parent="Lighting/Spot_6" unique_id=1551114230]
 transform = Transform3D(1, 0, 0, 0, 0.845858, 0.53340816, 0, -0.53340816, 0.845858, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_6/Head" unique_id=2136081935]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_6/Head" unique_id=2083144189]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_6/Head" unique_id=1759956549]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_6/Head" unique_id=1386831154]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -407,19 +407,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_7" type="Node3D" parent="Lighting" unique_id=302861526]
+[node name="Spot_7" type="Node3D" parent="Lighting" unique_id=209279510]
 transform = Transform3D(-0.2169305, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.2169305, 6.9, 3.824, 3.4)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_7" unique_id=850131275]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_7" unique_id=854009293]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_7" unique_id=1279725076]
+[node name="Head" type="Node3D" parent="Lighting/Spot_7" unique_id=745710656]
 transform = Transform3D(1, 0, 0, 0, 0.84585804, 0.53340805, 0, -0.53340805, 0.84585804, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_7/Head" unique_id=1976267009]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_7/Head" unique_id=705948472]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_7/Head" unique_id=633024789]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_7/Head" unique_id=1146073124]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -430,19 +430,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_8" type="Node3D" parent="Lighting" unique_id=1058848649]
+[node name="Spot_8" type="Node3D" parent="Lighting" unique_id=542370634]
 transform = Transform3D(0.21693052, 0, -0.97618705, 0, 1, 0, 0.97618705, 0, 0.21693052, 6.9, 3.824, 5.2)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_8" unique_id=1618521058]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_8" unique_id=857796128]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_8" unique_id=2080232628]
+[node name="Head" type="Node3D" parent="Lighting/Spot_8" unique_id=1644810502]
 transform = Transform3D(1, 0, 0, 0, 0.845858, 0.53340816, 0, -0.53340816, 0.845858, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_8/Head" unique_id=1660340353]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_8/Head" unique_id=2051555655]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_8/Head" unique_id=1257817847]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_8/Head" unique_id=1606875609]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -454,19 +454,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_9" type="Node3D" parent="Lighting" unique_id=1576396860]
+[node name="Spot_9" type="Node3D" parent="Lighting" unique_id=283713027]
 transform = Transform3D(-0.2169305, 0, 0.97618705, 0, 1, 0, -0.97618705, 0, -0.2169305, 6.9, 3.824, 7)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_9" unique_id=1555354353]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_9" unique_id=169198278]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_9" unique_id=287621634]
+[node name="Head" type="Node3D" parent="Lighting/Spot_9" unique_id=1747949717]
 transform = Transform3D(1, 0, 0, 0, 0.84585804, 0.53340805, 0, -0.53340805, 0.84585804, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_9/Head" unique_id=610703869]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_9/Head" unique_id=1599919664]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_9/Head" unique_id=1516127226]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_9/Head" unique_id=1688266752]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -477,19 +477,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_10" type="Node3D" parent="Lighting" unique_id=1919694440]
+[node name="Spot_10" type="Node3D" parent="Lighting" unique_id=755283133]
 transform = Transform3D(0.21693029, 0, -0.9761871, 0, 1, 0, 0.9761871, 0, 0.21693029, 6.9, 3.824, 8.8)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_10" unique_id=637899220]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_10" unique_id=1589327020]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_10" unique_id=200005747]
+[node name="Head" type="Node3D" parent="Lighting/Spot_10" unique_id=1438851728]
 transform = Transform3D(1, 0, 0, 0, 0.84585804, 0.5334081, 0, -0.5334081, 0.84585804, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_10/Head" unique_id=754578446]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_10/Head" unique_id=2062467979]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_10/Head" unique_id=2126462949]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_10/Head" unique_id=512629976]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -501,19 +501,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_11" type="Node3D" parent="Lighting" unique_id=2028992994]
+[node name="Spot_11" type="Node3D" parent="Lighting" unique_id=1280451592]
 transform = Transform3D(-0.21693084, 0, 0.976187, 0, 1, 0, -0.976187, 0, -0.21693084, 6.9, 3.824, 10.6)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_11" unique_id=118448355]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_11" unique_id=1660134100]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_11" unique_id=1285464464]
+[node name="Head" type="Node3D" parent="Lighting/Spot_11" unique_id=473173424]
 transform = Transform3D(1, 0, 0, 0, 0.84585804, 0.53340805, 0, -0.53340805, 0.84585804, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_11/Head" unique_id=1026530037]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_11/Head" unique_id=1508429065]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_11/Head" unique_id=1123997315]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_11/Head" unique_id=775299156]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -524,22 +524,22 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Rail_104" type="Node3D" parent="Lighting" unique_id=1601070010 instance=ExtResource("7_mflk3")]
+[node name="Rail_104" type="Node3D" parent="Lighting" unique_id=1123017702 instance=ExtResource("7_mflk3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 3.86, 1)
 
-[node name="Spot_12" type="Node3D" parent="Lighting" unique_id=899048784]
+[node name="Spot_12" type="Node3D" parent="Lighting" unique_id=1397510202]
 transform = Transform3D(0.2290393, 0, -0.97341716, 0, 1, 0, 0.97341716, 0, 0.2290393, 10.4, 3.824, 1.6)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_12" unique_id=1873940505]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_12" unique_id=804716617]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_12" unique_id=1765917585]
+[node name="Head" type="Node3D" parent="Lighting/Spot_12" unique_id=1494020155]
 transform = Transform3D(1, 0, 0, 0, 0.85852426, 0.512773, 0, -0.512773, 0.85852426, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_12/Head" unique_id=1022365920]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_12/Head" unique_id=922758791]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_12/Head" unique_id=106718733]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_12/Head" unique_id=1981330171]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -551,19 +551,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_13" type="Node3D" parent="Lighting" unique_id=1506073063]
+[node name="Spot_13" type="Node3D" parent="Lighting" unique_id=658306673]
 transform = Transform3D(-0.22903925, 0, 0.97341716, 0, 1, 0, -0.97341716, 0, -0.22903925, 10.4, 3.824, 3.4)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_13" unique_id=234017131]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_13" unique_id=36846817]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_13" unique_id=1031970940]
+[node name="Head" type="Node3D" parent="Lighting/Spot_13" unique_id=1664055211]
 transform = Transform3D(1, 0, 0, 0, 0.85852414, 0.5127731, 0, -0.5127731, 0.85852414, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_13/Head" unique_id=974433218]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_13/Head" unique_id=1568507270]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_13/Head" unique_id=72289824]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_13/Head" unique_id=340766471]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -574,19 +574,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_14" type="Node3D" parent="Lighting" unique_id=341459816]
+[node name="Spot_14" type="Node3D" parent="Lighting" unique_id=2142386669]
 transform = Transform3D(0.2290394, 0, -0.97341716, 0, 1, 0, 0.97341716, 0, 0.2290394, 10.4, 3.824, 5.2)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_14" unique_id=1839771055]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_14" unique_id=695822505]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_14" unique_id=24782690]
+[node name="Head" type="Node3D" parent="Lighting/Spot_14" unique_id=1972765761]
 transform = Transform3D(1, 0, 0, 0, 0.85852426, 0.512773, 0, -0.512773, 0.85852426, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_14/Head" unique_id=1546688265]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_14/Head" unique_id=853443571]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_14/Head" unique_id=542756489]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_14/Head" unique_id=482942597]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -598,19 +598,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_15" type="Node3D" parent="Lighting" unique_id=908920758]
+[node name="Spot_15" type="Node3D" parent="Lighting" unique_id=1265825711]
 transform = Transform3D(-0.22903925, 0, 0.97341716, 0, 1, 0, -0.97341716, 0, -0.22903925, 10.4, 3.824, 7)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_15" unique_id=408618760]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_15" unique_id=1155651970]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_15" unique_id=1873651413]
+[node name="Head" type="Node3D" parent="Lighting/Spot_15" unique_id=1993780364]
 transform = Transform3D(1, 0, 0, 0, 0.85852414, 0.5127731, 0, -0.5127731, 0.85852414, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_15/Head" unique_id=1787488100]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_15/Head" unique_id=1904084410]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_15/Head" unique_id=671666127]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_15/Head" unique_id=1641667953]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -621,19 +621,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_16" type="Node3D" parent="Lighting" unique_id=1745319670]
+[node name="Spot_16" type="Node3D" parent="Lighting" unique_id=809322498]
 transform = Transform3D(0.22903918, 0, -0.9734172, 0, 1, 0, 0.9734172, 0, 0.22903918, 10.4, 3.824, 8.8)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_16" unique_id=1423936010]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_16" unique_id=1620532007]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_16" unique_id=1456235718]
+[node name="Head" type="Node3D" parent="Lighting/Spot_16" unique_id=1823467794]
 transform = Transform3D(1, 0, 0, 0, 0.85852426, 0.5127729, 0, -0.5127729, 0.85852426, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_16/Head" unique_id=729258093]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_16/Head" unique_id=983862582]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_16/Head" unique_id=1421955386]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_16/Head" unique_id=893961218]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -645,19 +645,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_17" type="Node3D" parent="Lighting" unique_id=1938258760]
+[node name="Spot_17" type="Node3D" parent="Lighting" unique_id=63382030]
 transform = Transform3D(-0.22903949, 0, 0.9734171, 0, 1, 0, -0.9734171, 0, -0.22903949, 10.4, 3.824, 10.6)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_17" unique_id=1998486864]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_17" unique_id=133301345]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_17" unique_id=1693420167]
+[node name="Head" type="Node3D" parent="Lighting/Spot_17" unique_id=381690076]
 transform = Transform3D(1, 0, 0, 0, 0.85852414, 0.51277316, 0, -0.51277316, 0.85852414, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_17/Head" unique_id=2070371051]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_17/Head" unique_id=1637644635]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_17/Head" unique_id=338053535]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_17/Head" unique_id=161914975]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -668,22 +668,22 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Rail_144" type="Node3D" parent="Lighting" unique_id=1098807726 instance=ExtResource("7_mflk3")]
+[node name="Rail_144" type="Node3D" parent="Lighting" unique_id=1075815207 instance=ExtResource("7_mflk3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 3.86, 1)
 
-[node name="Spot_18" type="Node3D" parent="Lighting" unique_id=1850499963]
+[node name="Spot_18" type="Node3D" parent="Lighting" unique_id=1127672501]
 transform = Transform3D(0.274721, 0, 0.961524, 0, 1, 0, -0.961524, 0, 0.274721, 14.4, 3.824, 1.6)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_18" unique_id=1572844992]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_18" unique_id=1765140831]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_18" unique_id=794701583]
+[node name="Head" type="Node3D" parent="Lighting/Spot_18" unique_id=1818294256]
 transform = Transform3D(1, 0, 0, 0, 0.87440544, 0.4851959, 0, -0.4851959, 0.87440544, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_18/Head" unique_id=14324874]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_18/Head" unique_id=805535975]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_18/Head" unique_id=485446711]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_18/Head" unique_id=1872309976]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -695,19 +695,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_19" type="Node3D" parent="Lighting" unique_id=728603651]
+[node name="Spot_19" type="Node3D" parent="Lighting" unique_id=1023304305]
 transform = Transform3D(-0.2747211, 0, 0.96152395, 0, 1, 0, -0.96152395, 0, -0.2747211, 14.4, 3.824, 3.4)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_19" unique_id=2145588675]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_19" unique_id=1669853388]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_19" unique_id=103244496]
+[node name="Head" type="Node3D" parent="Lighting/Spot_19" unique_id=1115595558]
 transform = Transform3D(1, 0, 0, 0, 0.87440544, 0.4851959, 0, -0.4851959, 0.87440544, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_19/Head" unique_id=1643171876]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_19/Head" unique_id=1666758325]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_19/Head" unique_id=676186370]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_19/Head" unique_id=1857209314]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -718,19 +718,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_20" type="Node3D" parent="Lighting" unique_id=1646814633]
+[node name="Spot_20" type="Node3D" parent="Lighting" unique_id=638051364]
 transform = Transform3D(0.27472112, 0, 0.96152395, 0, 1, 0, -0.96152395, 0, 0.27472112, 14.4, 3.824, 5.2)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_20" unique_id=1073726376]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_20" unique_id=128913912]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_20" unique_id=214325462]
+[node name="Head" type="Node3D" parent="Lighting/Spot_20" unique_id=1302261684]
 transform = Transform3D(1, 0, 0, 0, 0.87440544, 0.4851959, 0, -0.4851959, 0.87440544, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_20/Head" unique_id=2130433886]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_20/Head" unique_id=82448595]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_20/Head" unique_id=168353487]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_20/Head" unique_id=1563205997]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -742,19 +742,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_21" type="Node3D" parent="Lighting" unique_id=1039210988]
+[node name="Spot_21" type="Node3D" parent="Lighting" unique_id=856444062]
 transform = Transform3D(-0.2747211, 0, 0.96152395, 0, 1, 0, -0.96152395, 0, -0.2747211, 14.4, 3.824, 7)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_21" unique_id=1771758394]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_21" unique_id=322926826]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_21" unique_id=426574415]
+[node name="Head" type="Node3D" parent="Lighting/Spot_21" unique_id=331022209]
 transform = Transform3D(1, 0, 0, 0, 0.87440544, 0.4851959, 0, -0.4851959, 0.87440544, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_21/Head" unique_id=575641373]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_21/Head" unique_id=1541227483]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_21/Head" unique_id=1069717727]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_21/Head" unique_id=786712441]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -765,19 +765,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_22" type="Node3D" parent="Lighting" unique_id=2126714334]
+[node name="Spot_22" type="Node3D" parent="Lighting" unique_id=231731005]
 transform = Transform3D(0.27472076, 0, 0.96152407, 0, 1, 0, -0.96152407, 0, 0.27472076, 14.4, 3.824, 8.8)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_22" unique_id=1341044831]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_22" unique_id=101778718]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_22" unique_id=502269141]
+[node name="Head" type="Node3D" parent="Lighting/Spot_22" unique_id=854178345]
 transform = Transform3D(1, 0, 0, 0, 0.87440544, 0.4851959, 0, -0.4851959, 0.87440544, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_22/Head" unique_id=1311857993]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_22/Head" unique_id=2145078295]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_22/Head" unique_id=564386890]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_22/Head" unique_id=1278816840]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -789,19 +789,19 @@ spot_attenuation = 0.8
 spot_angle = 24.0
 spot_angle_attenuation = 1.4
 
-[node name="Spot_23" type="Node3D" parent="Lighting" unique_id=1044189219]
+[node name="Spot_23" type="Node3D" parent="Lighting" unique_id=2066123151]
 transform = Transform3D(-0.27472144, 0, 0.9615239, 0, 1, 0, -0.9615239, 0, -0.27472144, 14.4, 3.824, 10.6)
 
-[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_23" unique_id=899683825]
+[node name="Base" type="MeshInstance3D" parent="Lighting/Spot_23" unique_id=958591431]
 mesh = SubResource("ArrayMesh_303wa")
 
-[node name="Head" type="Node3D" parent="Lighting/Spot_23" unique_id=761762571]
+[node name="Head" type="Node3D" parent="Lighting/Spot_23" unique_id=367191156]
 transform = Transform3D(1, 0, 0, 0, 0.87440544, 0.48519596, 0, -0.48519596, 0.87440544, 0, -0.145, 0)
 
-[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_23/Head" unique_id=2146377440]
+[node name="Can" type="MeshInstance3D" parent="Lighting/Spot_23/Head" unique_id=1364452494]
 mesh = SubResource("ArrayMesh_ccxvf")
 
-[node name="Light" type="SpotLight3D" parent="Lighting/Spot_23/Head" unique_id=912061141]
+[node name="Light" type="SpotLight3D" parent="Lighting/Spot_23/Head" unique_id=1231817074]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.118, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 4.5
@@ -815,7 +815,7 @@ spot_angle_attenuation = 1.4
 [node name="hanging_industrial_lamp2" type="Node3D" parent="Lighting" unique_id=15117482 instance=ExtResource("10_i5ho1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 3.245, 2.5)
 
-[node name="PendantLight" type="SpotLight3D" parent="Lighting/hanging_industrial_lamp2" unique_id=2072186410]
+[node name="PendantLight" type="SpotLight3D" parent="Lighting/hanging_industrial_lamp2" unique_id=2066789551]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.12, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 3.0
@@ -823,10 +823,10 @@ light_size = 0.12
 shadow_enabled = true
 spot_angle = 55.0
 
-[node name="@Node3D@27" type="Node3D" parent="Lighting" unique_id=506975164 instance=ExtResource("10_i5ho1")]
+[node name="@Node3D@27" type="Node3D" parent="Lighting" unique_id=362832655 instance=ExtResource("10_i5ho1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.75, 3.245, 3.9)
 
-[node name="PendantLight" type="SpotLight3D" parent="Lighting/@Node3D@27" unique_id=763782630]
+[node name="PendantLight" type="SpotLight3D" parent="Lighting/@Node3D@27" unique_id=2126162615]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.12, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 3.0
@@ -837,60 +837,60 @@ spot_angle = 55.0
 [node name="mounted_fluorescent_lights" type="Node3D" parent="Lighting" unique_id=1661729637 instance=ExtResource("11_u6x7w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.364, 14.25)
 
-[node name="@OmniLight3D@28" type="OmniLight3D" parent="Lighting/mounted_fluorescent_lights" unique_id=1058963310]
+[node name="@OmniLight3D@28" type="OmniLight3D" parent="Lighting/mounted_fluorescent_lights" unique_id=1772838662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 light_color = Color(0.9, 0.95, 1, 1)
 light_energy = 1.4
 omni_range = 5.5
 
-[node name="@Node3D@29" type="Node3D" parent="Lighting" unique_id=432964519 instance=ExtResource("11_u6x7w")]
+[node name="@Node3D@29" type="Node3D" parent="Lighting" unique_id=675462571 instance=ExtResource("11_u6x7w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.364, 14.25)
 
-[node name="@OmniLight3D@30" type="OmniLight3D" parent="Lighting/@Node3D@29" unique_id=1880455274]
+[node name="@OmniLight3D@30" type="OmniLight3D" parent="Lighting/@Node3D@29" unique_id=987464648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 light_color = Color(0.9, 0.95, 1, 1)
 light_energy = 1.4
 shadow_enabled = true
 omni_range = 5.5
 
-[node name="@Node3D@31" type="Node3D" parent="Lighting" unique_id=445160724 instance=ExtResource("11_u6x7w")]
+[node name="@Node3D@31" type="Node3D" parent="Lighting" unique_id=383872091 instance=ExtResource("11_u6x7w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 3.364, 14.25)
 
-[node name="@OmniLight3D@32" type="OmniLight3D" parent="Lighting/@Node3D@31" unique_id=2025741895]
+[node name="@OmniLight3D@32" type="OmniLight3D" parent="Lighting/@Node3D@31" unique_id=1100504773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 light_color = Color(0.9, 0.95, 1, 1)
 light_energy = 1.4
 omni_range = 5.5
 
-[node name="CeilingFill" type="OmniLight3D" parent="Lighting" unique_id=119680019]
+[node name="CeilingFill" type="OmniLight3D" parent="Lighting" unique_id=1651249372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, 4)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 0.35
 light_specular = 0.0
 omni_range = 7.0
 
-[node name="@OmniLight3D@33" type="OmniLight3D" parent="Lighting" unique_id=793981647]
+[node name="@OmniLight3D@33" type="OmniLight3D" parent="Lighting" unique_id=1866337719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.7, 4)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 0.35
 light_specular = 0.0
 omni_range = 7.0
 
-[node name="@OmniLight3D@34" type="OmniLight3D" parent="Lighting" unique_id=906494550]
+[node name="@OmniLight3D@34" type="OmniLight3D" parent="Lighting" unique_id=30210513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.7, 9.5)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 0.35
 light_specular = 0.0
 omni_range = 7.0
 
-[node name="@OmniLight3D@35" type="OmniLight3D" parent="Lighting" unique_id=377375444]
+[node name="@OmniLight3D@35" type="OmniLight3D" parent="Lighting" unique_id=406422857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.7, 9.5)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 0.35
 light_specular = 0.0
 omni_range = 7.0
 
-[node name="Props" type="Node3D" parent="." unique_id=1463392601]
+[node name="Props" type="Node3D" parent="." unique_id=1951274238]
 
 [node name="wall_clock2" type="Node3D" parent="Props" unique_id=45192249 instance=ExtResource("12_flidj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14, 2.75, 11.99)
@@ -898,18 +898,18 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 14, 
 [node name="security_camera_012" type="Node3D" parent="Props" unique_id=1408985142 instance=ExtResource("13_o71v3")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 15.85, 3.6, 0.4)
 
-[node name="@Node3D@36" type="Node3D" parent="Props" unique_id=1292855987 instance=ExtResource("13_o71v3")]
+[node name="@Node3D@36" type="Node3D" parent="Props" unique_id=1323461348 instance=ExtResource("13_o71v3")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0.15, 3.6, 11.8)
 
 [node name="fire_alarm2" type="Node3D" parent="Props" unique_id=1507904396 instance=ExtResource("14_fbkmd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.99, 1.45, 5.45)
 
-[node name="Storeroom" type="Node3D" parent="Props" unique_id=2053974437]
+[node name="Storeroom" type="Node3D" parent="Props" unique_id=1371316661]
 
 [node name="steel_frame_shelves_032" type="Node3D" parent="Props/Storeroom" unique_id=1943944228 instance=ExtResource("15_up6va")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.5, 0, 15.85)
 
-[node name="@Node3D@37" type="Node3D" parent="Props/Storeroom" unique_id=1092060813 instance=ExtResource("15_up6va")]
+[node name="@Node3D@37" type="Node3D" parent="Props/Storeroom" unique_id=1555183702 instance=ExtResource("15_up6va")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.7, 0, 15.85)
 
 [node name="metal_office_desk2" type="Node3D" parent="Props/Storeroom" unique_id=2132322083 instance=ExtResource("16_c3840")]
@@ -927,7 +927,7 @@ transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.173
 [node name="OfficeStool" type="Node3D" parent="Props/Storeroom" unique_id=473206071 instance=ExtResource("20_tis4f")]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 14.75, 0, 13.45)
 
-[node name="OfficePC" type="Node3D" parent="Props/Storeroom" unique_id=2072757230]
+[node name="OfficePC" type="Node3D" parent="Props/Storeroom" unique_id=1579979312]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.72, 0.787, 13.6)
 script = ExtResource("21_ngw55")
 
@@ -937,46 +937,46 @@ transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.939
 [node name="plastic_crate_012" type="Node3D" parent="Props/Storeroom" unique_id=549516400 instance=ExtResource("23_mov2y")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 0.4, 0, 12.7)
 
-[node name="@Node3D@38" type="Node3D" parent="Props/Storeroom" unique_id=2055077583 instance=ExtResource("23_mov2y")]
+[node name="@Node3D@38" type="Node3D" parent="Props/Storeroom" unique_id=459002474 instance=ExtResource("23_mov2y")]
 transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, 0.42, 0.264, 12.72)
 
 [node name="RecyclingBin" type="Node3D" parent="Props/Storeroom" unique_id=2065410904 instance=ExtResource("24_e2j4x")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6, 0, 13.7)
 
-[node name="Recycle" type="Node3D" parent="Props/Storeroom/RecyclingBin" unique_id=407695786]
+[node name="Recycle" type="Node3D" parent="Props/Storeroom/RecyclingBin" unique_id=1076474998]
 script = ExtResource("25_bn1uu")
 
 [node name="multi_cleaner_bottle2" type="Node3D" parent="Props/Storeroom" unique_id=1779943080 instance=ExtResource("26_nxqoi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3, 0.79, 14.3)
 
-[node name="CollisionShelves" type="StaticBody3D" parent="Props/Storeroom" unique_id=48623220]
+[node name="CollisionShelves" type="StaticBody3D" parent="Props/Storeroom" unique_id=1922043206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 1.15, 15.85)
 
-[node name="Shape" type="CollisionShape3D" parent="Props/Storeroom/CollisionShelves" unique_id=1332196095]
+[node name="Shape" type="CollisionShape3D" parent="Props/Storeroom/CollisionShelves" unique_id=1164634950]
 shape = SubResource("BoxShape3D_2o1n6")
 
-[node name="CollisionDesk" type="StaticBody3D" parent="Props/Storeroom" unique_id=1283713971]
+[node name="CollisionDesk" type="StaticBody3D" parent="Props/Storeroom" unique_id=302500795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.45, 0.4, 13.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Props/Storeroom/CollisionDesk" unique_id=42541902]
+[node name="Shape" type="CollisionShape3D" parent="Props/Storeroom/CollisionDesk" unique_id=1913720579]
 shape = SubResource("BoxShape3D_vq0fp")
 
-[node name="Exterior" type="Node3D" parent="." unique_id=757075344]
+[node name="Exterior" type="Node3D" parent="." unique_id=466794349]
 
 [node name="street_lamp_012" type="Node3D" parent="Exterior" unique_id=155839038 instance=ExtResource("27_1dk58")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -4.6)
 
-[node name="Lamp" type="OmniLight3D" parent="Exterior/street_lamp_012" unique_id=1589049 groups=["night_lights"]]
+[node name="Lamp" type="OmniLight3D" parent="Exterior/street_lamp_012" unique_id=1859661740 groups=["night_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 0)
 light_color = Color(1, 0.78, 0.5, 1)
 light_energy = 0.0
 omni_range = 12.0
 metadata/night_energy = 7.0
 
-[node name="@Node3D@39" type="Node3D" parent="Exterior" unique_id=113095930 instance=ExtResource("27_1dk58")]
+[node name="@Node3D@39" type="Node3D" parent="Exterior" unique_id=49080055 instance=ExtResource("27_1dk58")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, -4.6)
 
-[node name="Lamp" type="OmniLight3D" parent="Exterior/@Node3D@39" unique_id=361832023 groups=["night_lights"]]
+[node name="Lamp" type="OmniLight3D" parent="Exterior/@Node3D@39" unique_id=2133460571 groups=["night_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 0)
 light_color = Color(1, 0.78, 0.5, 1)
 light_energy = 0.0
@@ -986,16 +986,16 @@ metadata/night_energy = 7.0
 [node name="industrial_wall_lamp2" type="Node3D" parent="Exterior" unique_id=655916039 instance=ExtResource("28_iu7uy")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.3, 2.85, -0.28)
 
-[node name="@OmniLight3D@40" type="OmniLight3D" parent="Exterior/industrial_wall_lamp2" unique_id=4864990 groups=["night_lights"]]
+[node name="@OmniLight3D@40" type="OmniLight3D" parent="Exterior/industrial_wall_lamp2" unique_id=1858455263 groups=["night_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.15)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 0.0
 metadata/night_energy = 3.0
 
-[node name="@Node3D@41" type="Node3D" parent="Exterior" unique_id=1516194475 instance=ExtResource("28_iu7uy")]
+[node name="@Node3D@41" type="Node3D" parent="Exterior" unique_id=264066914 instance=ExtResource("28_iu7uy")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.7, 2.85, -0.28)
 
-[node name="@OmniLight3D@42" type="OmniLight3D" parent="Exterior/@Node3D@41" unique_id=139593343 groups=["night_lights"]]
+[node name="@OmniLight3D@42" type="OmniLight3D" parent="Exterior/@Node3D@41" unique_id=540538195 groups=["night_lights"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.15)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 0.0
@@ -1010,46 +1010,46 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5
 [node name="Chalkboard" type="Node3D" parent="Exterior" unique_id=290052174 instance=ExtResource("31_so6s0")]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 10.3, 0, -1.6)
 
-[node name="CurbBlocker" type="StaticBody3D" parent="Exterior" unique_id=108184499]
+[node name="CurbBlocker" type="StaticBody3D" parent="Exterior" unique_id=2042473807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, -5.1)
 
-[node name="Shape" type="CollisionShape3D" parent="Exterior/CurbBlocker" unique_id=1458666431]
+[node name="Shape" type="CollisionShape3D" parent="Exterior/CurbBlocker" unique_id=2015245179]
 shape = SubResource("BoxShape3D_xq002")
 
-[node name="SideBlockerL" type="StaticBody3D" parent="Exterior" unique_id=893150829]
+[node name="SideBlockerL" type="StaticBody3D" parent="Exterior" unique_id=908403347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.5, -2.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Exterior/SideBlockerL" unique_id=1221949406]
+[node name="Shape" type="CollisionShape3D" parent="Exterior/SideBlockerL" unique_id=1029080607]
 shape = SubResource("BoxShape3D_hcg3l")
 
-[node name="SideBlockerR" type="StaticBody3D" parent="Exterior" unique_id=269966656]
+[node name="SideBlockerR" type="StaticBody3D" parent="Exterior" unique_id=1316896360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.5, -2.6)
 
-[node name="Shape" type="CollisionShape3D" parent="Exterior/SideBlockerR" unique_id=1923582274]
+[node name="Shape" type="CollisionShape3D" parent="Exterior/SideBlockerR" unique_id=419220091]
 shape = SubResource("BoxShape3D_4lny5")
 
-[node name="Gameplay" type="Node3D" parent="." unique_id=50768839]
+[node name="Gameplay" type="Node3D" parent="." unique_id=1612735439]
 
-[node name="PlayerSpawn" type="Marker3D" parent="Gameplay" unique_id=16795003]
+[node name="PlayerSpawn" type="Marker3D" parent="Gameplay" unique_id=327388753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 2.2)
 
-[node name="CustomerSpawn" type="Marker3D" parent="Gameplay" unique_id=430095700]
+[node name="CustomerSpawn" type="Marker3D" parent="Gameplay" unique_id=1097342706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.05, -2.5)
 
-[node name="CustomerExit" type="Marker3D" parent="Gameplay" unique_id=1340339127]
+[node name="CustomerExit" type="Marker3D" parent="Gameplay" unique_id=419928786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.05, -2.5)
 
-[node name="EntranceOutside" type="Marker3D" parent="Gameplay" unique_id=849954774]
+[node name="EntranceOutside" type="Marker3D" parent="Gameplay" unique_id=1015243701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, -1.2)
 
-[node name="EntranceInside" type="Marker3D" parent="Gameplay" unique_id=1537574367]
+[node name="EntranceInside" type="Marker3D" parent="Gameplay" unique_id=1337936550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 1.4)
 
-[node name="DeliveryZone" type="Marker3D" parent="Gameplay" unique_id=173887485]
+[node name="DeliveryZone" type="Marker3D" parent="Gameplay" unique_id=1969292143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.05, 14.6)
 
-[node name="Deliveries" type="Node3D" parent="Gameplay" unique_id=60817414]
+[node name="Deliveries" type="Node3D" parent="Gameplay" unique_id=347167790]
 script = ExtResource("32_ovqq5")
 
-[node name="EntranceDoors" type="Node3D" parent="." unique_id=119398922]
+[node name="EntranceDoors" type="Node3D" parent="." unique_id=70083255]
 script = ExtResource("33_rg3dm")

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsybaacajfaam"
 path.bptc="res://.godot/imported/label_plastic_nor_gl.png-bebe63f9c5b01862c7c9ad657c71c3f3.bptc.ctex"
+path.astc="res://.godot/imported/label_plastic_nor_gl.png-bebe63f9c5b01862c7c9ad657c71c3f3.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/generated/label_plastic/label_plastic_nor_gl.png"
-dest_files=["res://.godot/imported/label_plastic_nor_gl.png-bebe63f9c5b01862c7c9ad657c71c3f3.bptc.ctex"]
+dest_files=["res://.godot/imported/label_plastic_nor_gl.png-bebe63f9c5b01862c7c9ad657c71c3f3.bptc.ctex", "res://.godot/imported/label_plastic_nor_gl.png-bebe63f9c5b01862c7c9ad657c71c3f3.astc.ctex"]
 
 [params]
 

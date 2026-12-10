@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://eyy1k6iekfm8"
 path.bptc="res://.godot/imported/oak_wood_planks_nor_gl_2k.jpg-76c65af1b92af15dc4b5b6bed6c3adb4.bptc.ctex"
+path.astc="res://.godot/imported/oak_wood_planks_nor_gl_2k.jpg-76c65af1b92af15dc4b5b6bed6c3adb4.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/oak_wood_planks/oak_wood_planks_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/oak_wood_planks_nor_gl_2k.jpg-76c65af1b92af15dc4b5b6bed6c3adb4.bptc.ctex"]
+dest_files=["res://.godot/imported/oak_wood_planks_nor_gl_2k.jpg-76c65af1b92af15dc4b5b6bed6c3adb4.bptc.ctex", "res://.godot/imported/oak_wood_planks_nor_gl_2k.jpg-76c65af1b92af15dc4b5b6bed6c3adb4.astc.ctex"]
 
 [params]
 

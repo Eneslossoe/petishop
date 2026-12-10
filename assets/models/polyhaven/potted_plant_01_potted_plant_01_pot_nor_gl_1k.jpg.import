@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://eo1wlvch2dpa"
-path="res://.godot/imported/potted_plant_01_potted_plant_01_pot_nor_gl_1k.jpg-7f15e39d77df937accc8e5969b1931ac.ctex"
+path.s3tc="res://.godot/imported/potted_plant_01_potted_plant_01_pot_nor_gl_1k.jpg-7f15e39d77df937accc8e5969b1931ac.s3tc.ctex"
+path.etc2="res://.godot/imported/potted_plant_01_potted_plant_01_pot_nor_gl_1k.jpg-7f15e39d77df937accc8e5969b1931ac.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "789ae4599ccddb4e64c59eeb0b1745cc"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/potted_plant_01_potted_plant_01_pot_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/potted_plant_01_potted_plant_01_pot_nor_gl_1k.jpg-7f15e39d77df937accc8e5969b1931ac.ctex"]
+dest_files=["res://.godot/imported/potted_plant_01_potted_plant_01_pot_nor_gl_1k.jpg-7f15e39d77df937accc8e5969b1931ac.s3tc.ctex", "res://.godot/imported/potted_plant_01_potted_plant_01_pot_nor_gl_1k.jpg-7f15e39d77df937accc8e5969b1931ac.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -27,9 +27,15 @@ func setup(_hud: Node, _data: Variant) -> void:
 	_money_l = UIKit.label(UIKit.money(Game.money), 22, UIKit.TEXT, UIKit.F_SEMI)
 	head.add_child(_money_l)
 	head.add_child(UIKit.label("  " + Game.clock_text(), 20, UIKit.DIM, UIKit.F_MONO))
-	var esc := HBoxContainer.new()
-	esc.add_child(UIKit.keycap("Esc"))
-	head.add_child(esc)
+	if Settings.touch_active():
+		var cb := UIKit.button(tr("UI_CLOSE"))
+		cb.custom_minimum_size = Vector2(120, 52)
+		cb.pressed.connect(func(): closed.emit())
+		head.add_child(cb)
+	else:
+		var esc := HBoxContainer.new()
+		esc.add_child(UIKit.keycap("Esc"))
+		head.add_child(esc)
 	v.add_child(head)
 	_tabs = TabContainer.new()
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL

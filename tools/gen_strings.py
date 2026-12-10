@@ -267,6 +267,17 @@ S = [
     ("FURN_PLANT_TALL_DESC", "A healthy plant makes the shop more inviting.", "Sağlıklı bir bitki mağazayı daha davetkâr yapar."),
     ("FURN_PLANT_LOW", "Low potted plant", "Alçak saksı bitkisi"),
     ("FURN_PLANT_LOW_DESC", "A smaller plant for corners and counters.", "Köşeler için daha küçük bir bitki."),
+    # touch controls
+    ("TOUCH_BUILD", "Furniture", "Mobilya"),
+    ("TOUCH_TASKS", "Tasks", "Görevler"),
+    ("TOUCH_MENU", "Menu", "Menü"),
+    ("TOUCH_CROUCH", "Crouch", "Eğil"),
+    ("SET_TOUCH_CONTROLS", "Touch controls", "Dokunmatik kontroller"),
+    ("SET_TOUCH_AUTO", "Automatic", "Otomatik"),
+    ("SET_TOUCH_ON", "On", "Açık"),
+    ("SET_TOUCH_OFF", "Off", "Kapalı"),
+    ("SET_TOUCH_LOOK", "Touch look sensitivity", "Dokunmatik bakış hassasiyeti"),
+    ("SET_UI_SCALE", "Interface size", "Arayüz boyutu"),
     # build mode
     ("BUILD_MODE", "Build mode", "Yerleştirme modu"),
     ("BUILD_TITLE", "Furniture", "Mobilyalar"),

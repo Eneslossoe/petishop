@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm68xoxdtt2ov"
-path="res://.godot/imported/metal_office_desk_metal_office_desk_nor_gl_1k.jpg-a65b49faf5400c1de6be375a8c4fddf3.ctex"
+path.s3tc="res://.godot/imported/metal_office_desk_metal_office_desk_nor_gl_1k.jpg-a65b49faf5400c1de6be375a8c4fddf3.s3tc.ctex"
+path.etc2="res://.godot/imported/metal_office_desk_metal_office_desk_nor_gl_1k.jpg-a65b49faf5400c1de6be375a8c4fddf3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cce740f0afac25ae1d1ca2b977fa3bfe"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/metal_office_desk_metal_office_desk_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/metal_office_desk_metal_office_desk_nor_gl_1k.jpg-a65b49faf5400c1de6be375a8c4fddf3.ctex"]
+dest_files=["res://.godot/imported/metal_office_desk_metal_office_desk_nor_gl_1k.jpg-a65b49faf5400c1de6be375a8c4fddf3.s3tc.ctex", "res://.godot/imported/metal_office_desk_metal_office_desk_nor_gl_1k.jpg-a65b49faf5400c1de6be375a8c4fddf3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

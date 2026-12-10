@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj6ofyf7xebp5"
 path.s3tc="res://.godot/imported/denim_fabric_arm_1k.jpg-eeebe7dd7f467d8c5d8003f65b230294.s3tc.ctex"
+path.etc2="res://.godot/imported/denim_fabric_arm_1k.jpg-eeebe7dd7f467d8c5d8003f65b230294.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/denim_fabric/denim_fabric_arm_1k.jpg"
-dest_files=["res://.godot/imported/denim_fabric_arm_1k.jpg-eeebe7dd7f467d8c5d8003f65b230294.s3tc.ctex"]
+dest_files=["res://.godot/imported/denim_fabric_arm_1k.jpg-eeebe7dd7f467d8c5d8003f65b230294.s3tc.ctex", "res://.godot/imported/denim_fabric_arm_1k.jpg-eeebe7dd7f467d8c5d8003f65b230294.etc2.ctex"]
 
 [params]
 
@@ -22,7 +23,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=2
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cuoadte2n2lbf"
-path="res://.godot/imported/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_arm_1k.png-a7c5a6186b94aab424fff0c6fee2491b.ctex"
+path.s3tc="res://.godot/imported/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_arm_1k.png-a7c5a6186b94aab424fff0c6fee2491b.s3tc.ctex"
+path.etc2="res://.godot/imported/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_arm_1k.png-a7c5a6186b94aab424fff0c6fee2491b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "812a9e3aeebfe4be8138cc023710eee5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_arm_1k.png"
-dest_files=["res://.godot/imported/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_arm_1k.png-a7c5a6186b94aab424fff0c6fee2491b.ctex"]
+dest_files=["res://.godot/imported/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_arm_1k.png-a7c5a6186b94aab424fff0c6fee2491b.s3tc.ctex", "res://.godot/imported/modular_urban_apartments_facade_modular_urban_apartments_facade_plaster_arm_1k.png-a7c5a6186b94aab424fff0c6fee2491b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

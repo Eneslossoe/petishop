@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp8xtumnn43wb"
 path.bptc="res://.godot/imported/hangar_concrete_floor_nor_gl_1k.jpg-c0aca8529e0cec47af9ee69706db5080.bptc.ctex"
+path.astc="res://.godot/imported/hangar_concrete_floor_nor_gl_1k.jpg-c0aca8529e0cec47af9ee69706db5080.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/hangar_concrete_floor/hangar_concrete_floor_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/hangar_concrete_floor_nor_gl_1k.jpg-c0aca8529e0cec47af9ee69706db5080.bptc.ctex"]
+dest_files=["res://.godot/imported/hangar_concrete_floor_nor_gl_1k.jpg-c0aca8529e0cec47af9ee69706db5080.bptc.ctex", "res://.godot/imported/hangar_concrete_floor_nor_gl_1k.jpg-c0aca8529e0cec47af9ee69706db5080.astc.ctex"]
 
 [params]
 

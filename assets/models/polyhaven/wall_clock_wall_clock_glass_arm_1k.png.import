@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4s0ptxc5fjpd"
-path="res://.godot/imported/wall_clock_wall_clock_glass_arm_1k.png-26243792a173aa22ebe4de0361eeb78a.ctex"
+path.s3tc="res://.godot/imported/wall_clock_wall_clock_glass_arm_1k.png-26243792a173aa22ebe4de0361eeb78a.s3tc.ctex"
+path.etc2="res://.godot/imported/wall_clock_wall_clock_glass_arm_1k.png-26243792a173aa22ebe4de0361eeb78a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "63d6f6fd46c16b8b9677a0951c7498c4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/wall_clock_wall_clock_glass_arm_1k.png"
-dest_files=["res://.godot/imported/wall_clock_wall_clock_glass_arm_1k.png-26243792a173aa22ebe4de0361eeb78a.ctex"]
+dest_files=["res://.godot/imported/wall_clock_wall_clock_glass_arm_1k.png-26243792a173aa22ebe4de0361eeb78a.s3tc.ctex", "res://.godot/imported/wall_clock_wall_clock_glass_arm_1k.png-26243792a173aa22ebe4de0361eeb78a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

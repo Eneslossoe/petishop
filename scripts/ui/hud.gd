@@ -38,6 +38,7 @@ var _modal_layer: Control
 var _panel: Control = null
 var _panel_name := ""
 var _has_target := false
+var _touch: TouchControls = null
 
 
 func _ready() -> void:
@@ -53,6 +54,17 @@ func _ready() -> void:
 	_build_held()
 	_build_toasts()
 	_build_crosshair()
+	if Settings.touch_active():
+		_touch = TouchControls.new()
+		_touch.name = "Touch"
+		_touch.hud = self
+		add_child(_touch)
+		# make room for the touch buttons: tasks under the top-right buttons (hidden until
+		# asked for), the carried box under the status panel, away from the move stick
+		_place(_tasks_panel, Vector2(1, 0), Vector2(1, 0), Rect2(-412, 100, 380, 0))
+		_tasks_panel.visible = false
+		_place(_held_panel, Vector2(0, 0), Vector2(0, 0), Rect2(32, 150, 340, 88))
+		_held_panel.grow_vertical = Control.GROW_DIRECTION_END
 	_modal_layer = Control.new()
 	_modal_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_modal_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -69,6 +81,8 @@ func _ready() -> void:
 
 func bind_player(p: Player) -> void:
 	player = p
+	if _touch:
+		_touch.player = p
 	p.prompts_changed.connect(_on_prompts)
 	p.held_changed.connect(_on_held)
 	p.request_panel.connect(open_panel)
@@ -166,7 +180,8 @@ func _build_tasks() -> void:
 	var h := HBoxContainer.new()
 	h.add_child(UIKit.caption(tr("HUD_TASKS")))
 	h.add_child(UIKit.hspacer())
-	h.add_child(UIKit.keycap(Settings.key_label("toggle_tasks")))
+	if not Settings.touch_active():
+		h.add_child(UIKit.keycap(Settings.key_label("toggle_tasks")))
 	v.add_child(h)
 	_tasks_box = VBoxContainer.new()
 	_tasks_box.add_theme_constant_override("separation", 7)
@@ -225,7 +240,14 @@ func _on_prompts(prompts: Array, target_name: String) -> void:
 		c.queue_free()
 	_target_name.text = target_name
 	_has_target = false
+	if _touch:
+		_touch.set_prompts(prompts)
 	for p: Dictionary in prompts:
+		if _touch and p.get("action", "") != "":
+			# actions are tappable chips on touch screens; keep only the info lines here
+			if p.get("action", "") not in ["drop", "open_box", "build"]:
+				_has_target = true
+			continue
 		var row := HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_theme_constant_override("separation", 8)
@@ -359,6 +381,9 @@ func open_panel(name: String, data: Variant = null) -> void:
 		p.closed.connect(close_panel)
 	if player:
 		player.ui_locked = true
+	if _touch:
+		_touch.reset()
+		_touch.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.visible = name in ["card", "cash"]
 	_prompts.get_parent().visible = false
@@ -380,7 +405,9 @@ func close_panel() -> void:
 	_prompts.get_parent().visible = true
 	if player:
 		player.ui_locked = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if _touch:
+		_touch.visible = true
+	Settings.capture_mouse(true)
 	panel_closed.emit(n)
 	_cross.queue_redraw()
 
@@ -395,10 +422,23 @@ func _unhandled_input(event: InputEvent) -> void:
 				close_panel()
 		else:
 			open_panel("pause")
-	elif event is InputEventMouseButton and event.pressed and _panel == null and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif event is InputEventMouseButton and event.pressed and _panel == null and not Settings.touch_active() \
+			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Settings.capture_mouse(true)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _panel == null and is_inside_tree():
 		open_panel("pause")
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_inside_tree():
+		# Android back button: close the open panel, otherwise pause
+		if _panel != null:
+			if _panel.has_method("on_escape"):
+				_panel.on_escape()
+			else:
+				close_panel()
+		else:
+			open_panel("pause")
+	if what == NOTIFICATION_APPLICATION_PAUSED and is_inside_tree():
+		# phones may kill a backgrounded app: keep the session safe
+		SaveSystem.save_game()

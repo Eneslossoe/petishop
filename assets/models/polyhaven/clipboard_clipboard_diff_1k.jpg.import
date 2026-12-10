@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm7b4whc7kfex"
-path="res://.godot/imported/clipboard_clipboard_diff_1k.jpg-279bb3ca4924a9e7aad697d2f7311035.ctex"
+path.s3tc="res://.godot/imported/clipboard_clipboard_diff_1k.jpg-279bb3ca4924a9e7aad697d2f7311035.s3tc.ctex"
+path.etc2="res://.godot/imported/clipboard_clipboard_diff_1k.jpg-279bb3ca4924a9e7aad697d2f7311035.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "58e2412818073b9d40d365150f18bb41"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/clipboard_clipboard_diff_1k.jpg"
-dest_files=["res://.godot/imported/clipboard_clipboard_diff_1k.jpg-279bb3ca4924a9e7aad697d2f7311035.ctex"]
+dest_files=["res://.godot/imported/clipboard_clipboard_diff_1k.jpg-279bb3ca4924a9e7aad697d2f7311035.s3tc.ctex", "res://.godot/imported/clipboard_clipboard_diff_1k.jpg-279bb3ca4924a9e7aad697d2f7311035.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5ogykbmxi43a"
 path.bptc="res://.godot/imported/sisal_nor_gl.png-5f7a0c01196d98af3c976a7aea977a34.bptc.ctex"
+path.astc="res://.godot/imported/sisal_nor_gl.png-5f7a0c01196d98af3c976a7aea977a34.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/generated/sisal/sisal_nor_gl.png"
-dest_files=["res://.godot/imported/sisal_nor_gl.png-5f7a0c01196d98af3c976a7aea977a34.bptc.ctex"]
+dest_files=["res://.godot/imported/sisal_nor_gl.png-5f7a0c01196d98af3c976a7aea977a34.bptc.ctex", "res://.godot/imported/sisal_nor_gl.png-5f7a0c01196d98af3c976a7aea977a34.astc.ctex"]
 
 [params]
 

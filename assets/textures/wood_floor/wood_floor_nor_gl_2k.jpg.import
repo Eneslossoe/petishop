@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0y4xxav3tm5m"
 path.bptc="res://.godot/imported/wood_floor_nor_gl_2k.jpg-b12622474fbd6f4b9e15a4bbf580a20e.bptc.ctex"
+path.astc="res://.godot/imported/wood_floor_nor_gl_2k.jpg-b12622474fbd6f4b9e15a4bbf580a20e.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/wood_floor/wood_floor_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/wood_floor_nor_gl_2k.jpg-b12622474fbd6f4b9e15a4bbf580a20e.bptc.ctex"]
+dest_files=["res://.godot/imported/wood_floor_nor_gl_2k.jpg-b12622474fbd6f4b9e15a4bbf580a20e.bptc.ctex", "res://.godot/imported/wood_floor_nor_gl_2k.jpg-b12622474fbd6f4b9e15a4bbf580a20e.astc.ctex"]
 
 [params]
 

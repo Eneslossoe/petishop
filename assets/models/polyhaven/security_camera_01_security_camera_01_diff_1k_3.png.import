@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjehgsen0sowo"
-path="res://.godot/imported/security_camera_01_security_camera_01_diff_1k_3.png-db63b36214005d2dfc4f311ed05f9dfc.ctex"
+path.s3tc="res://.godot/imported/security_camera_01_security_camera_01_diff_1k_3.png-db63b36214005d2dfc4f311ed05f9dfc.s3tc.ctex"
+path.etc2="res://.godot/imported/security_camera_01_security_camera_01_diff_1k_3.png-db63b36214005d2dfc4f311ed05f9dfc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "02f2333509d0d36ac7383a7ec06c4ab9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/security_camera_01_security_camera_01_diff_1k_3.png"
-dest_files=["res://.godot/imported/security_camera_01_security_camera_01_diff_1k_3.png-db63b36214005d2dfc4f311ed05f9dfc.ctex"]
+dest_files=["res://.godot/imported/security_camera_01_security_camera_01_diff_1k_3.png-db63b36214005d2dfc4f311ed05f9dfc.s3tc.ctex", "res://.godot/imported/security_camera_01_security_camera_01_diff_1k_3.png-db63b36214005d2dfc4f311ed05f9dfc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

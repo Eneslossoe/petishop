@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnu8fylshvwrq"
 path.bptc="res://.godot/imported/concrete_pavement_nor_gl_1k.jpg-2c7cf774a6852029ca444244261b2ea7.bptc.ctex"
+path.astc="res://.godot/imported/concrete_pavement_nor_gl_1k.jpg-2c7cf774a6852029ca444244261b2ea7.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/concrete_pavement/concrete_pavement_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/concrete_pavement_nor_gl_1k.jpg-2c7cf774a6852029ca444244261b2ea7.bptc.ctex"]
+dest_files=["res://.godot/imported/concrete_pavement_nor_gl_1k.jpg-2c7cf774a6852029ca444244261b2ea7.bptc.ctex", "res://.godot/imported/concrete_pavement_nor_gl_1k.jpg-2c7cf774a6852029ca444244261b2ea7.astc.ctex"]
 
 [params]
 

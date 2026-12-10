@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://iditbadsj5r0"
 path.bptc="res://.godot/imported/floor_pebbles_01_nor_gl_1k.jpg-e0500269d431e34ac028c7a97d21bdce.bptc.ctex"
+path.astc="res://.godot/imported/floor_pebbles_01_nor_gl_1k.jpg-e0500269d431e34ac028c7a97d21bdce.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/floor_pebbles_01/floor_pebbles_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/floor_pebbles_01_nor_gl_1k.jpg-e0500269d431e34ac028c7a97d21bdce.bptc.ctex"]
+dest_files=["res://.godot/imported/floor_pebbles_01_nor_gl_1k.jpg-e0500269d431e34ac028c7a97d21bdce.bptc.ctex", "res://.godot/imported/floor_pebbles_01_nor_gl_1k.jpg-e0500269d431e34ac028c7a97d21bdce.astc.ctex"]
 
 [params]
 

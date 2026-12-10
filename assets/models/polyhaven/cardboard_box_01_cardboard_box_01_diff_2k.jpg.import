@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhlwgnlhi7niw"
-path="res://.godot/imported/cardboard_box_01_cardboard_box_01_diff_2k.jpg-c9efcfe6c3d69f34b69806e599deb778.ctex"
+path.s3tc="res://.godot/imported/cardboard_box_01_cardboard_box_01_diff_2k.jpg-c9efcfe6c3d69f34b69806e599deb778.s3tc.ctex"
+path.etc2="res://.godot/imported/cardboard_box_01_cardboard_box_01_diff_2k.jpg-c9efcfe6c3d69f34b69806e599deb778.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "44017c607434be817dc67926e7cb5474"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/cardboard_box_01_cardboard_box_01_diff_2k.jpg"
-dest_files=["res://.godot/imported/cardboard_box_01_cardboard_box_01_diff_2k.jpg-c9efcfe6c3d69f34b69806e599deb778.ctex"]
+dest_files=["res://.godot/imported/cardboard_box_01_cardboard_box_01_diff_2k.jpg-c9efcfe6c3d69f34b69806e599deb778.s3tc.ctex", "res://.godot/imported/cardboard_box_01_cardboard_box_01_diff_2k.jpg-c9efcfe6c3d69f34b69806e599deb778.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

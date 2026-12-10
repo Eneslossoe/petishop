@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsdkr3wjtkfvl"
 path.bptc="res://.godot/imported/plastered_wall_04_nor_gl_2k.jpg-75c0ebf151a4b64390e625db8d46c9a7.bptc.ctex"
+path.astc="res://.godot/imported/plastered_wall_04_nor_gl_2k.jpg-75c0ebf151a4b64390e625db8d46c9a7.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/plastered_wall_04/plastered_wall_04_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/plastered_wall_04_nor_gl_2k.jpg-75c0ebf151a4b64390e625db8d46c9a7.bptc.ctex"]
+dest_files=["res://.godot/imported/plastered_wall_04_nor_gl_2k.jpg-75c0ebf151a4b64390e625db8d46c9a7.bptc.ctex", "res://.godot/imported/plastered_wall_04_nor_gl_2k.jpg-75c0ebf151a4b64390e625db8d46c9a7.astc.ctex"]
 
 [params]
 

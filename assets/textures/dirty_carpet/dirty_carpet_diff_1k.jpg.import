@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfbhv423hqvnp"
 path.s3tc="res://.godot/imported/dirty_carpet_diff_1k.jpg-b1d0f0282f12849a56338444b5da99ca.s3tc.ctex"
+path.etc2="res://.godot/imported/dirty_carpet_diff_1k.jpg-b1d0f0282f12849a56338444b5da99ca.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/dirty_carpet/dirty_carpet_diff_1k.jpg"
-dest_files=["res://.godot/imported/dirty_carpet_diff_1k.jpg-b1d0f0282f12849a56338444b5da99ca.s3tc.ctex"]
+dest_files=["res://.godot/imported/dirty_carpet_diff_1k.jpg-b1d0f0282f12849a56338444b5da99ca.s3tc.ctex", "res://.godot/imported/dirty_carpet_diff_1k.jpg-b1d0f0282f12849a56338444b5da99ca.etc2.ctex"]
 
 [params]
 
@@ -22,7 +23,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=2
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

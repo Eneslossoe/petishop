@@ -105,6 +105,12 @@ func _general() -> VBoxContainer:
 		Settings.set_language(Settings.LANGUAGES[i])
 		build.call_deferred()))
 	_row(p, tr("SET_HEAD_BOB"), _check(Settings.head_bob, func(b): Settings.head_bob = b))
+	var scales := [0.0, 1.0, 1.25, 1.5, 1.75, 2.0]
+	var names := [tr("SET_TOUCH_AUTO"), "100%", "125%", "150%", "175%", "200%"]
+	_row(p, tr("SET_UI_SCALE"), _option(names, maxi(0, scales.find(Settings.ui_scale)), func(i):
+		Settings.ui_scale = scales[i]
+		Settings.apply()
+		build.call_deferred()))
 	return p
 
 
@@ -115,12 +121,13 @@ func _graphics() -> VBoxContainer:
 		Settings.quality = Settings.QUALITY[i]
 		Settings.apply()
 		get_tree().call_group("quality_listeners", "apply_quality")))
-	_row(p, tr("SET_FULLSCREEN"), _check(Settings.fullscreen, func(b):
-		Settings.fullscreen = b
-		Settings.apply()))
-	_row(p, tr("SET_VSYNC"), _check(Settings.vsync, func(b):
-		Settings.vsync = b
-		Settings.apply()))
+	if not Settings.is_mobile():
+		_row(p, tr("SET_FULLSCREEN"), _check(Settings.fullscreen, func(b):
+			Settings.fullscreen = b
+			Settings.apply()))
+		_row(p, tr("SET_VSYNC"), _check(Settings.vsync, func(b):
+			Settings.vsync = b
+			Settings.apply()))
 	_row(p, tr("SET_RENDER_SCALE"), _slider(Settings.render_scale, 0.5, 1.0, 0.05, func(x):
 		Settings.render_scale = x
 		Settings.apply()))
@@ -150,6 +157,15 @@ func _audio() -> VBoxContainer:
 
 func _controls() -> VBoxContainer:
 	var p := _page(tr("SET_TAB_CONTROLS"))
+	var modes := ["auto", "on", "off"]
+	_row(p, tr("SET_TOUCH_CONTROLS"), _option([tr("SET_TOUCH_AUTO"), tr("SET_TOUCH_ON"), tr("SET_TOUCH_OFF")],
+		maxi(0, modes.find(Settings.touch_mode)), func(i):
+			Settings.set_touch_mode(modes[i])
+			build.call_deferred()))
+	if Settings.touch_active():
+		_row(p, tr("SET_TOUCH_LOOK"), _slider(Settings.touch_look_sensitivity, 0.05, 0.5, 0.01, func(x): Settings.touch_look_sensitivity = x, "%.2f", 1.0))
+		_row(p, tr("SET_INVERT_Y"), _check(Settings.invert_y, func(b): Settings.invert_y = b))
+		return p
 	_row(p, tr("SET_SENSITIVITY"), _slider(Settings.mouse_sensitivity, 0.03, 0.4, 0.005, func(x): Settings.mouse_sensitivity = x, "%.2f", 1.0))
 	_row(p, tr("SET_INVERT_Y"), _check(Settings.invert_y, func(b): Settings.invert_y = b))
 	var sc := ScrollContainer.new()

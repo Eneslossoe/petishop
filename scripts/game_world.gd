@@ -57,7 +57,7 @@ func _ready() -> void:
 	SaveSystem.pending = {}
 	Game.closing_time.connect(_on_closing_time)
 	Game.clock_running = true
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Settings.capture_mouse(true)
 	_update_environment(true)
 
 
@@ -84,16 +84,15 @@ func _setup_environment() -> void:
 		_sun.set_meta("base", _sun.light_energy)
 	for l in get_tree().get_nodes_in_group("night_lights"):
 		_night_lights.append(l)
-	var gi := store.find_children("*", "VoxelGI", true, false)
-	if _env:
-		Settings.apply_environment(_env, gi[0] if not gi.is_empty() else null)
 	add_to_group("quality_listeners")
+	apply_quality()
 
 
 func apply_quality() -> void:
 	var gi := store.find_children("*", "VoxelGI", true, false)
 	if _env:
 		Settings.apply_environment(_env, gi[0] if not gi.is_empty() else null)
+	Settings.apply_light_shadows(store.find_children("*", "Light3D", true, false))
 
 
 func _update_environment(_force := false) -> void:

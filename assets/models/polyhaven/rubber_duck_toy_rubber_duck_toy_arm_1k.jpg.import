@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba18vk3vbuxke"
-path="res://.godot/imported/rubber_duck_toy_rubber_duck_toy_arm_1k.jpg-2daf54f465b317a98d520c234a0d2320.ctex"
+path.s3tc="res://.godot/imported/rubber_duck_toy_rubber_duck_toy_arm_1k.jpg-2daf54f465b317a98d520c234a0d2320.s3tc.ctex"
+path.etc2="res://.godot/imported/rubber_duck_toy_rubber_duck_toy_arm_1k.jpg-2daf54f465b317a98d520c234a0d2320.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "316f0e353d3fbc02f55db0402dc22f5e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/rubber_duck_toy_rubber_duck_toy_arm_1k.jpg"
-dest_files=["res://.godot/imported/rubber_duck_toy_rubber_duck_toy_arm_1k.jpg-2daf54f465b317a98d520c234a0d2320.ctex"]
+dest_files=["res://.godot/imported/rubber_duck_toy_rubber_duck_toy_arm_1k.jpg-2daf54f465b317a98d520c234a0d2320.s3tc.ctex", "res://.godot/imported/rubber_duck_toy_rubber_duck_toy_arm_1k.jpg-2daf54f465b317a98d520c234a0d2320.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

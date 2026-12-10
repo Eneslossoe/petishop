@@ -118,17 +118,32 @@ def in_zone(cell, zone):
 
 
 # ----------------------------------------------------------------------------- parts
+# The Mobile renderer lights each mesh with at most 8 omni + 8 spot lights, so large
+# surfaces under the track lighting are split into tiles (UVs are world-space: seamless).
+TILE_X = (0.0, 4.0, 8.0, 12.0, 16.0)
+TILE_Z = (0.0, 3.0, 6.0, 9.0, 12.0)
+
+
 def build_floor():
-    xc = sorted({0.0, W} | {z[0][0] for z in WOOD_ZONES} | {z[1][0] for z in WOOD_ZONES})
-    zc = sorted({0.0, D} | {z[0][1] for z in WOOD_ZONES} | {z[1][1] for z in WOOD_ZONES})
-    fl = Builder("floor_sales-col")
-    for cell in rect_cells(xc, zc):
-        (x0, z0), (x1, z1) = cell
-        wood = any(in_zone(cell, zn) for zn in WOOD_ZONES)
-        fl.box((x0, -0.3, z0), (x1, 0.0, z1), M["floor_wood"] if wood else M["floor_concrete"])
+    xc = sorted({0.0, W} | {z[0][0] for z in WOOD_ZONES} | {z[1][0] for z in WOOD_ZONES} | set(TILE_X))
+    zc = sorted({0.0, D} | {z[0][1] for z in WOOD_ZONES} | {z[1][1] for z in WOOD_ZONES} | set(TILE_Z))
+    for (tx0, tz0), (tx1, tz1) in rect_cells(TILE_X, TILE_Z):
+        fl = Builder(f"floor_sales_{int(tx0)}_{int(tz0)}")
+        for cell in rect_cells(xc, zc):
+            (x0, z0), (x1, z1) = cell
+            if not (tx0 <= (x0 + x1) / 2 <= tx1 and tz0 <= (z0 + z1) / 2 <= tz1):
+                continue
+            wood = any(in_zone(cell, zn) for zn in WOOD_ZONES)
+            fl.box((x0, -0.3, z0), (x1, 0.0, z1), M["floor_wood"] if wood else M["floor_concrete"])
+        fl.done()
+    col = Builder("floor_sales-colonly")
+    col.box((0, -0.3, 0), (W, 0.0, D), M["floor_concrete"])
+    col.box((DOOR_X[0] - 0.1, -0.3, -T), (DOOR_X[1] + 0.1, 0.0, 0.0), M["metal_brushed"])
+    col.done()
     # threshold under the entrance doors
-    fl.box((DOOR_X[0] - 0.1, -0.3, -T), (DOOR_X[1] + 0.1, 0.0, 0.0), M["metal_brushed"])
-    fl.done()
+    th = Builder("floor_threshold")
+    th.box((DOOR_X[0] - 0.1, -0.3, -T), (DOOR_X[1] + 0.1, 0.0, 0.0), M["metal_brushed"])
+    th.done()
 
     # brushed transition strips between wood and concrete (3 cm, 2 mm proud)
     st = Builder("floor_strips", bevel=0.0015)
@@ -156,19 +171,31 @@ def build_floor():
 
 
 def build_walls():
-    w = Builder("walls_sales-col")
     p = M["wall_plaster"]
-    # left / right walls (full depth incl. storeroom)
-    w.box((-T, 0, -T), (0, H, Z_SR1 + T), p)
-    w.box((W, 0, -T), (W + T, H, Z_SR1 + T), p)
+    # left / right walls (full depth incl. storeroom), split along z for the light limit
+    for side, (xa, xb) in (("left", (-T, 0)), ("right", (W, W + T))):
+        cuts = (-T, 4.0, 8.0, D + T, Z_SR1 + T)
+        for i in range(len(cuts) - 1):
+            w = Builder(f"walls_{side}_{i}-col")
+            w.box((xa, 0, cuts[i]), (xb, H, cuts[i + 1]), p)
+            w.done()
     # back wall of sales floor with door opening
-    w.box((0, 0, D), (BACKDOOR_X[0], H, D + T), p)
+    w = Builder("walls_back_a-col")
+    w.box((0, 0, D), (6.0, H, D + T), p)
+    w.done()
+    w = Builder("walls_back_b-col")
+    w.box((6.0, 0, D), (BACKDOOR_X[0], H, D + T), p)
     w.box((BACKDOOR_X[1], 0, D), (W, H, D + T), p)
     w.box((BACKDOOR_X[0], BACKDOOR_H, D), (BACKDOOR_X[1], H, D + T), p)
+    w.done()
     # front wall: stall riser + head above the glazing
-    w.box((0, 0, -T), (W, GLASS_Y[0], 0), p)
-    w.box((0, GLASS_Y[1], -T), (W, H, 0), p)
-    w.box((DOOR_X[0], 0, -T), (DOOR_X[1], 0.0, 0), p)
+    for i, (xa, xb) in enumerate(((0, 8.0), (8.0, W))):
+        w = Builder(f"walls_front_{i}-col")
+        w.box((xa, 0, -T), (xb, GLASS_Y[0], 0), p)
+        w.box((xa, GLASS_Y[1], -T), (xb, H, 0), p)
+        w.done()
+    w = Builder("walls_door_sill-col")
+    w.box((DOOR_X[0], -0.01, -T), (DOOR_X[1], 0.0, 0), p)
     w.done()
 
     # storeroom back wall with roller shutter opening
@@ -194,9 +221,13 @@ def build_walls():
     sk.box((BACKDOOR_X[1], 0, D - d), (W, h, D), k)
     sk.done()
 
-    # ceilings
+    # ceilings (sales floor deck in tiles, see TILE_X)
+    for i, (xa, xb) in enumerate(((-T, 8.0), (8.0, W + T))):
+        for j, (za, zb) in enumerate(((-T, 6.0), (6.0, D + T))):
+            ct = Builder(f"ceiling_{i}_{j}")
+            ct.box((xa, H, za), (xb, H + 0.25, zb), M["ceiling_dark"])
+            ct.done(uv_scale=1.0)
     c = Builder("ceiling")
-    c.box((-T, H, -T), (W + T, H + 0.25, D + T), M["ceiling_dark"])
     c.box((0, SR_H, D + T), (W, SR_H + 0.05, Z_SR1), M["plaster_ceiling"])
     c.box((0, SR_H + 0.05, D + T), (W, H, Z_SR1 + T), M["wall_storeroom"])
     c.done(uv_scale=1.0)

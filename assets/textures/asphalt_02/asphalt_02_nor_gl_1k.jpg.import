@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxb6k71jcykbf"
 path.bptc="res://.godot/imported/asphalt_02_nor_gl_1k.jpg-a2e051332345cb6115d648c1c5fa7672.bptc.ctex"
+path.astc="res://.godot/imported/asphalt_02_nor_gl_1k.jpg-a2e051332345cb6115d648c1c5fa7672.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/asphalt_02/asphalt_02_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/asphalt_02_nor_gl_1k.jpg-a2e051332345cb6115d648c1c5fa7672.bptc.ctex"]
+dest_files=["res://.godot/imported/asphalt_02_nor_gl_1k.jpg-a2e051332345cb6115d648c1c5fa7672.bptc.ctex", "res://.godot/imported/asphalt_02_nor_gl_1k.jpg-a2e051332345cb6115d648c1c5fa7672.astc.ctex"]
 
 [params]
 

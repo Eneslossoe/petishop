@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4j520y6ldhvi"
 path.bptc="res://.godot/imported/pegboard_nor_gl.png-d79685fb081ee9b84eb44c64f1c148e6.bptc.ctex"
+path.astc="res://.godot/imported/pegboard_nor_gl.png-d79685fb081ee9b84eb44c64f1c148e6.astc.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/generated/pegboard/pegboard_nor_gl.png"
-dest_files=["res://.godot/imported/pegboard_nor_gl.png-d79685fb081ee9b84eb44c64f1c148e6.bptc.ctex"]
+dest_files=["res://.godot/imported/pegboard_nor_gl.png-d79685fb081ee9b84eb44c64f1c148e6.bptc.ctex", "res://.godot/imported/pegboard_nor_gl.png-d79685fb081ee9b84eb44c64f1c148e6.astc.ctex"]
 
 [params]
 

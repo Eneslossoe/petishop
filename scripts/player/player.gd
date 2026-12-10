@@ -83,7 +83,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if ui_locked:
 		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
+			and event.device != InputEvent.DEVICE_ID_EMULATION:
 		var m := event as InputEventMouseMotion
 		var s := Settings.mouse_sensitivity
 		_yaw -= deg_to_rad(m.relative.x * s)
@@ -171,6 +172,16 @@ func _update_head(delta: float) -> void:
 	head.position = Vector3(bob.x, _eye + bob.y - _land_kick, 0)
 	head.basis = Basis(Vector3.UP, _yaw)
 	camera.rotation = Vector3(_pitch, 0, -bob.x * 0.6)
+
+
+## Touch look: screen-space drag in pixels.
+func add_look(drag: Vector2) -> void:
+	if ui_locked:
+		return
+	var s := Settings.touch_look_sensitivity
+	_yaw -= deg_to_rad(drag.x * s)
+	_pitch -= deg_to_rad(drag.y * s) * (-1.0 if Settings.invert_y else 1.0)
+	_pitch = clampf(_pitch, deg_to_rad(-86), deg_to_rad(86))
 
 
 func look_dir() -> Vector3:

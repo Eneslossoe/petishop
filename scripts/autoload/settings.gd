@@ -44,6 +44,9 @@ var fullscreen := true
 var vsync := true
 var render_scale := 1.0
 var max_fps := 0
+var touch_mode := "auto"           # auto (on phones/tablets) / on / off
+var touch_look_sensitivity := 0.16 # degrees per screen pixel
+var ui_scale := 0.0                # 0 = automatic (larger on phones)
 var bindings: Dictionary = {}       # action -> Array[int]
 
 
@@ -51,6 +54,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	bindings = DEFAULT_BINDINGS.duplicate(true)
 	var first_run := not FileAccess.file_exists(PATH)
+	if first_run and is_mobile():
+		quality = "medium"
+		render_scale = 0.8
+		max_fps = 60
 	load_settings()
 	if first_run:
 		language = "tr" if OS.get_locale_language() == "tr" else "en"
@@ -76,6 +83,9 @@ func load_settings() -> void:
 	sfx_volume = cfg.get_value("audio", "sfx", sfx_volume)
 	ambience_volume = cfg.get_value("audio", "ambience", ambience_volume)
 	music_volume = cfg.get_value("audio", "music", music_volume)
+	touch_mode = cfg.get_value("controls", "touch_mode", touch_mode)
+	touch_look_sensitivity = cfg.get_value("controls", "touch_look_sensitivity", touch_look_sensitivity)
+	ui_scale = cfg.get_value("graphics", "ui_scale", ui_scale)
 	var saved: Dictionary = cfg.get_value("controls", "bindings", {})
 	for a in saved:
 		if bindings.has(a):
@@ -89,6 +99,9 @@ func save_settings() -> void:
 	cfg.set_value("controls", "invert_y", invert_y)
 	cfg.set_value("controls", "head_bob", head_bob)
 	cfg.set_value("controls", "bindings", bindings)
+	cfg.set_value("controls", "touch_mode", touch_mode)
+	cfg.set_value("controls", "touch_look_sensitivity", touch_look_sensitivity)
+	cfg.set_value("graphics", "ui_scale", ui_scale)
 	cfg.set_value("graphics", "fov", fov)
 	cfg.set_value("graphics", "quality", quality)
 	cfg.set_value("graphics", "fullscreen", fullscreen)
@@ -111,16 +124,53 @@ func set_language(code: String) -> void:
 	changed.emit()
 
 
+# ------------------------------------------------------------------------- platform
+func is_mobile() -> bool:
+	return OS.has_feature("mobile")
+
+
+## Touch controls (virtual stick, drag-to-look, tap prompts) instead of mouse & keyboard.
+func touch_active() -> bool:
+	return touch_mode == "on" or (touch_mode == "auto" and is_mobile())
+
+
+func set_touch_mode(m: String) -> void:
+	touch_mode = m
+	_apply_bindings()
+	changed.emit()
+
+
+func is_mobile_renderer() -> bool:
+	return RenderingServer.get_current_rendering_method() != "forward_plus"
+
+
+func effective_ui_scale() -> float:
+	if ui_scale > 0.0:
+		return ui_scale
+	return 1.5 if is_mobile() else 1.0
+
+
+## Mouse capture is a desktop concept; touch play never captures.
+func capture_mouse(on: bool) -> void:
+	if touch_active():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if on else Input.MOUSE_MODE_VISIBLE
+
+
 func apply() -> void:
 	TranslationServer.set_locale(language)
-	if DisplayServer.get_name() != "headless":
+	if is_inside_tree() and get_window():
+		get_window().content_scale_factor = effective_ui_scale()
+	if DisplayServer.get_name() != "headless" and not is_mobile():
 		var mode := DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != mode:
 			DisplayServer.window_set_mode(mode)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = max_fps
 	get_viewport().scaling_3d_scale = render_scale
-	get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if render_scale < 0.99 else Viewport.SCALING_3D_MODE_BILINEAR
+	var upscale := Viewport.SCALING_3D_MODE_FSR if is_mobile_renderer() else Viewport.SCALING_3D_MODE_FSR2
+	get_viewport().scaling_3d_mode = upscale if render_scale < 0.99 else Viewport.SCALING_3D_MODE_BILINEAR
 	_apply_audio()
 	changed.emit()
 
@@ -142,13 +192,21 @@ func _set_bus(bus: String, v: float) -> void:
 ## Rendering features per quality tier; the store scene calls this on its WorldEnvironment.
 func apply_environment(env: Environment, gi: VoxelGI = null) -> void:
 	var q := QUALITY.find(quality)
-	env.ssao_enabled = q >= 1
-	env.ssil_enabled = q >= 2
-	env.ssr_enabled = q >= 2
-	env.glow_enabled = true
+	var mobile := is_mobile_renderer()
+	env.ssao_enabled = q >= 1 and not mobile
+	env.ssil_enabled = q >= 2 and not mobile
+	env.ssr_enabled = q >= 2 and not mobile
+	env.glow_enabled = q >= 1 or not mobile
 	env.sdfgi_enabled = false
 	if gi:
-		gi.visible = q >= 1
+		gi.visible = q >= 1 and not mobile
+	if mobile:
+		RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 2048, 4096][q], true)
+		get_viewport().positional_shadow_atlas_size = [1024, 2048, 2048, 4096][q]
+		get_viewport().use_taa = false
+		get_viewport().msaa_3d = Viewport.MSAA_2X if q >= 2 else Viewport.MSAA_DISABLED
+		get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q < 2 else Viewport.SCREEN_SPACE_AA_DISABLED
+		return
 	RenderingServer.directional_shadow_atlas_set_size([2048, 4096, 4096, 8192][q], true)
 	get_viewport().positional_shadow_atlas_size = [2048, 4096, 8192, 8192][q]
 	get_viewport().use_taa = q >= 1
@@ -156,13 +214,34 @@ func apply_environment(env: Environment, gi: VoxelGI = null) -> void:
 	get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if q == 0 else Viewport.SCREEN_SPACE_AA_DISABLED
 
 
+## Positional (spot / omni) shadows are the most expensive part of the lit store:
+## low keeps none, medium keeps half (every other light), high and ultra keep all.
+func apply_light_shadows(lights: Array) -> void:
+	var q := QUALITY.find(quality)
+	var i := 0
+	for l in lights:
+		var light := l as Light3D
+		if light == null or light is DirectionalLight3D:
+			continue
+		if not light.has_meta("shadow_default"):
+			light.set_meta("shadow_default", light.shadow_enabled)
+		var want: bool = light.get_meta("shadow_default")
+		if want:
+			light.shadow_enabled = q >= 2 or (q == 1 and i % 2 == 0)
+			i += 1
+
+
 # ------------------------------------------------------------------------- input map
 func _apply_bindings() -> void:
+	var touch := touch_active()
 	for action in bindings:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action, 0.2)
 		InputMap.action_erase_events(action)
 		for code in bindings[action]:
+			# touch taps arrive as emulated left clicks: never let them fire "primary"/"alt"
+			if touch and int(code) < 0:
+				continue
 			InputMap.action_add_event(action, _make_event(int(code)))
 
 
