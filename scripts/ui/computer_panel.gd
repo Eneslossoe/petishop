@@ -73,7 +73,7 @@ func _build_order_tab() -> void:
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(left)
-	var fh := HBoxContainer.new()
+	var fh := _filter_row()
 	var all := UIKit.button(tr("PC_ALL"))
 	all.toggle_mode = true
 	all.button_pressed = true
@@ -87,14 +87,10 @@ func _build_order_tab() -> void:
 		b.button_group = group
 		b.pressed.connect(_set_filter.bind(cat))
 		fh.add_child(b)
-	var fs := ScrollContainer.new()
-	fs.custom_minimum_size.y = 52
-	fs.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	fs.add_child(fh)
-	left.add_child(fs)
+	left.add_child(fh)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	left.add_child(sc)
 	_catalog_box = VBoxContainer.new()
 	_catalog_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -193,6 +189,16 @@ func _fill_catalog() -> void:
 		_catalog_box.add_child(row)
 
 
+## Category buttons wrap onto a second line on narrow screens instead of
+## widening the panel past the screen edge.
+func _filter_row() -> HFlowContainer:
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", 6)
+	f.add_theme_constant_override("v_separation", 6)
+	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return f
+
+
 func _cell(text: String, w: int) -> Label:
 	var l := UIKit.label(text, 16, UIKit.TEXT, UIKit.F_MONO)
 	l.custom_minimum_size.x = w
@@ -284,7 +290,7 @@ func _build_furniture_tab() -> void:
 	var root := VBoxContainer.new()
 	root.name = tr("PC_TAB_FURNITURE")
 	_tabs.add_child(root)
-	var fh := HBoxContainer.new()
+	var fh := _filter_row()
 	var group := ButtonGroup.new()
 	var all := UIKit.button(tr("PC_ALL"))
 	all.toggle_mode = true
@@ -305,10 +311,10 @@ func _build_furniture_tab() -> void:
 		b.pressed.connect(func(): _furn_filter = cat; _fill_furniture())
 		fh.add_child(b)
 	root.add_child(fh)
-	root.add_child(UIKit.label(tr("PC_FURNITURE_HINT") % Settings.key_label("build"), 15, UIKit.DIM))
+	root.add_child(UIKit.para(tr("PC_FURNITURE_HINT") % Settings.key_label("build"), 15, UIKit.DIM))
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	root.add_child(sc)
 	_furn_box = VBoxContainer.new()
 	_furn_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -382,7 +388,7 @@ func _build_animals_tab() -> void:
 	var root := VBoxContainer.new()
 	root.name = tr("PC_TAB_ANIMALS")
 	_tabs.add_child(root)
-	var fh := HBoxContainer.new()
+	var fh := _filter_row()
 	var group := ButtonGroup.new()
 	var all := UIKit.button(tr("PC_ALL"))
 	all.toggle_mode = true
@@ -397,10 +403,10 @@ func _build_animals_tab() -> void:
 		b.pressed.connect(func(): _animal_filter = g; _fill_animals())
 		fh.add_child(b)
 	root.add_child(fh)
-	root.add_child(UIKit.label(tr("PC_ANIMALS_HINT"), 15, UIKit.DIM))
+	root.add_child(UIKit.para(tr("PC_ANIMALS_HINT"), 15, UIKit.DIM))
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	root.add_child(sc)
 	_animal_box = VBoxContainer.new()
 	_animal_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -442,8 +448,12 @@ func _fill_animals() -> void:
 		var foods := []
 		for f in sp.get("food", []):
 			foods.append(Catalog.display_name(f))
-		nv.add_child(UIKit.label(tr("PC_ANIMAL_INFO") % [Catalog.furniture_name(sp.habitat), ", ".join(foods)], 14, UIKit.DIM))
-		nv.add_child(UIKit.label(tr("PC_ANIMAL_PRICES") % [UIKit.money(Game.price_of("an_" + id)), UIKit.money(float(sp.price))], 14, UIKit.FAINT, UIKit.F_MONO))
+		var info := UIKit.para(tr("PC_ANIMAL_INFO") % [Catalog.furniture_name(sp.habitat), ", ".join(foods)], 14, UIKit.DIM)
+		info.custom_minimum_size.x = 200
+		nv.add_child(info)
+		var prices := UIKit.para(tr("PC_ANIMAL_PRICES") % [UIKit.money(Game.price_of("an_" + id)), UIKit.money(float(sp.price))], 14, UIKit.FAINT, UIKit.F_MONO)
+		prices.custom_minimum_size.x = 200
+		nv.add_child(prices)
 		h.add_child(nv)
 		var owned := Game.animals_owned(id)
 		var own_l := UIKit.label(tr("PC_IN_SHOP") % owned if owned > 0 else "", 15, UIKit.DIM)
@@ -484,7 +494,7 @@ func _animal_block(id: String) -> String:
 func _build_prices_tab() -> void:
 	var sc := ScrollContainer.new()
 	sc.name = tr("PC_TAB_PRICES")
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_tabs.add_child(sc)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -528,7 +538,7 @@ func _build_prices_tab() -> void:
 func _build_stock_tab() -> void:
 	var sc := ScrollContainer.new()
 	sc.name = tr("PC_TAB_STOCK")
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_tabs.add_child(sc)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL

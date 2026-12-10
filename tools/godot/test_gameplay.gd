@@ -155,8 +155,22 @@ func _ready() -> void:
 	check(c.basket.size() > 0, "basket %s" % str(c.basket))
 	var reg = director.register()
 	await get_tree().create_timer(2.0).timeout
-	for it in reg._items.duplicate():
-		reg._scan(it)
+	# scan the way a player does: stand behind the counter, look at it, hold the button
+	player.global_position = reg.global_transform * Vector3(12.75, 0.05, 2.9)
+	player.velocity = Vector3.ZERO
+	await frames(5)
+	var n_items: int = reg._items.size()
+	var aim: Vector3 = reg.global_transform * Vector3(11.75, 1.03, 3.25) - player.camera.global_position
+	player.set_view(atan2(-aim.x, -aim.z), atan2(aim.y, Vector2(aim.x, aim.z).length()))
+	await frames(5)
+	var hit: Array = player._scan()
+	check(hit[0] == reg, "looking at the counter top targets the checkout (%s)" % str(hit))
+	var guard := 0
+	while not reg._items.is_empty() and guard < 100:
+		player._fire("primary")
+		await get_tree().create_timer(0.2).timeout
+		guard += 1
+	check(reg._items.is_empty() and n_items > 0, "scan button cleared the counter (%d items, %d presses)" % [n_items, guard])
 	await frames(2)
 	var rev0: float = Game.stats.revenue
 	var ok := false

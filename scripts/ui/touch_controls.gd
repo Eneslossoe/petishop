@@ -115,6 +115,31 @@ static func _style(down: bool, enabled := true) -> StyleBoxFlat:
 
 ## Mirrors the player's interaction prompts as chips (called by the HUD).
 func set_prompts(prompts: Array) -> void:
+	# same buttons, new texts (e.g. the next item to scan): update in place so a held
+	# button keeps repeating instead of being released by a rebuild
+	var want: Array = []
+	for p: Dictionary in prompts:
+		var action: String = p.get("action", "")
+		if action == "" or action == "build" or want.size() >= 5:
+			continue
+		want.append(p)
+	var live: Array = _chips.get_children().filter(func(c): return not c.is_queued_for_deletion())
+	if live.size() == want.size() and not want.is_empty():
+		var same := true
+		for i in want.size():
+			if String(live[i].get_meta("action")) != String(want[i].get("action")):
+				same = false
+				break
+		if same:
+			for i in want.size():
+				var chip: PanelContainer = live[i]
+				var en: bool = want[i].get("enabled", true)
+				(chip.get_child(0) as Label).text = want[i].get("text", "")
+				if bool(chip.get_meta("enabled", true)) != en:
+					chip.set_meta("enabled", en)
+					chip.add_theme_stylebox_override("panel", _style(false, en))
+					chip.modulate.a = 1.0 if en else 0.6
+			return
 	for c in _chips.get_children():
 		_buttons.erase(c)
 		c.queue_free()

@@ -16,6 +16,7 @@ const BAG_POINT := Vector3(11.85, 1.0, 1.98)
 const MONITOR := Vector3(11.86, 1.0, 3.55)
 const QUEUE_HEAD := Vector3(10.9, 0.0, 3.3)
 const QUEUE_STEP := Vector3(0.0, 0.0, 0.85)
+const MAX_QUEUE := 6
 const BEHIND := Rect2(12.05, 1.55, 1.7, 3.3)   # x, z, w, d: cashier side of the counter
 
 var queue: Array = []
@@ -31,11 +32,16 @@ var _screen_ui: Control
 var _iid := 0                     # counter item ids (co-op mirrors follow them)
 var _net_serving := false         # co-op mirror: the host is serving someone
 var _net_queue := 0
+var _zone: StaticBody3D            # the counter top while there are items to scan
+var _last_scan := 0
+var _slots: Array[Vector3] = []   # walkable checkout-line spots (global)
+var _slots_at := -100000
 
 
 func _ready() -> void:
 	add_to_group("register")
 	_make_monitor_body()
+	_make_counter_zone()
 	_make_screen.call_deferred()
 
 
@@ -57,7 +63,39 @@ func is_head(c: Customer) -> bool:
 
 func queue_slot(c: Customer) -> Vector3:
 	var i := maxi(0, queue.find(c))
-	return global_transform * (QUEUE_HEAD + QUEUE_STEP * i)
+	var slots := _queue_slots()
+	if i < slots.size():
+		return slots[i]
+	# the line got shorter (furniture moved): wait beside the last spot
+	return slots[-1] + global_transform.basis * Vector3(-0.75, 0.0, 0.0) * float(i - slots.size() + 1)
+
+
+## Shoppers only join while the line fits on the floor; the rest browse and wait.
+func has_queue_room() -> bool:
+	return queue.size() < _queue_slots().size()
+
+
+## The line runs from the counter along QUEUE_STEP and stops at the first spot that
+## is not walkable floor (a wall, a shelf), so nobody queues inside the scenery.
+func _queue_slots() -> Array[Vector3]:
+	var now := Time.get_ticks_msec()
+	if not _slots.is_empty() and now - _slots_at < 1500:
+		return _slots
+	_slots_at = now
+	_slots.clear()
+	var map := get_world_3d().navigation_map
+	var nav_ready := NavigationServer3D.map_get_iteration_id(map) > 0
+	for i in MAX_QUEUE:
+		var g := global_transform * (QUEUE_HEAD + QUEUE_STEP * i)
+		if nav_ready:
+			var s := NavigationServer3D.map_get_closest_point(map, g)
+			if Vector2(s.x - g.x, s.z - g.z).length() > 0.25:
+				if i == 0:
+					_slots.append(g)
+				break
+			g = Vector3(s.x, g.y, s.z)
+		_slots.append(g)
+	return _slots
 
 
 func counter_facing_point() -> Vector3:
@@ -85,6 +123,7 @@ func begin_service(c: Customer) -> void:
 		var x := ITEM_X + (0.12 if i % 2 == 1 and n > 8 else 0.0)
 		_spawn_item(all[i], Vector3(x, COUNTER_Y, z), i * 0.18)
 	get_tree().create_timer(n * 0.18 + 0.2).timeout.connect(func(): if phase == Phase.UNLOADING: phase = Phase.SCANNING)
+	_update_zone()
 	pos_changed.emit()
 
 
@@ -160,6 +199,7 @@ func _scan(item: Node3D) -> void:
 	tw.tween_callback(item.queue_free)
 	if _items.is_empty():
 		_ask_payment()
+	_update_zone()
 	pos_changed.emit()
 
 
@@ -240,6 +280,7 @@ func abort_service(c: Customer) -> void:
 		_items.clear()
 		_clear_service()
 	queue.erase(c)
+	_update_zone()
 
 
 func _clear_service() -> void:
@@ -249,6 +290,7 @@ func _clear_service() -> void:
 	scanned.clear()
 	total = 0.0
 	cash_given = 0.0
+	_update_zone()
 	pos_changed.emit()
 
 
@@ -296,6 +338,7 @@ func net_apply(s: Dictionary) -> void:
 			var e: Array = want[iid]
 			_spawn_item(String(e[1]), e[2], 0.0)
 			_items[-1].set_meta("iid", iid)
+	_update_zone()
 	pos_changed.emit()
 
 
@@ -333,20 +376,72 @@ func _make_monitor_body() -> void:
 	body.set_meta("part", "monitor")
 
 
+## The whole counter top answers while items wait to be scanned: looking anywhere at
+## it picks the item nearest the crosshair, so small cans need no precise aim.
+func _make_counter_zone() -> void:
+	_zone = StaticBody3D.new()
+	_zone.name = "CounterZone"
+	_zone.collision_layer = INTERACT_LAYER
+	_zone.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(0.8, 0.26, ITEM_Z1 - ITEM_Z0 + 0.5)
+	cs.shape = bs
+	cs.disabled = true
+	_zone.add_child(cs)
+	add_child(_zone)
+	_zone.position = Vector3(ITEM_X + 0.05, COUNTER_Y + 0.13, (ITEM_Z0 + ITEM_Z1) * 0.5 - 0.05)
+	_zone.set_meta("target", self)
+	_zone.set_meta("part", "counter")
+
+
+func _update_zone() -> void:
+	if _zone == null:
+		return
+	var on := not _items.is_empty() and phase in [Phase.UNLOADING, Phase.SCANNING]
+	for cs in _zone.get_children():
+		(cs as CollisionShape3D).set_deferred("disabled", not on)
+
+
+## The counter item closest to where the player looks.
+func _aimed_item(player: Node) -> Node3D:
+	var cam: Camera3D = player.get("camera")
+	if cam == null:
+		return _items[0] if not _items.is_empty() else null
+	var from := cam.global_position
+	var dir: Vector3 = player.look_dir()
+	var best: Node3D = null
+	var best_d := INF
+	for it in _items:
+		if not is_instance_valid(it):
+			continue
+		var p := it.global_position + Vector3.UP * 0.06
+		var t := maxf(0.0, (p - from).dot(dir))
+		var d := (from + dir * t).distance_to(p)
+		if d < best_d:
+			best_d = d
+			best = it
+	return best
+
+
 func display_name() -> String:
 	return tr("POS_NAME")
 
 
 func get_prompts(player: Node, part: Variant) -> Array:
-	if part is Node3D:   # an item on the counter
+	if part is Node3D or (part is String and part == "counter"):   # an item on the counter / the counter top
 		if phase == Phase.UNLOADING:
 			return [{"action": "", "text": tr("PROMPT_WAIT_UNLOAD"), "enabled": false}]
 		if not player_behind_counter(player):
 			return [{"action": "", "text": tr("PROMPT_GO_BEHIND_COUNTER"), "enabled": false}]
-		var sku: String = (part as Node3D).get_meta("sku", "")
-		return [{"action": "", "text": Catalog.display_name(sku), "enabled": false, "info": true},
-			{"action": "primary", "text": tr("PROMPT_SCAN_ITEM") % ("$%.2f" % Game.price_of(sku)), "repeat": false},
-			{"action": "interact", "text": tr("PROMPT_SCAN_ITEM") % ("$%.2f" % Game.price_of(sku))}]
+		var item: Node3D = part if (part is Node3D and _items.has(part)) else _aimed_item(player)
+		if item == null:
+			return []
+		var sku: String = item.get_meta("sku", "")
+		var scan := tr("PROMPT_SCAN_ITEM") % ("$%.2f" % Game.price_of(sku))
+		return [{"action": "", "text": "%s  ·  %d" % [Catalog.display_name(sku), _items.size()], "enabled": false, "info": true},
+			{"action": "primary", "text": scan, "repeat": true},
+			{"action": "interact", "text": scan, "repeat": true}]
 	# monitor
 	match phase:
 		Phase.AWAIT_CARD:
@@ -357,9 +452,15 @@ func get_prompts(player: Node, part: Variant) -> Array:
 
 
 func do_action(player: Node, action: String, part: Variant) -> bool:
-	if part is Node3D:
+	if part is Node3D or (part is String and part == "counter"):
 		if action in ["primary", "interact"] and player_behind_counter(player):
-			_scan(part)
+			# held button: one beep at a time, like a real scanner
+			if Time.get_ticks_msec() - _last_scan < 160:
+				return true
+			var item: Node3D = part if (part is Node3D and _items.has(part)) else _aimed_item(player)
+			if item:
+				_last_scan = Time.get_ticks_msec()
+				_scan(item)
 			return true
 		return false
 	if action != "interact":

@@ -75,12 +75,13 @@ func _ready() -> void:
 	camera.name = "Camera"
 	camera.near = 0.03
 	camera.far = 400.0
-	camera.fov = Settings.fov
 	head.add_child(camera)
 	camera.current = remote_peer == 0
 	_yaw = rotation.y
 	rotation.y = 0.0
-	Settings.changed.connect(func(): camera.fov = Settings.fov)
+	_apply_fov()
+	Settings.changed.connect(_apply_fov)
+	get_viewport().size_changed.connect(_apply_fov)
 	arms = FpArms.new()
 	arms.name = "Arms"
 	arms.disabled = remote_peer != 0
@@ -478,3 +479,20 @@ func load_state(d: Dictionary) -> void:
 		global_position = Vector3(p[0], p[1], p[2])
 	_yaw = float(d.get("yaw", _yaw))
 	_pitch = float(d.get("pitch", 0.0))
+
+
+## The FOV setting is vertical at 16:9. Wider screens (phones are ~2.2:1) keep that
+## horizontal view instead of widening it, capped at 100°, so people at the screen
+## edges are not stretched.
+func _apply_fov() -> void:
+	if camera == null:
+		return
+	var sz := get_viewport().get_visible_rect().size
+	var aspect := sz.x / maxf(sz.y, 1.0)
+	if aspect <= 16.0 / 9.0 + 0.01:
+		camera.keep_aspect = Camera3D.KEEP_HEIGHT
+		camera.fov = Settings.fov
+		return
+	var h := 2.0 * atan(tan(deg_to_rad(Settings.fov) * 0.5) * 16.0 / 9.0)
+	camera.keep_aspect = Camera3D.KEEP_WIDTH
+	camera.fov = minf(rad_to_deg(h), 100.0)

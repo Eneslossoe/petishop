@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## Shopper AI: walks in, visits displays for each item on its list (judging the
 ## price), queues at the checkout, pays (card or cash) and walks out.
 
-enum State { ENTERING, SHOPPING, TO_SHELF, AT_SHELF, TO_QUEUE, QUEUED, AT_COUNTER, PAYING, LEAVING, DONE }
+enum State { ENTERING, SHOPPING, TO_SHELF, AT_SHELF, TO_QUEUE, QUEUED, AT_COUNTER, PAYING, LEAVING, DONE, WAITING }
 
 const WALK_SPEED := 1.3
 const BROWSE_SPEED := 1.05
@@ -30,6 +30,9 @@ var _gravity := 9.8
 var _stuck_t := 0.0
 var _last_pos := Vector3.ZERO
 var _step_d := 0.0
+var _stuck_n := 0             # recoveries tried for the current destination
+var _force_arrive := false    # close enough after being blocked: count it as arrived
+var _moving := false
 
 
 func setup(avatar_path: String, p_plan: Array, p_register: Node, p_director: Node) -> void:
@@ -81,6 +84,11 @@ func _ready() -> void:
 	_go(_route.pop_front())
 
 
+## Where this shopper is headed (its feet, once there).
+func destination() -> Vector3:
+	return _agent.target_position if _agent else global_position
+
+
 func say(text: String, seconds := 3.0) -> void:
 	_bubble.text = text
 	_bubble.visible = true
@@ -92,10 +100,15 @@ func _go(p: Vector3, speed := WALK_SPEED) -> void:
 	_agent.max_speed = speed
 	_agent.target_position = p
 	_stuck_t = 0.0
+	_stuck_n = 0
+	_force_arrive = false
 
 
 func _arrived() -> bool:
-	return _agent.is_navigation_finished()
+	if _force_arrive or _agent.is_navigation_finished():
+		return true
+	var t := _agent.target_position
+	return Vector2(t.x - global_position.x, t.z - global_position.z).length() < 0.3
 
 
 func _physics_process(delta: float) -> void:
@@ -144,6 +157,17 @@ func _physics_process(delta: float) -> void:
 			if patience <= -0.4 and state == State.AT_COUNTER:
 				register.abort_service(self)
 				_walk_out(tr("BUBBLE_TOO_SLOW"))
+		State.WAITING:
+			patience -= delta / 180.0
+			if register.has_queue_room():
+				state = State.TO_QUEUE
+				register.join_queue(self)
+			elif patience <= 0.0:
+				_walk_out(tr("BUBBLE_TOO_SLOW"))
+			elif _arrived():
+				_timer -= delta
+				if _timer <= 0.0:
+					_wait_for_queue()
 		State.LEAVING:
 			if _arrived():
 				if _route.is_empty():
@@ -155,17 +179,20 @@ func _physics_process(delta: float) -> void:
 
 
 func _move(delta: float) -> void:
-	var moving := not _arrived() and state in [State.ENTERING, State.TO_SHELF, State.TO_QUEUE, State.QUEUED, State.LEAVING]
+	var moving := not _arrived() and state in [State.ENTERING, State.TO_SHELF, State.TO_QUEUE, State.QUEUED, State.WAITING, State.LEAVING]
+	_moving = moving
 	var desired := Vector3.ZERO
 	if moving:
 		var next := _agent.get_next_path_position()
 		desired = next - global_position
 		desired.y = 0.0
 		desired = desired.normalized() * _speed if desired.length() > 0.01 else Vector3.ZERO
-	if _agent.avoidance_enabled and moving:
-		_agent.velocity = desired
-	else:
-		_on_velocity(desired)
+	# Standing shoppers still report (zero) velocity and outrank walkers, so the
+	# walkers steer round them instead of pushing into them.
+	_agent.avoidance_priority = 0.5 if moving else 1.0
+	_agent.velocity = desired
+	if not moving:
+		_on_velocity(Vector3.ZERO, true)
 	# animation
 	var hs := Vector2(velocity.x, velocity.z).length()
 	if state != State.AT_SHELF:
@@ -176,20 +203,57 @@ func _move(delta: float) -> void:
 			if _step_d >= 0.65:
 				_step_d = 0.0
 				Sfx.footstep(global_position, false, false, -7.0)
-		elif state in [State.AT_COUNTER, State.PAYING]:
-			avatar.play("idle")
 		else:
 			avatar.play("idle")
-	# stuck recovery
+	# stuck recovery: blocked for 2 s means try again, then give up on the spot
 	if moving:
-		_stuck_t = _stuck_t + delta if global_position.distance_to(_last_pos) < 0.05 * delta * 60.0 else 0.0
-		if _stuck_t > 6.0:
-			_stuck_t = 0.0
-			global_position = global_position.move_toward(_agent.get_next_path_position(), 0.3)
+		var prog := Vector2(global_position.x - _last_pos.x, global_position.z - _last_pos.z).length()
+		if prog < _speed * 0.2 * delta:
+			_stuck_t += delta
+		else:
+			_stuck_t = maxf(0.0, _stuck_t - delta)
+		if _stuck_t > 2.0:
+			_unstick()
 	_last_pos = global_position
 
 
-func _on_velocity(v: Vector3) -> void:
+func _unstick() -> void:
+	_stuck_t = 0.0
+	_stuck_n += 1
+	var t := _agent.target_position
+	var d := Vector2(t.x - global_position.x, t.z - global_position.z).length()
+	if d < 1.1:
+		_force_arrive = true     # someone stands on the exact spot: near enough
+		return
+	if _stuck_n <= 2:
+		# fresh path, plus a small side step if the floor there is walkable
+		var map := get_world_3d().navigation_map
+		var side := Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized() * 0.35
+		var p := NavigationServer3D.map_get_closest_point(map, global_position + side)
+		if Vector2(p.x - global_position.x, p.z - global_position.z).length() < 0.5:
+			global_position = Vector3(p.x, global_position.y, p.z)
+		_agent.target_position = t
+		return
+	# still blocked: give up on this destination
+	match state:
+		State.TO_SHELF:
+			if not plan.is_empty():
+				plan.pop_front()
+			state = State.SHOPPING
+		State.WAITING:
+			_force_arrive = true
+		_:
+			# entrance, exit or checkout line: hop to the spot (last resort)
+			var map := get_world_3d().navigation_map
+			var p := NavigationServer3D.map_get_closest_point(map, t)
+			global_position = Vector3(p.x, t.y, p.z) if p != Vector3.ZERO else t
+			_force_arrive = true
+	_stuck_n = 0
+
+
+func _on_velocity(v: Vector3, direct := false) -> void:
+	if not direct and not _moving:
+		return
 	velocity.x = v.x
 	velocity.z = v.z
 	velocity.y = 0.0 if is_on_floor() else velocity.y - _gravity * get_physics_process_delta_time()
@@ -221,14 +285,23 @@ func _next_item() -> void:
 		_target_unit = found[0]
 		_target_level = found[1]
 		state = State.TO_SHELF
-		_go(_target_unit.pick_point(_target_level), BROWSE_SPEED)
+		_go(director.pick_spot(self, _target_unit, _target_level), BROWSE_SPEED)
 		return
 	# list finished
 	if basket.is_empty():
 		_walk_out("")
-	else:
+	elif register.has_queue_room() or register.queue.has(self):
 		state = State.TO_QUEUE
 		register.join_queue(self)
+	else:
+		_wait_for_queue()
+
+
+## The checkout line is full: browse near the shelves until there is room.
+func _wait_for_queue() -> void:
+	state = State.WAITING
+	_timer = randf_range(2.5, 5.0)
+	_go(director.wander_spot(self), BROWSE_SPEED)
 
 
 func _take_from_shelf() -> void:

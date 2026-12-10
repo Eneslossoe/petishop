@@ -29,6 +29,15 @@ static func label(text: String, size := 17, color := TEXT, font: Font = null) ->
 	return l
 
 
+## A wrapping paragraph: takes the width its container gives it.
+static func para(text: String, size := 15, color := DIM, font: Font = null) -> Label:
+	var l := label(text, size, color, font)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.custom_minimum_size.x = 240
+	return l
+
+
 static func title(text: String, size := 30) -> Label:
 	return label(text, size, TEXT, F_COND_B)
 
@@ -171,17 +180,41 @@ static func modal(width := 720, height := 0) -> Array:
 	var fit := func():
 		if not is_instance_valid(root) or not root.is_inside_tree():
 			return
-		var need := v.get_combined_minimum_size()
+		# the space this modal really has: the HUD keeps it inside the screen's safe
+		# area (notch, rounded corners), so measure the root, not the whole viewport
+		var space := root.size
+		if space.x < 10.0 or space.y < 10.0:
+			space = root.get_viewport_rect().size
 		var top_h := top.get_combined_minimum_size().y + 12.0 if top.get_child_count() > 0 else 0.0
-		var avail := root.get_viewport_rect().size - Vector2(52 + 32, 52 + 32 + top_h)
+		var avail := space - Vector2(52 + 24, 52 + 24 + top_h)
+		var need := v.get_combined_minimum_size()
+		if need.x > avail.x:
+			_wrap_long_labels(v, avail.x)
+			need = v.get_combined_minimum_size()
 		var w := minf(maxf(width, need.x), avail.x)
 		top.custom_minimum_size.x = 0.0
 		sc.custom_minimum_size = Vector2(w, minf(maxf(height - top_h, need.y), avail.y))
+		# a header wider than the screen (long title + buttons) wraps its title
+		if top.get_combined_minimum_size().x > avail.x + 26:
+			_wrap_long_labels(top, avail.x)
 	v.minimum_size_changed.connect(fit)
 	top.minimum_size_changed.connect(fit)
 	root.ready.connect(fit)
 	root.resized.connect(fit)
 	return [root, v]
+
+
+## Single-line labels wider than half the room become wrapping paragraphs, so a panel
+## fits a narrow screen instead of running off its edge.
+static func _wrap_long_labels(root: Node, room: float) -> void:
+	for l in root.find_children("*", "Label", true, false):
+		var lab := l as Label
+		if lab.autowrap_mode != TextServer.AUTOWRAP_OFF:
+			continue
+		if lab.get_minimum_size().x > room * 0.5:
+			lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lab.custom_minimum_size.x = minf(lab.custom_minimum_size.x, room * 0.45)
+			lab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 
 ## The fixed (non-scrolling) header area of a modal created by modal().

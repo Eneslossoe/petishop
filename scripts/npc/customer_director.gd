@@ -58,7 +58,11 @@ func _process(delta: float) -> void:
 			Game.notify.emit(tr("NOTIFY_NEED_CHECKOUT"), "warn")
 		return
 	_warned_no_register = false
-	if get_tree().get_nodes_in_group("customers").size() >= MAX_CUSTOMERS:
+	var crowd := get_tree().get_nodes_in_group("customers").size()
+	if crowd >= MAX_CUSTOMERS:
+		return
+	# the checkout line is full: hold new arrivals back until it moves
+	if crowd >= 6 and not register().has_queue_room():
 		return
 	_acc += delta * Game.MINUTES_PER_SECOND * traffic_per_hour() / 60.0
 	if _acc >= 1.0 or randf() < _acc * delta * 0.5:
@@ -131,4 +135,56 @@ func find_display(sku: String, from: Vector3) -> Array:
 			if d < best_d:
 				best_d = d
 				best = [u, lvl]
+	return best
+
+
+## Where a shopper stands to take from [unit, lvl]: the level's pick point, slid
+## sideways along the display when another shopper already stands or is headed
+## there, so people line up along a shelf instead of piling onto one spot.
+func pick_spot(c: Node, unit: Node, lvl: int) -> Vector3:
+	var base: Vector3 = unit.pick_point(lvl)
+	var out: Vector3 = base - (unit.look_point(lvl) as Vector3)
+	out.y = 0.0
+	var side := out.normalized().cross(Vector3.UP) if out.length() > 0.01 else Vector3.RIGHT
+	return _free_spot(c, base, side, [0.0, 0.5, -0.5, 0.95, -0.95])
+
+
+## A browsing spot in front of a random display (or near the entrance).
+func wander_spot(c: Node) -> Vector3:
+	var units := get_tree().get_nodes_in_group("displays")
+	if units.is_empty():
+		return point("EntranceInside")
+	var u: Node = units[randi() % units.size()]
+	var lvls: Array = []
+	for i in u.levels.size():
+		lvls.append(i)
+	if lvls.is_empty():
+		return point("EntranceInside")
+	return pick_spot(c, u, lvls[randi() % lvls.size()])
+
+
+func _free_spot(c: Node, base: Vector3, side: Vector3, offsets: Array) -> Vector3:
+	var map := get_world_3d().navigation_map
+	var nav_ready := NavigationServer3D.map_get_iteration_id(map) > 0
+	var others: Array[Vector3] = []
+	for o in get_tree().get_nodes_in_group("customers"):
+		if o != c and is_instance_valid(o):
+			others.append(o.global_position)
+			others.append(o.destination())
+	var best := base
+	var best_score := -INF
+	for off: float in offsets:
+		var p: Vector3 = base + side * off
+		if nav_ready:
+			var s := NavigationServer3D.map_get_closest_point(map, p)
+			if Vector2(s.x - p.x, s.z - p.z).length() > 0.3:
+				continue   # inside a wall or another fixture
+			p = Vector3(s.x, base.y, s.z)
+		var room := 1.0
+		for q in others:
+			room = minf(room, Vector2(q.x - p.x, q.z - p.z).length())
+		var score := room - absf(off) * 0.25
+		if score > best_score:
+			best_score = score
+			best = p
 	return best
