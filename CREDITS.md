@@ -13,6 +13,11 @@ Engine: Godot Engine 4.7 (MIT). Models built with Blender 5.3 (Python API).
   plywood, terry cloth, denim, carpet.
   HDRIs: Urban Street 01, Cobblestone Street Night.
 
+Customers and the player's hands: MakeHuman (makehumancommunity.org) assets, CC0 1.0 —
+  base mesh, skins, eyes, hair, eyebrows, eyelashes, clothes and shoes — assembled with
+  MPFB2 (MakeHuman plugin for Blender, GPL; used as a build tool only, not shipped).
+  Animations are authored procedurally for this project (tools/blender/human_anim.py).
+
 Fonts (SIL Open Font License 1.1): Inter, Barlow Condensed, JetBrains Mono.
 
 Store architecture, fixtures, packaging, cartons, product labels and all sound

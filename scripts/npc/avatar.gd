@@ -17,13 +17,19 @@ const ALIASES := {
 	"talk": ["talk", "Talking", "idle"],
 	"look": ["look_around", "Looking Around", "idle"],
 	"angry": ["angry", "Annoyed", "Angry", "idle"],
-	# quadrupeds
+	# animals
 	"run": ["run", "Run", "gallop", "trot"],
 	"sit": ["sit", "Sit", "sit_idle"],
 	"sleep": ["sleep", "Sleep", "lie_sleep"],
 	"eat": ["eat", "Eat", "eating"],
 	"play": ["play", "Play", "play_bow"],
+	"fly": ["fly", "Fly", "flap"],
+	"swim": ["swim", "Swim"],
 }
+## Logical clips that cycle; the rest play once and hold.
+const LOOPING := ["idle", "walk", "walk_slow", "talk", "look", "run", "sleep", "eat", "fly", "swim"]
+## Material names (lower case) of alpha-card geometry: hair, brows, lashes.
+const CARD_KEYS := ["hair", "brow", "lash", "ponytail", "bob0", "afro", "braid", "short0", "long0"]
 
 var anim: AnimationPlayer
 var model: Node3D
@@ -60,7 +66,45 @@ func setup(path: String) -> bool:
 	var players := model.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():
 		anim = players[0]
+		_set_loops()
+	_fix_cards(model)
 	return true
+
+
+## glTF carries no loop flag: mark the cycling clips (the Animation resources are shared
+## between instances of the same character, so this is cheap after the first one).
+func _set_loops() -> void:
+	for logical in LOOPING:
+		for n in ALIASES.get(logical, [logical]):
+			if anim.has_animation(n):
+				var a := anim.get_animation(n)
+				if a.loop_mode != Animation.LOOP_LINEAR:
+					a.loop_mode = Animation.LOOP_LINEAR
+				break
+
+
+## Hair / brow / lash cards: alpha with a depth pre-pass (sorts correctly against the
+## head), both faces drawn. Materials are shared, so each is fixed once.
+static func _fix_cards(root: Node) -> void:
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh: Mesh = mi.mesh
+		if mesh == null:
+			continue
+		for i in mesh.get_surface_count():
+			var mat := mesh.surface_get_material(i) as BaseMaterial3D
+			if mat == null or mat.has_meta("pet_card_fixed"):
+				continue
+			var lname := (String(mi.name) + " " + mat.resource_name).to_lower()
+			var card := false
+			for k in CARD_KEYS:
+				if lname.contains(k):
+					card = true
+					break
+			if card:
+				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+				mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+				mat.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_OFF
+			mat.set_meta("pet_card_fixed", true)
 
 
 func resolve(logical: String) -> String:
@@ -77,10 +121,10 @@ func play(logical: String, blend := 0.25, speed := 1.0) -> float:
 	if n == "":
 		return 0.0
 	if n != _current or not anim.is_playing():
-		anim.play(n, blend, speed)
+		anim.play(n, blend)
 		_current = n
-	else:
-		anim.speed_scale = speed
+	# speed_scale also follows the walking pace while a clip keeps playing
+	anim.speed_scale = speed
 	return anim.get_animation(n).length / maxf(speed, 0.01)
 
 

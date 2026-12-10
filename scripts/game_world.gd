@@ -18,6 +18,8 @@ var _night_lights: Array[Light3D] = []
 var _store_lights: Array[Light3D] = []
 var _street_amb: AudioStreamPlayer3D
 var _env_t := 0.0
+var _autosave_t := 0.0
+const AUTOSAVE_EVERY := 90.0   # real seconds: "Continue" always has a recent save
 
 
 func _ready() -> void:
@@ -66,6 +68,10 @@ func _process(delta: float) -> void:
 	if _env_t <= 0.0:
 		_env_t = 0.5
 		_update_environment()
+	_autosave_t += delta
+	if _autosave_t >= AUTOSAVE_EVERY and not get_tree().paused and player.held == null:
+		_autosave_t = 0.0
+		SaveSystem.save_game()
 	if Input.is_action_just_pressed("quicksave") and not hud.is_panel_open():
 		if SaveSystem.save_game():
 			Game.notify.emit(tr("NOTIFY_SAVED"), "good")
@@ -229,3 +235,8 @@ func _apply_save(d: Dictionary) -> void:
 			var b := ShippingBox.from_state(s)
 			add_child(b)
 	player.load_state(d.get("player", {}))
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		SaveSystem.save_game()

@@ -69,6 +69,7 @@ S = [
     ("TASK_EXPAND_STORE", "Expand the store: place new furniture", "Mağazayı büyüt: yeni mobilya yerleştir"),
     ("TASK_STOCK_ITEMS", "Restock %s items", "%s ürünü rafa diz"),
     ("TASK_CHECK_PRICES", "Review a shelf price", "Bir raf fiyatını kontrol et"),
+    ("NOTIFY_NEED_CHECKOUT", "Shoppers need a checkout counter to pay: buy one at the office computer", "Müşterilerin ödeme yapabilmesi için kasa tezgahı gerekli: ofis bilgisayarından satın al"),
     ("TASK_OPEN_STORE", "Open the store (sign at the entrance)", "Mağazayı aç (girişteki tabela)"),
     ("TASK_SERVE_CUSTOMERS", "Serve %s customers", "%s müşteriye hizmet ver"),
     ("TASK_REVENUE", "Take %s in sales", "%s satış yap"),

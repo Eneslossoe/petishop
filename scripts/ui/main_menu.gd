@@ -13,6 +13,8 @@ var _shot := 0
 var _t := 0.0
 var _ui: Control
 var _menu: VBoxContainer
+var _menu_root: Control
+var _fit := Callable()
 var _overlay: Control = null
 var _fade: ColorRect
 
@@ -102,15 +104,33 @@ func _build() -> void:
 	grad.size.x = 900
 	grad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(grad)
+	# the menu column scrolls and centres itself, so it fits a phone held sideways too
+	var touch := Settings.touch_active()
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_ui.add_child(scroll)
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 64 if touch else 130)
+	margin.add_theme_constant_override("margin_top", 24)
+	margin.add_theme_constant_override("margin_bottom", 90)
+	scroll.add_child(margin)
 	var v := VBoxContainer.new()
-	v.position = Vector2(130, 250)
 	v.custom_minimum_size.x = 440
-	v.add_theme_constant_override("separation", 10)
-	_ui.add_child(v)
-	v.add_child(UIKit.label("PETISHOP", 96, Color(0.96, 0.95, 0.92), UIKit.F_COND_B))
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 6 if touch else 10)
+	margin.add_child(v)
+	if _fit.is_valid() and _ui.resized.is_connected(_fit):
+		_ui.resized.disconnect(_fit)
+	_fit = func():
+		if is_instance_valid(v):
+			v.custom_minimum_size.y = maxf(0.0, _ui.size.y - 24 - 90)
+	_ui.resized.connect(_fit)
+	_fit.call()
+	v.add_child(UIKit.label("PETISHOP", 72 if touch else 96, Color(0.96, 0.95, 0.92), UIKit.F_COND_B))
 	var sub := UIKit.label(tr("MENU_SUBTITLE").to_upper(), 18, UIKit.ACCENT, UIKit.F_SEMI)
 	v.add_child(sub)
-	v.add_child(UIKit.spacer(36))
+	v.add_child(UIKit.spacer(16 if touch else 36))
 	_menu = v
 	var latest := SaveSystem.latest_slot()
 	if latest >= 0:
@@ -138,10 +158,11 @@ func _build() -> void:
 	var q := _item(tr("MENU_QUIT"))
 	q.pressed.connect(func(): get_tree().quit())
 	v.add_child(q)
+	_menu_root = scroll
 	# footer: language + version
 	var foot := HBoxContainer.new()
 	foot.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	foot.position = Vector2(130, -70)
+	foot.position = Vector2(64 if touch else 130, -70)
 	foot.add_theme_constant_override("separation", 6)
 	_ui.add_child(foot)
 	for code in Settings.LANGUAGES:
@@ -158,7 +179,7 @@ func _build() -> void:
 func _item(text: String, primary := false) -> Button:
 	var b := UIKit.button(text, primary)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(380, 54)
+	b.custom_minimum_size = Vector2(380, 48 if Settings.touch_active() else 54)
 	b.add_theme_font_size_override("font_size", 19)
 	if not primary:
 		var n := StyleBoxFlat.new()
@@ -182,7 +203,7 @@ func _close_overlay() -> void:
 	if _overlay:
 		_overlay.queue_free()
 		_overlay = null
-	_menu.visible = true
+	_menu_root.visible = true
 
 
 func _notification(what: int) -> void:
@@ -209,7 +230,7 @@ func _show_settings() -> void:
 	s.build()
 	s.closed.connect(_close_overlay)
 	_overlay = s
-	_menu.visible = false
+	_menu_root.visible = false
 
 
 func _show_credits() -> void:
@@ -226,7 +247,7 @@ func _show_credits() -> void:
 	v.add_child(r)
 	_ui.add_child(root)
 	_overlay = root
-	_menu.visible = false
+	_menu_root.visible = false
 
 
 func _show_load() -> void:
@@ -260,7 +281,7 @@ func _show_load() -> void:
 		v.add_child(UIKit.hsep())
 	_ui.add_child(root)
 	_overlay = root
-	_menu.visible = false
+	_menu_root.visible = false
 
 
 func _new_game() -> void:

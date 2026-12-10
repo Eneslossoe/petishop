@@ -25,6 +25,7 @@ const REPEAT_DELAY := 0.28
 const REPEAT_RATE := 0.1
 
 var held: ShippingBox = null
+var arms: FpArms
 var ui_locked := false
 var build: BuildMode
 var head: Node3D
@@ -74,6 +75,9 @@ func _ready() -> void:
 	_yaw = rotation.y
 	rotation.y = 0.0
 	Settings.changed.connect(func(): camera.fov = Settings.fov)
+	arms = FpArms.new()
+	arms.name = "Arms"
+	add_child(arms)
 	build = BuildMode.new()
 	build.name = "BuildMode"
 	build.player = self
@@ -324,7 +328,8 @@ func pick_up(box: ShippingBox) -> void:
 		return
 	held = box
 	box.set_held(true)
-	_hold_offset = Vector3(0.0, -0.62 - box.size.y * 0.25, -0.5 - box.size.z * 0.5)
+	_hold_offset = Vector3(0.0, -0.56 - box.size.y * 0.25, -0.5 - box.size.z * 0.5)
+	arms.attach(box)
 	Sfx.play_at("box_pick", box.global_position)
 	held_changed.emit(box)
 
@@ -334,6 +339,7 @@ func drop() -> void:
 		return
 	var b := held
 	held = null
+	arms.detach()
 	# keep it in front of the player, not inside a wall
 	var from := camera.global_position
 	var to := b.global_position
@@ -351,6 +357,7 @@ func drop() -> void:
 func release_held() -> ShippingBox:
 	var b := held
 	held = null
+	arms.detach()
 	held_changed.emit(null)
 	return b
 
@@ -360,6 +367,7 @@ func _update_held(delta: float) -> void:
 		return
 	if not is_instance_valid(held):
 		held = null
+		arms.detach()
 		held_changed.emit(null)
 		return
 	var yaw_basis := Basis(Vector3.UP, _yaw)

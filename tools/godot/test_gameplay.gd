@@ -103,6 +103,9 @@ func _ready() -> void:
 			if b.sku == sku:
 				box = b
 		player.pick_up(box)
+		if sku == "eo_beef_can":
+			check(player.arms.available() and player.arms.get_child_count() == 0 and box.find_child("ArmL", true, false) != null,
+				"first-person hands grip the carried carton")
 		box.set_open(true, false)
 		var target = null
 		var level := -1
@@ -125,22 +128,30 @@ func _ready() -> void:
 			check(target.level_info(level).count == 11, "take-back returns an item to the carton")
 		player.drop()
 	check(player.held == null, "carton dropped")
+	check(player.arms.get_child_count() == 2, "hands released with the carton")
 	# --- customer purchase
 	Game.minutes = 9 * 60
 	Game.set_store_open(true)
 	check(Game.store_open, "store opened")
 	var director = world.director
+	check(director.has_avatars(), "customer characters found (%d)" % Avatar.list("humans").size())
 	var c: Customer = Customer.new()
-	c.setup("", [{"sku": "eo_beef_can", "qty": 2}, {"sku": "sw_tuna_can", "qty": 1}], director.register(), director)
+	c.setup(Avatar.list("humans")[0], [{"sku": "eo_beef_can", "qty": 2}, {"sku": "sw_tuna_can", "qty": 1}], director.register(), director)
 	c.position = director.point("EntranceOutside") + Vector3(0, 0.05, -0.5)
 	add_child(c)
+	check(c.avatar.anim != null and c.avatar.resolve("walk") != "", "customer model has its animations")
+	check(c.avatar.anim.get_animation(c.avatar.resolve("walk")).loop_mode == Animation.LOOP_LINEAR, "walk cycle loops")
 	Engine.time_scale = 6.0
 	var t := 0
+	var walked := false
 	while t < 6000 and c.state != Customer.State.AT_COUNTER:
 		await get_tree().physics_frame
 		t += 1
+		if c.avatar.anim.current_animation.begins_with("walk") and c.velocity.length() > 0.5:
+			walked = true
 	Engine.time_scale = 1.0
 	check(c.state == Customer.State.AT_COUNTER, "customer shopped and reached the counter (state %d, %d frames)" % [c.state, t])
+	check(walked, "customer plays the walk cycle while moving")
 	check(c.basket.size() > 0, "basket %s" % str(c.basket))
 	var reg = director.register()
 	await get_tree().create_timer(2.0).timeout

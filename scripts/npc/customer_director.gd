@@ -8,6 +8,7 @@ const BASE_PER_HOUR := 9.0
 var store: Node3D
 var _avatars := PackedStringArray()
 var _acc := 0.0
+var _warned_no_register := false
 
 
 func _ready() -> void:
@@ -46,10 +47,17 @@ func traffic_per_hour() -> float:
 
 
 func _process(delta: float) -> void:
+	if not Game.store_open:
+		_warned_no_register = false
 	if not Game.store_open or Game.is_after_closing() or _avatars.is_empty() or not Game.clock_running:
 		return
 	if register() == null:
+		# open, but nobody can pay: say so once per opening instead of staying silent
+		if not _warned_no_register:
+			_warned_no_register = true
+			Game.notify.emit(tr("NOTIFY_NEED_CHECKOUT"), "warn")
 		return
+	_warned_no_register = false
 	if get_tree().get_nodes_in_group("customers").size() >= MAX_CUSTOMERS:
 		return
 	_acc += delta * Game.MINUTES_PER_SECOND * traffic_per_hour() / 60.0

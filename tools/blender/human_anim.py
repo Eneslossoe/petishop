@@ -322,6 +322,16 @@ class Animator:
             pose["q"][f"hand_{s}"] = rq(X, 4)
         return pose
 
+    def hang_world(self, pose, s, weight):
+        """Re-aim the upper arm so it keeps its upright-relaxed world direction
+        (gravity) while the torso bends."""
+        if weight <= 0.0:
+            return
+        W, _ = self.k.fk(pose)
+        q_rel = pose["q"][f"upperarm_{s}"]
+        q_world = W[f"clavicle_{s}"].inverted() @ q_rel
+        pose["q"][f"upperarm_{s}"] = q_rel.slerp(q_world, min(weight, 1.0))
+
     def arm_base(self):
         p = self.new_pose()
         self.relaxed_arms(p)
@@ -380,6 +390,7 @@ class Animator:
         self.walk_info = (round(y_hs, 3), round(min(zs), 3), round(max(zs), 3))
         zs = _periodic_erode(zs, 2)
         zs = _periodic_gauss(zs, 1.3)
+        out = []
         for f in range(n):
             ph = f / n
             pose = self._walk_upper(ph, stride)
@@ -516,6 +527,11 @@ class Animator:
                     a0 = k.rest[f"foot_{s}"]["head"]
                     k.leg(p, s, Vector((self.st["stand_width"] * sign, a0.y - 0.01, a0.z)), fw,
                           pole=Vector((0.35 * sign, -1, 0.0)))
+            if crouch or bend:
+                # arms hang with gravity, not with the bent torso
+                other = "l" if hand == "r" else "r"
+                self.hang_world(p, other, 0.9 * w)
+                self.hang_world(p, hand, 0.9 * w)
             if rise:
                 p["t"] = p["t"] + Vector((0, 0, 0.035 * rise * w))
                 for s in "lr":
@@ -624,15 +640,15 @@ class Animator:
     def build_all(self):
         k = self.k
         sp = self.st["speed"]
-        walk_n = round(33 / sp)
+        walk_n = round(31 / sp)
         slow_n = round(36 / sp)
         H = k.rest["upperarm_r"]["head"].z
         clips = {
             "idle": (self.clip_idle(120), True),
             "walk": (self.clip_walk(walk_n, 1.3 * walk_n / FPS), True),
             "walk_slow": (self.clip_walk(slow_n, 1.05 * slow_n / FPS), True),
-            "reach_mid": (self._reach(54, Vector((-0.12, -0.52, H * 0.72))), False),
-            "reach_high": (self._reach(60, Vector((-0.1, -0.45, H * 1.12)), rise=1.0), False),
+            "reach_mid": (self._reach(54, Vector((-0.14, -0.56, H * 0.78))), False),
+            "reach_high": (self._reach(60, Vector((-0.13, -0.5, H + 0.34)), rise=1.0), False),
             "reach_low": (self._reach(72, Vector((-0.14, -0.5, 0.32)), crouch=1.0, bend=0.5), False),
             "give": (self.clip_give(60), False),
             "talk": (self.clip_talk(120), True),
@@ -683,7 +699,7 @@ def write_action(skel, name, frames, loop):
             vals.append(L)
             prev = L
         const = all(abs(v.dot(vals[0])) > 0.999999 for v in vals)
-        if const and vals[0].angle(ID) < 1e-5:
+        if const and abs(abs(vals[0].w) - 1.0) < 1e-6:
             continue
         idx = [0, total - 1] if const else list(range(total))
         for c in range(4):

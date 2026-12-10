@@ -9,6 +9,8 @@ const SHOTS := {
 	"entrance": [Vector3(8.0, 0.05, 1.6), 180.0, -4.0, ""],
 	"aisle": [Vector3(6.9, 0.05, 4.2), 170.0, -6.0, ""],
 	"carton": [Vector3(7.75, 0.05, 6.6), 90.0, -24.0, "carton"],
+	"carry": [Vector3(6.0, 0.05, 13.2), -60.0, -4.0, "carry"],
+	"customers": [Vector3(13.2, 0.05, 1.4), 145.0, -8.0, "customers"],
 	"checkout": [Vector3(12.75, 0.05, 3.4), 90.0, -22.0, ""],
 	"computer": [Vector3(12.6, 0.05, 3.5), 90.0, -12.0, "computer"],
 	"price": [Vector3(7.75, 0.05, 6.6), 90.0, -14.0, "price"],
@@ -69,6 +71,21 @@ func _ready() -> void:
 				b.global_position = p.global_position + Vector3(0, 1, 0)
 				b.set_open(true, false)
 				p.pick_up(b)
+			"carry":
+				var b := ShippingBox.create("sw_kitten_2kg", 8)
+				world.add_child(b)
+				b.global_position = p.global_position + Vector3(0, 1, 0)
+				p.pick_up(b)
+			"customers":
+				Game.minutes = 11 * 60
+				Game.set_store_open(true)
+				var spots := [Vector3(8.0, 0.05, 2.5), Vector3(6.6, 0.05, 5.0), Vector3(9.6, 0.05, 6.8), Vector3(5.2, 0.05, 8.2), Vector3(10.5, 0.05, 3.6)]
+				for i in spots.size():
+					var c: Customer = world.director.spawn()
+					if c:
+						c.global_position = spots[i]
+				for i in 90:
+					await get_tree().physics_frame
 			"computer":
 				world.hud.open_panel("computer")
 			"price":

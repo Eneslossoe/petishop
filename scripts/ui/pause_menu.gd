@@ -74,6 +74,7 @@ func _settings() -> void:
 
 
 func _main_menu() -> void:
+	SaveSystem.save_game()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Game.clock_running = false
