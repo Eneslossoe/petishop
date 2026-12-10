@@ -22,7 +22,7 @@ var SHOTS := {
 	"hook": [2.4, Vector3(6.9, 1.05, 1.6), Vector3(6.9, 1.3, 4.1), Vector3(6.9, 0.85, 9.0), Vector3(6.95, 0.95, 10.0), 74.0, "day", "aisle_shoppers"],
 	"storefront": [2.4, Vector3(9.4, 1.55, -12.0), Vector3(8.7, 1.75, -8.2), Vector3(8.4, 2.9, 0.0), Vector3(8.2, 2.95, 0.0), 66.0, "day", ""],
 	"aisle": [2.4, Vector3(7.25, 1.35, 4.9), Vector3(7.25, 1.2, 7.4), Vector3(9.0, 1.0, 5.6), Vector3(9.0, 0.95, 8.1), 64.0, "day", ""],
-	"kittens": [2.4, Vector3(3.0, 1.05, 2.75), Vector3(2.35, 0.95, 2.45), Vector3(2.75, 0.3, 1.05), Vector3(2.45, 0.3, 1.05), 68.0, "day", ""],
+	"kittens": [2.4, Vector3(2.78, 1.2, 2.9), Vector3(2.5, 1.0, 2.5), Vector3(2.66, 0.25, 1.05), Vector3(2.58, 0.25, 1.05), 68.0, "day", "pens"],
 	"birds": [2.4, Vector3(2.0, 1.45, 4.15), Vector3(1.85, 1.5, 5.55), Vector3(0.35, 1.25, 4.75), Vector3(0.4, 1.3, 5.5), 62.0, "day", ""],
 	"aquarium": [2.4, Vector3(1.45, 1.0, 2.85), Vector3(1.3, 1.0, 3.85), Vector3(0.35, 0.95, 3.3), Vector3(0.35, 0.95, 3.5), 58.0, "day", ""],
 	"customers": [2.4, Vector3(3.4, 3.0, 0.9), Vector3(4.3, 3.0, 1.3), Vector3(8.2, 0.5, 7.2), Vector3(8.9, 0.5, 7.6), 70.0, "day", "customers"],
@@ -130,6 +130,29 @@ func _hook(h: String) -> void:
 				_shopper(p)
 		"checkout":
 			_start_checkout()
+		"pens":
+			_pose_pen_animals()
+
+
+## The pups wander the whole pen; for the close-up they settle on the sides of
+## the two pens that face the camera, looking towards it.
+func _pose_pen_animals() -> void:
+	var eye := Vector3(2.6, 1.1, 2.7)
+	for h: Habitat in get_tree().get_nodes_in_group("habitats"):
+		if h.habitat_id != "pet_pen":
+			continue
+		var left := h.global_position.x < eye.x
+		var spots := [Vector2(0.45, -0.12), Vector2(0.17, 0.1)] if left else [Vector2(-0.5, -0.14), Vector2(-0.3, 0.12)]
+		for i in mini(h.animals.size(), spots.size()):
+			var a: Animal = h.animals[i]
+			var sp: Vector2 = spots[i]
+			a.position = Vector3(sp.x, a._floor_y(), sp.y)
+			var d := h.to_local(eye) - a.position
+			a.rotation.y = atan2(d.x, d.z) + (0.45 if i == 1 else 0.0) * (1.0 if left else -1.0)
+			a._vel = Vector3.ZERO
+			a._state = "pause"
+			a._t = 60.0
+			a._play("sit" if i == 1 and a._clips.has("sit") else "idle", 0.0)
 
 
 func _start_checkout() -> void:
