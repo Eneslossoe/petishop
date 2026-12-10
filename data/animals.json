@@ -1,0 +1,38 @@
+{
+  "_doc": "Live animals sold in the shop. size = longest body dimension in metres (models are scaled to it); space = habitat capacity units used; food = product ids that feed it; habitat = furniture id that houses it; solitary = shares a habitat only with its own species. search = Sketchfab queries for tools/sketchfab_fetch.py (free downloadable CC0 / CC-BY / CC-BY-SA models only). behaviour picks the movement style in scripts/animals/animal.gd.",
+  "groups": {
+    "fish": {"en": "Fish", "tr": "Balıklar"},
+    "birds": {"en": "Birds", "tr": "Kuşlar"},
+    "small": {"en": "Small Pets", "tr": "Küçük Hayvanlar"},
+    "reptiles": {"en": "Reptiles", "tr": "Sürüngenler"},
+    "kittens": {"en": "Kittens & Puppies", "tr": "Kedi ve Köpek Yavruları"}
+  },
+  "species": [
+    {"id": "goldfish", "group": "fish", "en": "Goldfish", "tr": "Japon Balığı", "habitat": "aquarium", "size": 0.08, "space": 2, "cost": 2.0, "price": 6.99, "food": ["aq_flakes"], "behaviour": "swim", "search": ["goldfish"]},
+    {"id": "neon_tetra", "group": "fish", "en": "Neon Tetra", "tr": "Neon Tetra", "habitat": "aquarium", "size": 0.032, "space": 1, "cost": 0.9, "price": 2.49, "food": ["aq_flakes"], "behaviour": "swim", "school": true, "search": ["neon tetra"]},
+    {"id": "guppy", "group": "fish", "en": "Guppy", "tr": "Lepistes", "habitat": "aquarium", "size": 0.045, "space": 1, "cost": 1.0, "price": 2.99, "food": ["aq_flakes"], "behaviour": "swim", "search": ["guppy fish"]},
+    {"id": "betta", "group": "fish", "en": "Betta", "tr": "Beta Balığı", "habitat": "aquarium", "size": 0.065, "space": 3, "cost": 4.5, "price": 11.99, "food": ["aq_flakes"], "behaviour": "swim", "max_per_habitat": 1, "search": ["betta fish", "siamese fighting fish"]},
+    {"id": "angelfish", "group": "fish", "en": "Angelfish", "tr": "Melek Balığı", "habitat": "aquarium", "size": 0.1, "space": 3, "cost": 4.0, "price": 9.99, "food": ["aq_flakes"], "behaviour": "swim", "search": ["angelfish pterophyllum", "freshwater angelfish"]},
+
+    {"id": "budgie", "group": "birds", "en": "Budgerigar", "tr": "Muhabbet Kuşu", "habitat": "bird_cage", "size": 0.18, "space": 1, "cost": 9.0, "price": 24.99, "food": ["mf_parakeet"], "behaviour": "perch", "voice": "budgie_chirp", "search": ["budgie", "budgerigar", "parakeet bird"]},
+    {"id": "canary", "group": "birds", "en": "Canary", "tr": "Kanarya", "habitat": "bird_cage", "size": 0.13, "space": 1, "cost": 16.0, "price": 44.99, "food": ["mf_parakeet"], "behaviour": "perch", "voice": "canary_song", "search": ["canary bird", "canary"]},
+    {"id": "lovebird", "group": "birds", "en": "Lovebird", "tr": "Cennet Papağanı", "habitat": "bird_cage", "size": 0.15, "space": 2, "cost": 25.0, "price": 69.99, "food": ["mf_parakeet"], "behaviour": "perch", "voice": "budgie_chirp", "search": ["lovebird", "agapornis"]},
+    {"id": "cockatiel", "group": "birds", "en": "Cockatiel", "tr": "Sultan Papağanı", "habitat": "parrot_cage", "size": 0.3, "space": 2, "cost": 35.0, "price": 89.99, "food": ["mf_parakeet"], "behaviour": "perch", "voice": "parrot_squawk", "search": ["cockatiel"]},
+    {"id": "african_grey", "group": "birds", "en": "African Grey Parrot", "tr": "Jako Papağanı", "habitat": "parrot_cage", "size": 0.33, "space": 4, "cost": 480.0, "price": 1199.0, "food": ["mf_parakeet"], "behaviour": "perch", "solitary": true, "voice": "parrot_squawk", "search": ["african grey parrot", "grey parrot", "parrot"]},
+
+    {"id": "hamster", "group": "small", "en": "Syrian Hamster", "tr": "Suriye Hamsteri", "habitat": "small_cage", "size": 0.15, "space": 4, "cost": 6.0, "price": 17.99, "food": ["mf_parakeet", "mf_hay"], "behaviour": "scurry", "solitary": true, "voice": "hamster_chew", "search": ["hamster"]},
+    {"id": "guinea_pig", "group": "small", "en": "Guinea Pig", "tr": "Kobay", "habitat": "small_cage", "size": 0.25, "space": 2, "cost": 11.0, "price": 29.99, "food": ["mf_hay"], "behaviour": "scurry", "voice": "guinea_pig", "search": ["guinea pig"]},
+    {"id": "rabbit", "group": "small", "en": "Dwarf Rabbit", "tr": "Cüce Tavşan", "habitat": "small_cage", "size": 0.32, "space": 4, "cost": 16.0, "price": 44.99, "food": ["mf_hay"], "behaviour": "hop", "solitary": true, "search": ["rabbit", "bunny"]},
+
+    {"id": "leopard_gecko", "group": "reptiles", "en": "Leopard Gecko", "tr": "Leopar Geko", "habitat": "terrarium", "size": 0.2, "space": 2, "cost": 30.0, "price": 79.99, "food": ["sc_mealworms"], "behaviour": "crawl", "search": ["leopard gecko", "gecko"]},
+    {"id": "bearded_dragon", "group": "reptiles", "en": "Bearded Dragon", "tr": "Sakallı Ejder", "habitat": "terrarium", "size": 0.4, "space": 4, "cost": 60.0, "price": 149.0, "food": ["sc_mealworms"], "behaviour": "crawl", "solitary": true, "search": ["bearded dragon", "pogona"]},
+    {"id": "corn_snake", "group": "reptiles", "en": "Corn Snake", "tr": "Mısır Yılanı", "habitat": "terrarium", "size": 0.5, "space": 4, "cost": 45.0, "price": 119.0, "food": ["sc_feeder_mice"], "behaviour": "slither", "solitary": true, "voice": "snake_hiss", "search": ["corn snake", "snake"]},
+    {"id": "ball_python", "group": "reptiles", "en": "Ball Python", "tr": "Top Piton", "habitat": "terrarium", "size": 0.6, "space": 4, "cost": 65.0, "price": 159.0, "food": ["sc_feeder_mice"], "behaviour": "slither", "solitary": true, "voice": "snake_hiss", "search": ["ball python", "python snake"]},
+    {"id": "tarantula", "group": "reptiles", "en": "Mexican Red-knee Tarantula", "tr": "Meksika Kırmızı Dizli Tarantula", "habitat": "terrarium", "size": 0.12, "space": 4, "cost": 22.0, "price": 59.99, "food": ["sc_mealworms"], "behaviour": "crawl", "solitary": true, "search": ["tarantula", "spider"]},
+
+    {"id": "kitten_tabby", "group": "kittens", "en": "Tabby Kitten", "tr": "Tekir Kedi Yavrusu", "habitat": "pet_pen", "size": 0.34, "space": 2, "cost": 60.0, "price": 189.0, "food": ["sw_kitten_2kg", "sw_tuna_can", "sw_pouch_box"], "behaviour": "walk", "voice": "kitten_meow", "search": ["kitten", "cat"]},
+    {"id": "kitten_british", "group": "kittens", "en": "British Shorthair Kitten", "tr": "British Shorthair Yavrusu", "habitat": "pet_pen", "size": 0.34, "space": 2, "cost": 160.0, "price": 449.0, "food": ["sw_kitten_2kg", "sw_tuna_can", "sw_pouch_box"], "behaviour": "walk", "voice": "kitten_meow", "search": ["british shorthair", "grey cat"]},
+    {"id": "puppy_golden", "group": "kittens", "en": "Golden Retriever Puppy", "tr": "Golden Retriever Yavrusu", "habitat": "pet_pen", "size": 0.5, "space": 2, "cost": 240.0, "price": 649.0, "food": ["nv_puppy_3kg", "eo_chicken_can"], "behaviour": "walk", "voice": "puppy_bark", "search": ["golden retriever puppy", "puppy", "dog"]},
+    {"id": "puppy_beagle", "group": "kittens", "en": "Beagle Puppy", "tr": "Beagle Yavrusu", "habitat": "pet_pen", "size": 0.45, "space": 2, "cost": 210.0, "price": 549.0, "food": ["nv_puppy_3kg", "eo_beef_can"], "behaviour": "walk", "voice": "puppy_bark", "search": ["beagle", "beagle puppy", "dog"]}
+  ]
+}
