@@ -231,58 +231,45 @@ def peg_hook():
 
 
 # ----------------------------------------------------------------------------- checkout
-COUNTER_MAIN = ((11.4, 1.8), (12.1, 4.6))      # x0,z0 / x1,z1  (absolute store coords)
-COUNTER_RET = ((11.4, 4.6), (14.6, 5.3))
+COUNTER_MAIN = ((11.4, 1.8), (12.1, 4.6))      # x0,z0 / x1,z1  (store coords of the original layout)
+COUNTER_PIVOT = (11.75, 3.2)                   # furniture origin (centre of the run, on the floor)
 COUNTER_H = 1.0
 
 
 def checkout_counter():
-    """L-shaped counter in absolute store coordinates (instance at origin)."""
+    """Free-standing checkout counter. Modelled around COUNTER_MAIN, exported relative to
+    COUNTER_PIVOT so the furniture system can place and rotate it; register.gd keeps its
+    original coordinates via a Content node offset by the pivot."""
     fresh()
-    b = Builder("checkout_counter-col", bevel=0.003)
-    top_t = 0.045
-    for (x0, z0), (x1, z1), front in ((COUNTER_MAIN[0], COUNTER_MAIN[1], "x-"),
-                                      (COUNTER_RET[0], COUNTER_RET[1], "z+")):
-        # concrete plinth (recessed 40 mm)
-        b.box((x0 + 0.04, 0, z0 + 0.04), (x1 - 0.04, 0.1, z1 - 0.04), M["concrete_plinth"])
-        # carcass (black)
-        b.box((x0 + 0.02, 0.1, z0 + 0.02), (x1 - 0.02, COUNTER_H - top_t, z1 - 0.02), M["metal_black"])
-        # top with 40 mm overhang on the customer side
-        ox0 = x0 - (0.04 if front == "x-" else 0.0)
-        oz1 = z1 + (0.04 if front == "z+" else 0.0)
-        b.box((ox0, COUNTER_H - top_t, z0), (x1, COUNTER_H, oz1), M["counter_top"])
-    # vertical wood slats on customer faces (70 mm slat / 12 mm gap)
-    s = Builder("counter_slats", bevel=0.002)
+    px, pz = COUNTER_PIVOT
     (x0, z0), (x1, z1) = COUNTER_MAIN
+    x0, x1, z0, z1 = x0 - px, x1 - px, z0 - pz, z1 - pz
+    b = Builder("checkout_counter", bevel=0.003)
+    top_t = 0.045
+    b.box((x0 + 0.04, 0, z0 + 0.04), (x1 - 0.04, 0.1, z1 - 0.04), M["concrete_plinth"])
+    b.box((x0 + 0.02, 0.1, z0 + 0.02), (x1 - 0.02, COUNTER_H - top_t, z1 - 0.02), M["metal_black"])
+    # top with 40 mm overhang on the customer side and both ends
+    b.box((x0 - 0.04, COUNTER_H - top_t, z0 - 0.03), (x1, COUNTER_H, z1 + 0.03), M["counter_top"])
+    b.done()
+    # vertical wood slats on the customer face and both end panels (70 mm slat / 12 mm gap)
+    s = Builder("counter_slats", bevel=0.002)
     z = z0 + 0.03
-    while z + 0.07 < z1 + 0.65:
+    while z + 0.07 < z1 - 0.02:
         s.box((x0 - 0.012, 0.1, z), (x0 + 0.02, COUNTER_H - 0.045, z + 0.07), M["wood_slat"])
         z += 0.082
-    (x0, z0), (x1, z1) = COUNTER_RET
-    x = x0 + 0.03
-    while x + 0.07 < x1:
-        s.box((x, 0.1, z1 - 0.02), (x + 0.07, COUNTER_H - 0.045, z1 + 0.012), M["wood_slat"])
-        x += 0.082
+    for zf, sgn in ((z0, -1), (z1, 1)):
+        x = x0 + 0.03
+        while x + 0.07 < x1 - 0.02:
+            za, zb = (zf - 0.012, zf + 0.02) if sgn < 0 else (zf - 0.02, zf + 0.012)
+            s.box((x, 0.1, za), (x + 0.07, COUNTER_H - 0.045, zb), M["wood_slat"])
+            x += 0.082
     s.done()
-    b.done()
-    # cashier side: open shelves under the main run
+    # cashier side: open shelves under the run
     c = Builder("counter_shelves", bevel=0.002)
-    (x0, z0), (x1, z1) = COUNTER_MAIN
     for y in (0.35, 0.65):
         c.box((x0 + 0.05, y, z0 + 0.05), (x1 + 0.005, y + 0.025, z1 - 0.05), M["wood_shelf"])
     c.done()
-    # back counter (low cabinet) along the right wall behind the cashier
-    k = Builder("back_counter-col", bevel=0.003)
-    k.box((15.45, 0, 0.6), (15.97, 0.1, 4.6), M["concrete_plinth"])
-    k.box((15.42, 0.1, 0.58), (15.97, 0.86, 4.62), M["metal_black"])
-    k.box((15.38, 0.86, 0.55), (15.98, 0.9, 4.65), M["wood_dark"])
-    for zc in (0.6, 1.6, 2.6, 3.6):                           # cabinet door seams + pulls
-        k.box((15.415, 0.12, zc + 0.01), (15.42, 0.84, zc + 0.99), M["metal_black"])
-        k.box((15.405, 0.62, zc + 0.47), (15.415, 0.78, zc + 0.49), M["metal_brushed"])
-    k.done()
-    save("checkout_counter", [
-        {"id": "counter_back", "pos": [15.68, 0.9, 2.6], "size": [3.8, 0.5], "clear": 0.6, "facing": [-1, 0, 0]},
-    ])
+    save("checkout_counter")
 
 
 def pos_set():

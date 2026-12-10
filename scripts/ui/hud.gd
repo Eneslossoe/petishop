@@ -13,6 +13,7 @@ const PANELS := {
 	"cash": "res://scripts/ui/cash_panel.gd",
 	"pause": "res://scripts/ui/pause_menu.gd",
 	"summary": "res://scripts/ui/day_summary.gd",
+	"build": "res://scripts/ui/build_panel.gd",
 }
 
 var player: Player

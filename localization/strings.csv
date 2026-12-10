@@ -48,14 +48,17 @@ HUD_OPEN,Open,Açık
 HUD_CLOSED,Closed,Kapalı
 HUD_TASKS,Today's tasks,Bugünün görevleri
 HUD_HOLDING,Holding,Elinde
-TASK_ORDER_STOCK,Order stock on the checkout computer,Kasa bilgisayarından stok sipariş et
+TASK_ORDER_STOCK,Order stock at the office computer,Ofis bilgisayarından stok sipariş et
+TASK_BUY_CHECKOUT,"Buy a checkout counter (office computer, storeroom)",Kasa tezgahı satın al (depodaki ofis bilgisayarı)
+TASK_PLACE_FURNITURE,Set up %s pieces of furniture,%s mobilya yerleştir
+TASK_EXPAND_STORE,Expand the store: place new furniture,Mağazayı büyüt: yeni mobilya yerleştir
 TASK_STOCK_ITEMS,Restock %s items,%s ürünü rafa diz
 TASK_CHECK_PRICES,Review a shelf price,Bir raf fiyatını kontrol et
 TASK_OPEN_STORE,Open the store (sign at the entrance),Mağazayı aç (girişteki tabela)
 TASK_SERVE_CUSTOMERS,Serve %s customers,%s müşteriye hizmet ver
 TASK_REVENUE,Take %s in sales,%s satış yap
 TASK_AQUARIUM_CARE,Look after the aquariums (%s jobs),Akvaryumlarla ilgilen (%s iş)
-NOTIFY_WELCOME,Welcome to Petishop. Check your tasks (Tab) and get the store ready.,Petishop'a hoş geldin. Görevlerine (Tab) bak ve mağazayı hazırla.
+NOTIFY_WELCOME,Welcome to your empty shop. Buy furniture at the office computer in the storeroom.,Boş dükkânına hoş geldin. Depodaki ofis bilgisayarından mobilya satın al.
 NOTIFY_CLOSING_TIME,It's 20:00 — no new customers will come in.,Saat 20:00 — artık yeni müşteri gelmeyecek.
 NOTIFY_TOO_EARLY,The store opens at %s.,Mağaza %s'de açılır.
 NOTIFY_TOO_LATE,It's past closing time.,Kapanış saati geçti.
@@ -206,6 +209,68 @@ ACTION_DROP,Put down,Yere bırak
 ACTION_OPEN_BOX,Open / close box,Koliyi aç / kapat
 ACTION_TOGGLE_TASKS,Show / hide tasks,Görevleri göster / gizle
 ACTION_QUICKSAVE,Quick save,Hızlı kayıt
+ACTION_BUILD,Furniture / build mode,Mobilya / yerleştirme modu
 UI_CLOSE,Close,Kapat
+FURN_CAT_CHECKOUT,Checkout,Kasa
+FURN_CAT_SHELVING,Shelving,Raflar
+FURN_CAT_DISPLAY,Displays,Teşhir
+FURN_CAT_ANIMALS,Animal habitats,Hayvan alanları
+FURN_CAT_DECOR,Decor,Dekorasyon
+FURN_CHECKOUT_COUNTER,Checkout counter,Kasa tezgahı
+FURN_CHECKOUT_COUNTER_DESC,"Wood-slat counter with POS terminal, card reader, scanner and receipt printer. Customers queue on the front side.","POS terminali, kart okuyucu, barkod okuyucu ve fiş yazıcılı ahşap çıtalı tezgah. Müşteriler ön tarafta sıraya girer."
+FURN_GONDOLA_MODULE,Gondola shelf (1.25 m),"Gondol raf (1,25 m)"
+FURN_GONDOLA_MODULE_DESC,Double-sided steel gondola with five levels per side. Line several up to build an aisle.,Her yüzünde beş katı olan çift taraflı çelik gondol. Yan yana dizerek reyon oluştur.
+FURN_GONDOLA_ENDCAP,Gondola end cap,Gondol baş rafı
+FURN_GONDOLA_ENDCAP_DESC,Single-sided end unit for the head of an aisle — the most visible shelf in the store.,Reyon başı için tek taraflı uç ünite — mağazanın en görünür rafı.
+FURN_WALL_SHELF,Steel wall shelving,Çelik duvar rafı
+FURN_WALL_SHELF_DESC,Heavy-duty open shelving for bulk bags and boxed food. Best against a wall.,Büyük çuvallar ve kutulu mamalar için dayanıklı açık raf. Duvar önüne uygundur.
+FURN_CUBE_SHELF,Oak display cube shelf,Meşe küp teşhir rafı
+FURN_CUBE_SHELF_DESC,Warm wooden cubes for toys and accessories.,Oyuncak ve aksesuarlar için sıcak ahşap küpler.
+FURN_PALLET,Euro pallet display,Euro palet teşhiri
+FURN_PALLET_DESC,Floor display for stacked large bags of dry food.,Üst üste dizilmiş büyük mama çuvalları için zemin teşhiri.
+FURN_PEGBOARD_WALL,Pegboard wall panel,Delikli pano (duvar)
+FURN_PEGBOARD_WALL_DESC,"Wall-mounted pegboard with hooks for leashes, collars and carded toys. Must be placed against a wall.","Tasma, boyunluk ve kartelalı oyuncaklar için kancalı duvar panosu. Duvara monte edilmelidir."
+FURN_DISPLAY_PLINTHS,Window display plinths,Vitrin kaideleri
+FURN_DISPLAY_PLINTHS_DESC,Stepped concrete plinths for featured products in the shop window.,Vitrinde öne çıkan ürünler için basamaklı beton kaideler.
+FURN_CAT_TREE,Cat tree (display model),Kedi tırmalama ağacı (teşhir)
+FURN_CAT_TREE_DESC,Sisal-wrapped cat tree. Makes the shop more inviting.,Sisal sarılı tırmalama ağacı. Mağazayı daha davetkâr yapar.
+FURN_PLANT_TALL,Large potted plant,Büyük saksı bitkisi
+FURN_PLANT_TALL_DESC,A healthy plant makes the shop more inviting.,Sağlıklı bir bitki mağazayı daha davetkâr yapar.
+FURN_PLANT_LOW,Low potted plant,Alçak saksı bitkisi
+FURN_PLANT_LOW_DESC,A smaller plant for corners and counters.,Köşeler için daha küçük bir bitki.
+BUILD_MODE,Build mode,Yerleştirme modu
+BUILD_TITLE,Furniture,Mobilyalar
+BUILD_HINT,Furniture you bought waits here until you place it.,Satın aldığın mobilyalar yerleştirene kadar burada bekler.
+BUILD_EMPTY,Nothing to place. Buy furniture at the office computer in the storeroom.,Yerleştirilecek bir şey yok. Depodaki ofis bilgisayarından mobilya satın al.
+BUILD_ARRANGE,Arrange existing furniture,Mevcut mobilyaları düzenle
+BUILD_IN_STOCK,%d to place,%d adet bekliyor
+PROMPT_PLACE_FURNITURE,Place %s,%s yerleştir
+PROMPT_ROTATE,Rotate,Döndür
+PROMPT_CANCEL,Cancel,Vazgeç
+PROMPT_MOVE_FURNITURE,Move,Taşı
+PROMPT_STORE_FURNITURE,Put back in inventory,Envantere geri koy
+PROMPT_EMPTY_FIRST,Empty it first,Önce boşalt
+PROMPT_FURNITURE_LIST,Furniture list,Mobilya listesi
+PROMPT_EXIT_BUILD,Exit build mode,Yerleştirme modundan çık
+PROMPT_BLOCKED,Something is in the way,Önü kapalı
+PROMPT_OUTSIDE_FLOOR,Must stand on the sales floor,Satış alanında olmalı
+PROMPT_KEEP_DOOR_CLEAR,Keep the doorway clear,Kapı önünü boş bırak
+PROMPT_NEEDS_ACCESS,Customers need room in front of it,Önünde müşteriler için yer olmalı
+PROMPT_BLOCKS_ACCESS,Blocks access to other furniture,Başka bir mobilyanın önünü kapatıyor
+PROMPT_NEEDS_WALL,Must be placed against a wall,Duvara dayalı olmalı
+PROMPT_PLAYER_IN_WAY,Step back — you are in the way,Geri çekil — yolu kapatıyorsun
+NOTIFY_FURNITURE_BOUGHT,%s bought. Press %s to place it.,%s satın alındı. Yerleştirmek için %s tuşuna bas.
+NOTIFY_FURNITURE_LIMIT,You already own one of these.,Bundan zaten bir tane var.
+NOTIFY_CHECKOUT_BUSY,Finish serving customers first.,Önce müşterilere hizmeti bitir.
+NOTIFY_HANDS_FULL,Put the box down first.,Önce koliyi bırak.
+PC_TAB_FURNITURE,Furniture,Mobilya
+PC_FURNITURE_HINT,Bought furniture is delivered at once. Place it in build mode (%s).,Satın alınan mobilya hemen teslim edilir. Yerleştirme modunda (%s) yerleştir.
+PC_BUY,Buy,Satın al
+PC_OWNED,Owned: %d,Sahip: %d
+PC_LIMIT_REACHED,Owned,Mevcut
+OFFICE_PC_NAME,Office computer,Ofis bilgisayarı
+PC_SCREEN_DAY,Day %d,%d. gün
+PC_SCREEN_DELIVERIES,Deliveries on the way: %d,Yoldaki teslimatlar: %d
+PC_SCREEN_FURNITURE,Furniture waiting to be placed: %d,Yerleştirilmeyi bekleyen mobilya: %d
 UI_CANCEL,Cancel,İptal
 UI_DONE,Done,Tamam

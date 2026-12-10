@@ -35,6 +35,7 @@ func setup(_hud: Node, _data: Variant) -> void:
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(_tabs)
 	_build_order_tab()
+	_build_furniture_tab()
 	_build_prices_tab()
 	_build_stock_tab()
 	_build_finance_tab()
@@ -44,6 +45,7 @@ func setup(_hud: Node, _data: Variant) -> void:
 func _on_money(v: float, _d: float) -> void:
 	if is_instance_valid(_money_l):
 		_money_l.text = UIKit.money(v)
+	_fill_furniture()
 
 
 func on_escape() -> void:
@@ -255,6 +257,108 @@ func _place_order() -> void:
 		_cart.clear()
 		_refresh_cart()
 		_fill_catalog()
+
+
+# ------------------------------------------------------------------------- furniture
+var _furn_box: VBoxContainer
+var _furn_filter := ""
+
+
+func _build_furniture_tab() -> void:
+	var root := VBoxContainer.new()
+	root.name = tr("PC_TAB_FURNITURE")
+	_tabs.add_child(root)
+	var fh := HBoxContainer.new()
+	var group := ButtonGroup.new()
+	var all := UIKit.button(tr("PC_ALL"))
+	all.toggle_mode = true
+	all.button_pressed = true
+	all.button_group = group
+	all.pressed.connect(func(): _furn_filter = ""; _fill_furniture())
+	fh.add_child(all)
+	for cat in Catalog.furniture_categories:
+		var has_any := false
+		for id in Catalog.furniture_order:
+			if Catalog.furniture_def(id).get("category", "") == cat:
+				has_any = true
+		if not has_any:
+			continue
+		var b := UIKit.button(tr("FURN_CAT_" + String(cat).to_upper()))
+		b.toggle_mode = true
+		b.button_group = group
+		b.pressed.connect(func(): _furn_filter = cat; _fill_furniture())
+		fh.add_child(b)
+	root.add_child(fh)
+	root.add_child(UIKit.label(tr("PC_FURNITURE_HINT") % Settings.key_label("build"), 15, UIKit.DIM))
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	root.add_child(sc)
+	_furn_box = VBoxContainer.new()
+	_furn_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_furn_box.add_theme_constant_override("separation", 6)
+	sc.add_child(_furn_box)
+	_fill_furniture()
+	Game.furniture_changed.connect(_fill_furniture)
+
+
+func _fill_furniture() -> void:
+	if not is_instance_valid(_furn_box):
+		return
+	for c in _furn_box.get_children():
+		c.queue_free()
+	for id in Catalog.furniture_order:
+		var d := Catalog.furniture_def(id)
+		if _furn_filter != "" and d.get("category", "") != _furn_filter:
+			continue
+		var row := PanelContainer.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(1, 1, 1, 0.025)
+		sb.set_corner_radius_all(4)
+		sb.set_content_margin_all(10)
+		row.add_theme_stylebox_override("panel", sb)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 16)
+		row.add_child(h)
+		var thumb_path := "res://assets/ui/furniture/%s.png" % id
+		if ResourceLoader.exists(thumb_path):
+			var t := TextureRect.new()
+			t.texture = load(thumb_path)
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			t.custom_minimum_size = Vector2(96, 96)
+			h.add_child(t)
+		var nv := VBoxContainer.new()
+		nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nv.add_theme_constant_override("separation", 2)
+		nv.add_child(UIKit.label(Catalog.furniture_name(id), 18, UIKit.TEXT, UIKit.F_SEMI))
+		var desc := UIKit.label(Catalog.furniture_desc(id), 15, UIKit.DIM)
+		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nv.add_child(desc)
+		var sz: Array = d.size
+		nv.add_child(UIKit.label("%.2f × %.2f m  ·  %s" % [sz[0], sz[2], tr("FURN_CAT_" + String(d.category).to_upper())], 14, UIKit.FAINT, UIKit.F_MONO))
+		h.add_child(nv)
+		var owned := Game.furniture_total(id)
+		var own_l := UIKit.label(tr("PC_OWNED") % owned if owned > 0 else "", 15, UIKit.DIM)
+		own_l.custom_minimum_size.x = 120
+		own_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(own_l)
+		var price := _cell(UIKit.money(float(d.price)), 120)
+		h.add_child(price)
+		var buy := UIKit.button(tr("PC_BUY"), true)
+		buy.custom_minimum_size = Vector2(120, 44)
+		buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		buy.disabled = not Game.can_buy_furniture(id) or not Game.can_afford(float(d.price))
+		if not Game.can_buy_furniture(id):
+			buy.text = tr("PC_LIMIT_REACHED")
+		buy.pressed.connect(_buy_furniture.bind(id))
+		h.add_child(buy)
+		_furn_box.add_child(row)
+
+
+func _buy_furniture(id: String) -> void:
+	if Game.buy_furniture(id):
+		_fill_furniture()
 
 
 # ------------------------------------------------------------------------- prices

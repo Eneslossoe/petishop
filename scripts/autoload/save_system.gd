@@ -7,7 +7,7 @@ signal saved(slot: int)
 
 const DIR := "user://saves"
 const SLOTS := 5
-const VERSION := 1
+const VERSION := 2
 
 var current_slot := 0
 var pending: Dictionary = {}     # data to apply when the game world is ready

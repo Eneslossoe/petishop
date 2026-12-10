@@ -16,7 +16,7 @@ const BAG_POINT := Vector3(11.85, 1.0, 1.98)
 const MONITOR := Vector3(11.86, 1.0, 3.55)
 const QUEUE_HEAD := Vector3(10.9, 0.0, 3.3)
 const QUEUE_STEP := Vector3(0.0, 0.0, 0.85)
-const BEHIND := Rect2(12.0, 1.8, 3.4, 2.9)   # x, z, w, d: cashier area
+const BEHIND := Rect2(12.05, 1.55, 1.7, 3.3)   # x, z, w, d: cashier side of the counter
 
 var queue: Array = []
 var current: Customer = null

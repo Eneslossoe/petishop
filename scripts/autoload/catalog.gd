@@ -25,8 +25,13 @@ const BOX_SIZE := {
 	"card_collar": Vector3(0.40, 0.27, 0.20), "bowl": Vector3(0.28, 0.30, 0.28),
 }
 
+const FURNITURE_DATA := "res://data/furniture.json"
+
 var categories: Dictionary = {}
 var products: Dictionary = {}      # id -> Dictionary
+var furniture: Dictionary = {}     # id -> Dictionary (data/furniture.json)
+var furniture_order: Array[String] = []
+var furniture_categories: Array = []
 var order: Array[String] = []      # catalogue order
 var _meshes: Dictionary = {}       # mesh type -> Mesh
 var _materials: Dictionary = {}    # sku -> Material
@@ -40,8 +45,27 @@ func _ready() -> void:
 	for p: Dictionary in data.get("products", []):
 		products[p.id] = p
 		order.append(p.id)
+	var ff := FileAccess.open(FURNITURE_DATA, FileAccess.READ)
+	if ff:
+		var fd: Dictionary = JSON.parse_string(ff.get_as_text())
+		furniture_categories = fd.get("categories", [])
+		for it: Dictionary in fd.get("items", []):
+			furniture[it.id] = it
+			furniture_order.append(it.id)
 	if ResourceLoader.exists("res://assets/textures/generated/label_plastic/label_plastic_nor_gl.png"):
 		_plastic_normal = load("res://assets/textures/generated/label_plastic/label_plastic_nor_gl.png")
+
+
+func furniture_def(id: String) -> Dictionary:
+	return furniture.get(id, {})
+
+
+func furniture_name(id: String) -> String:
+	return tr("FURN_" + id.to_upper())
+
+
+func furniture_desc(id: String) -> String:
+	return tr("FURN_" + id.to_upper() + "_DESC")
 
 
 func get_product(id: String) -> Dictionary:

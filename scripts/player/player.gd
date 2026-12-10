@@ -26,6 +26,7 @@ const REPEAT_RATE := 0.1
 
 var held: ShippingBox = null
 var ui_locked := false
+var build: BuildMode
 var head: Node3D
 var camera: Camera3D
 var _pitch := 0.0
@@ -73,6 +74,10 @@ func _ready() -> void:
 	_yaw = rotation.y
 	rotation.y = 0.0
 	Settings.changed.connect(func(): camera.fov = Settings.fov)
+	build = BuildMode.new()
+	build.name = "BuildMode"
+	build.player = self
+	add_child(build)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -179,6 +184,14 @@ func set_view(yaw: float, pitch: float) -> void:
 
 # ------------------------------------------------------------------------- interaction
 func _update_interaction(delta: float) -> void:
+	if build.active:
+		_update_build()
+		return
+	if not ui_locked and Input.is_action_just_pressed("build"):
+		if held:
+			Game.notify.emit(tr("NOTIFY_HANDS_FULL"), "warn")
+		else:
+			request_panel.emit("build", null)
 	var tgt: Object = null
 	var part: Variant = null
 	if not ui_locked:
@@ -237,6 +250,31 @@ func _update_interaction(delta: float) -> void:
 				var p := _find_prompt(_repeat_action)
 				if p.get("repeat", false) and p.get("enabled", true):
 					_fire(_repeat_action)
+
+
+func _update_build() -> void:
+	_target = null
+	_target_part = null
+	_repeat_action = ""
+	var prompts: Array = [] if ui_locked else build.update()
+	_prompts = prompts
+	var sig := "build" + str(prompts)
+	if sig != _prompt_sig:
+		_prompt_sig = sig
+		prompts_changed.emit(prompts, tr("BUILD_MODE"))
+	if ui_locked:
+		return
+	for action in ["primary", "alt", "interact", "secondary", "open_box", "drop", "build"]:
+		if Input.is_action_just_pressed(action):
+			var p := _find_prompt(action)
+			if action != "alt" and (p.is_empty() or not p.get("enabled", true)):
+				if action == "primary" and not p.is_empty():
+					build.do_action(action)
+				continue
+			if action == "build":
+				request_panel.emit("build", null)
+			else:
+				build.do_action(action)
 
 
 func _has_action(prompts: Array, a: String) -> bool:

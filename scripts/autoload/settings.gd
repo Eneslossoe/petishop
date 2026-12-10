@@ -25,6 +25,7 @@ const DEFAULT_BINDINGS := {
 	"drop": [KEY_Q],
 	"open_box": [KEY_R],
 	"toggle_tasks": [KEY_TAB],
+	"build": [KEY_B],
 	"pause": [KEY_ESCAPE],
 	"quicksave": [KEY_F5],
 }

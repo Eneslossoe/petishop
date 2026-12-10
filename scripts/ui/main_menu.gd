@@ -54,18 +54,17 @@ func _ready() -> void:
 	add_child(amb)
 
 
-## Fill the shelves for the backdrop using the starter planogram.
+## The backdrop shows a fully fitted-out store: showcase furniture, shelves filled.
 func _dress_store(store: Node3D) -> void:
+	var root := Node3D.new()
+	root.name = "Furniture"
+	store.add_child(root)
+	for e: Dictionary in Furniture.load_layout("res://data/showcase_layout.json"):
+		var f := Furniture.from_entry(e)
+		if f:
+			root.add_child(f)
 	await get_tree().process_frame
-	var f := FileAccess.open("res://data/planogram.json", FileAccess.READ)
-	if f == null:
-		return
-	var plan: Dictionary = JSON.parse_string(f.get_as_text())
-	for u in get_tree().get_nodes_in_group("displays"):
-		var levels: Array = plan.units.get(u.persist_id.get_slice(":", 1), [])
-		for i in mini(levels.size(), u.levels.size()):
-			if levels[i] != "":
-				u.set_stock(i, levels[i], int(u.capacity_for(i, levels[i]) * 0.9))
+	Furniture.stock_from_planogram(get_tree(), 0.85, 0.95)
 
 
 func _process(delta: float) -> void:

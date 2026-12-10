@@ -15,8 +15,9 @@ signal price_changed(sku: String, price: float)
 signal order_placed(order: Dictionary)
 signal delivery_arrived(order: Dictionary)
 signal reputation_changed(value: float)
+signal furniture_changed
 
-const START_MONEY := 2500.0
+const START_MONEY := 3000.0
 const DAY_START := 7 * 60 + 30     # 07:30 - prepare the store
 const OPEN_TIME := 8 * 60          # doors may open
 const CLOSE_TIME := 20 * 60        # no new customers after this
@@ -36,6 +37,8 @@ var stats := {}                     # today
 var history: Array = []             # past day summaries
 var tasks: Array = []               # [{id, key, goal, progress, reward, done}]
 var tutorial_done := false
+var furniture_owned: Dictionary = {}   # furniture id -> pieces bought but not placed
+var _uid_seq := 0
 var _order_seq := 0
 var _closing_announced := false
 
@@ -55,6 +58,8 @@ func reset() -> void:
 	pending_orders.clear()
 	history.clear()
 	tutorial_done = false
+	furniture_owned.clear()
+	_uid_seq = 0
 	_order_seq = 0
 	_new_day_stats()
 	_make_tasks()
@@ -211,6 +216,67 @@ func place_order(lines: Array) -> bool:
 	return true
 
 
+# ------------------------------------------------------------------------- furniture
+func furniture_placed(id: String) -> int:
+	var n := 0
+	for f in get_tree().get_nodes_in_group("furniture"):
+		if f.furniture_id == id:
+			n += 1
+	return n
+
+
+func furniture_total(id: String) -> int:
+	return furniture_placed(id) + int(furniture_owned.get(id, 0))
+
+
+func can_buy_furniture(id: String) -> bool:
+	var d := Catalog.furniture_def(id)
+	if d.is_empty():
+		return false
+	var limit := int(d.get("limit", 0))
+	return limit <= 0 or furniture_total(id) < limit
+
+
+func buy_furniture(id: String) -> bool:
+	var d := Catalog.furniture_def(id)
+	if not can_buy_furniture(id):
+		notify.emit(tr("NOTIFY_FURNITURE_LIMIT"), "warn")
+		return false
+	var price := float(d.get("price", 0))
+	if not can_afford(price):
+		notify.emit(tr("NOTIFY_CANNOT_AFFORD"), "warn")
+		return false
+	add_money(-price, "furniture")
+	stats.furniture = float(stats.get("furniture", 0.0)) + price
+	furniture_owned[id] = int(furniture_owned.get(id, 0)) + 1
+	furniture_changed.emit()
+	notify.emit(tr("NOTIFY_FURNITURE_BOUGHT") % [Catalog.furniture_name(id), Settings.key_label("build")], "good")
+	report("buy_furniture")
+	report("buy_" + id)
+	return true
+
+
+## Takes one piece out of the unplaced inventory (build mode is about to place it).
+func take_furniture(id: String) -> bool:
+	if int(furniture_owned.get(id, 0)) <= 0:
+		return false
+	furniture_owned[id] = int(furniture_owned[id]) - 1
+	if furniture_owned[id] <= 0:
+		furniture_owned.erase(id)
+	furniture_changed.emit()
+	return true
+
+
+func return_furniture(id: String) -> void:
+	furniture_owned[id] = int(furniture_owned.get(id, 0)) + 1
+	furniture_changed.emit()
+
+
+func next_uid() -> String:
+	_uid_seq += 1
+	return "f%d" % _uid_seq
+
+
 func delivery_fee(lines: Array) -> float:
 	var boxes := 0
 	for l: Dictionary in lines:
@@ -233,17 +299,20 @@ func _make_tasks() -> void:
 	var serve_goal := 6 + day * 2
 	var revenue_goal := 150.0 + day * 75.0
 	if day == 1:
+		# empty store: buy and set up the basics with the starting capital
+		_task("buy_checkout_counter", "TASK_BUY_CHECKOUT", 1)
+		_task("place_furniture", "TASK_PLACE_FURNITURE", 3)
 		_task("order", "TASK_ORDER_STOCK", 1)
 		_task("stock", "TASK_STOCK_ITEMS", 24)
-		_task("set_price", "TASK_CHECK_PRICES", 1)
 		_task("open_store", "TASK_OPEN_STORE", 1)
-		_task("serve", "TASK_SERVE_CUSTOMERS", serve_goal)
+		_task("serve", "TASK_SERVE_CUSTOMERS", 4)
 	else:
 		_task("open_store", "TASK_OPEN_STORE", 1)
 		_task("stock", "TASK_STOCK_ITEMS", 30 + day * 6)
 		_task("serve", "TASK_SERVE_CUSTOMERS", serve_goal)
 		_task("revenue", "TASK_REVENUE", revenue_goal)
-		_task("aquarium", "TASK_AQUARIUM_CARE", 2)
+		if day % 2 == 0:
+			_task("place_furniture", "TASK_EXPAND_STORE", 1)
 	tasks_changed.emit()
 
 
@@ -283,7 +352,7 @@ func task_progress_text(t: Dictionary) -> String:
 func to_dict() -> Dictionary:
 	return {"money": money, "day": day, "minutes": minutes, "store_open": store_open, "reputation": reputation,
 		"prices": prices, "pending_orders": pending_orders, "stats": stats, "history": history, "tasks": tasks,
-		"order_seq": _order_seq, "tutorial_done": tutorial_done}
+		"order_seq": _order_seq, "tutorial_done": tutorial_done, "furniture_owned": furniture_owned, "uid_seq": _uid_seq}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -299,6 +368,8 @@ func from_dict(d: Dictionary) -> void:
 	tasks = d.get("tasks", tasks)
 	_order_seq = int(d.get("order_seq", 0))
 	tutorial_done = bool(d.get("tutorial_done", false))
+	furniture_owned = d.get("furniture_owned", {})
+	_uid_seq = int(d.get("uid_seq", 0))
 	_closing_announced = minutes >= CLOSE_TIME
 	money_changed.emit(money, 0.0)
 	time_changed.emit(minutes)

@@ -3,14 +3,13 @@ extends Node3D
 ## customer director, drives time-of-day lighting / ambience, and applies saves.
 
 const STORE := "res://scenes/store/store.tscn"
-const PLANOGRAM := "res://data/planogram.json"
 
 var store: Node3D
 var player: Player
 var hud: HUD
 var director: Node3D
-var register: Node
 var deliveries: Node
+var furniture_root: Node3D
 var nav: NavigationRegion3D
 var _sky: ShaderMaterial
 var _sun: DirectionalLight3D
@@ -28,14 +27,15 @@ func _ready() -> void:
 	add_child(nav)
 	store = (load(STORE) as PackedScene).instantiate()
 	nav.add_child(store)
-	register = store.find_child("Register", true, false)
 	deliveries = store.find_child("Deliveries", true, false)
+	furniture_root = Node3D.new()
+	furniture_root.name = "Furniture"
+	store.add_child(furniture_root)
 	_setup_environment()
 	_setup_navigation()
 	director = load("res://scripts/npc/customer_director.gd").new()
 	director.name = "Customers"
 	director.store = store
-	director.register = register
 	add_child(director)
 	player = Player.new()
 	player.name = "Player"
@@ -129,8 +129,31 @@ func _setup_navigation() -> void:
 	nm.geometry_collision_mask = 1
 	nm.filter_baking_aabb = AABB(Vector3(-14, -0.5, -5.3), Vector3(44, 3.0, 21.8))
 	nav.navigation_mesh = nm
-	nav.bake_finished.connect(func(): print("navmesh baked: ", nm.get_polygon_count(), " polys"))
+	nav.bake_finished.connect(_on_bake_finished)
 	nav.bake_navigation_mesh(true)
+
+
+var _rebake_pending := false
+
+
+func _on_bake_finished() -> void:
+	print("navmesh baked: ", nav.navigation_mesh.get_polygon_count(), " polys")
+	if _rebake_pending:
+		_rebake_pending = false
+		nav.bake_navigation_mesh(true)
+
+
+## Furniture was placed, moved or removed: customers need a fresh navmesh.
+func rebake_navigation() -> void:
+	if nav.is_baking():
+		_rebake_pending = true
+	else:
+		nav.bake_navigation_mesh(true)
+
+
+func add_furniture(f: Furniture, xf: Transform3D) -> void:
+	furniture_root.add_child(f)
+	f.global_transform = xf
 
 
 # ------------------------------------------------------------------------- audio
@@ -181,37 +204,28 @@ func start_next_day() -> void:
 
 
 func _new_game() -> void:
-	# The store comes partly stocked from the previous owner, with a few cartons in the back.
-	var f := FileAccess.open(PLANOGRAM, FileAccess.READ)
-	var plan: Dictionary = JSON.parse_string(f.get_as_text()) if f else {}
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 2207
-	for u in get_tree().get_nodes_in_group("displays"):
-		var key: String = u.persist_id.get_slice(":", 1)
-		var levels: Array = plan.get("units", {}).get(key, [])
-		for i in mini(levels.size(), u.levels.size()):
-			var sku: String = levels[i]
-			if sku == "" or not Catalog.products.has(sku):
-				continue
-			var cap: int = u.capacity_for(i, sku)
-			if cap <= 0:
-				continue
-			var fill := rng.randf_range(0.25, 0.85)
-			if rng.randf() < 0.18:
-				fill = 0.0      # a few empty facings to restock
-			u.set_stock(i, sku, int(round(cap * fill)))
-	if deliveries:
-		for b: Array in plan.get("starter_boxes", []):
-			deliveries.spawn_box(b[0], int(b[1]))
+	# An empty shop: everything is bought with the starting capital at the office computer.
 	Game.notify.emit(tr("NOTIFY_WELCOME"), "info")
 
 
+## Places a piece of furniture from a layout/save entry {id, uid, pos: [x, z], rot}.
+func spawn_furniture(e: Dictionary) -> Furniture:
+	var f := Furniture.from_entry(e)
+	if f:
+		furniture_root.add_child(f)
+	return f
+
+
 func _apply_save(d: Dictionary) -> void:
+	var dyn: Array = d.get("dynamic", [])
+	for s: Dictionary in dyn:
+		if s.get("type", "") == "furniture":
+			spawn_furniture(s)
 	var world: Dictionary = d.get("world", {})
 	for n in get_tree().get_nodes_in_group("persist"):
 		if world.has(n.persist_id):
 			n.load_state(world[n.persist_id])
-	for s: Dictionary in d.get("dynamic", []):
+	for s: Dictionary in dyn:
 		if s.get("type", "") == "box":
 			var b := ShippingBox.from_state(s)
 			add_child(b)

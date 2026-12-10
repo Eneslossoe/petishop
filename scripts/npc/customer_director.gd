@@ -6,7 +6,6 @@ const MAX_CUSTOMERS := 10
 const BASE_PER_HOUR := 9.0
 
 var store: Node3D
-var register: Node
 var _avatars := PackedStringArray()
 var _acc := 0.0
 
@@ -17,6 +16,19 @@ func _ready() -> void:
 
 func has_avatars() -> bool:
 	return not _avatars.is_empty()
+
+
+## The checkout is bought furniture: no counter, no shoppers.
+func register() -> Node:
+	return get_tree().get_first_node_in_group("register")
+
+
+## Decor (plants, cat tree...) makes the store more inviting: up to +25 % traffic.
+func appeal_factor() -> float:
+	var a := 0.0
+	for f in get_tree().get_nodes_in_group("furniture"):
+		a += float(f.def.get("appeal", 0.0))
+	return 1.0 + minf(a * 0.04, 0.25)
 
 
 func point(name: String) -> Vector3:
@@ -30,11 +42,13 @@ func traffic_per_hour() -> float:
 	var curve := 0.55 + 0.6 * exp(-pow((h - 12.2) / 1.3, 2)) + 0.75 * exp(-pow((h - 17.8) / 1.2, 2))
 	var rep := 0.45 + Game.reputation / 90.0
 	var growth := 1.0 + minf(Game.day - 1, 20) * 0.04
-	return BASE_PER_HOUR * curve * rep * growth
+	return BASE_PER_HOUR * curve * rep * growth * appeal_factor()
 
 
 func _process(delta: float) -> void:
 	if not Game.store_open or Game.is_after_closing() or _avatars.is_empty() or not Game.clock_running:
+		return
+	if register() == null:
 		return
 	if get_tree().get_nodes_in_group("customers").size() >= MAX_CUSTOMERS:
 		return
@@ -46,7 +60,7 @@ func _process(delta: float) -> void:
 
 func spawn() -> Customer:
 	var c := Customer.new()
-	c.setup(_avatars[randi() % _avatars.size()], make_plan(), register, self)
+	c.setup(_avatars[randi() % _avatars.size()], make_plan(), register(), self)
 	var p := point("CustomerSpawn") if randf() < 0.5 else point("CustomerExit")
 	c.position = p + Vector3(randf_range(-0.6, 0.6), 0, randf_range(-0.8, 0.8))
 	get_tree().current_scene.add_child(c)

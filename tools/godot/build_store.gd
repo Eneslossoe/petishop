@@ -19,7 +19,6 @@ func _ready() -> void:
 	_environment()
 	_architecture()
 	_lighting()
-	_fixtures()
 	_props()
 	_exterior()
 	_gameplay()
@@ -283,98 +282,6 @@ func _track_spot(parent: Node, at: Vector3, target: Vector3, shadow: bool, name:
 	src.free()
 
 
-# ------------------------------------------------------------------------------ fixtures
-func _fixtures() -> void:
-	var fx := _group("Fixtures")
-	# gondola islands (long axis along z, sides face +-x)
-	var islands := {"GondolaA": [5.1, 4.4, 4], "GondolaB": [8.7, 4.4, 4], "GondolaC": [12.1, 6.6, 3]}
-	for gname in islands:
-		var g: Array = islands[gname]
-		var gx: float = g[0]
-		var z0: float = g[1]
-		var n: int = g[2]
-		var grp := _group(gname, fx)
-		for i in n:
-			var m := _inst(FIX % "gondola_module", grp, Vector3(gx, 0, z0 + 0.625 + i * 1.25), 90.0, "Module%d" % i)
-			_merch(m, "res://assets/models/fixtures/gondola_module.shelves.json", "%s_m%d" % [gname, i])
-		var e0 := _inst(FIX % "gondola_endcap", grp, Vector3(gx, 0, z0), 180.0, "EndFront")
-		_merch(e0, "res://assets/models/fixtures/gondola_endcap.shelves.json", "%s_ef" % gname)
-		var e1 := _inst(FIX % "gondola_endcap", grp, Vector3(gx, 0, z0 + n * 1.25), 0.0, "EndBack")
-		_merch(e1, "res://assets/models/fixtures/gondola_endcap.shelves.json", "%s_eb" % gname)
-		_box_body(grp, "Collision", Vector3(gx, 0.85, z0 + n * 0.625), Vector3(0.95, 1.7, n * 1.25 + 0.84))
-	# wall shelving (Poly Haven steel/oak units)
-	var ws := _group("WallShelves", fx)
-	for i in 5:
-		var s := _inst(PH % "steel_frame_shelves_01", ws, Vector3(15.72, 0, 6.4 + i * 1.12), -90.0, "Right%d" % i)
-		_merch(s, "res://assets/models/polyhaven/steel_frame_shelves_01.shelves.json", "wallR%d" % i, 4)
-	for i in 5:
-		var s := _inst(PH % "steel_frame_shelves_01", ws, Vector3(3.3 + i * 1.12, 0, 11.72), 180.0, "Back%d" % i)
-		_merch(s, "res://assets/models/polyhaven/steel_frame_shelves_01.shelves.json", "wallB%d" % i, 4)
-	_box_body(ws, "CollisionRight", Vector3(15.72, 1.07, 8.64), Vector3(0.52, 2.14, 5.6))
-	_box_body(ws, "CollisionBack", Vector3(5.54, 1.07, 11.72), Vector3(5.6, 2.14, 0.52))
-	var cube := _inst(PH % "wooden_display_shelves_01", ws, Vector3(12.4, 0, 11.8), 90.0, "CubeShelf")
-	_merch(cube, "res://assets/models/polyhaven/wooden_display_shelves_01.shelves.json", "cube", 99, {"facing_override": Vector3(1, 0, 0)})
-	# bulk pallet of large dog food bags at the front of the dog aisle
-	var pal := _inst(FIX % "pallet", fx, Vector3(4.6, 0, 2.6), 90.0, "Pallet")
-	_merch(pal, "res://assets/models/fixtures/pallet.shelves.json", "pallet")
-	_box_body(ws, "CollisionCube", Vector3(12.4, 0.78, 11.8), Vector3(1.08, 1.56, 0.38))
-	# pegboard wall for leashes / collars
-	var pw := _inst(FIX % "pegboard_wall", fx, Vector3(9.95, 0, 12.0), 180.0, "PegboardWall")
-	_attach_marker(pw, "res://scripts/store/peg_display.gd", {"hooks_json": "res://assets/models/fixtures/pegboard_wall.hooks.json", "display_id": "peg_back"})
-	# checkout
-	var co := _group("Checkout", fx)
-	_inst(FIX % "checkout_counter", co, Vector3.ZERO, 0.0, "Counter")
-	var pos: Node = (load(FIX % "pos_set") as PackedScene).instantiate()
-	var pos_root := _group("POS", co)
-	_pos_piece(pos, pos_root, "pos_monitor", Vector3(11.86, 1.0, 3.55), -90.0)
-	_pos_piece(pos, pos_root, "pos_screen", Vector3(11.86, 1.0, 3.55), -90.0)
-	_pos_piece(pos, pos_root, "pos_card_terminal", Vector3(11.55, 1.0, 2.95), 90.0)
-	_pos_piece(pos, pos_root, "pos_scanner", Vector3(11.9, 1.0, 3.05), -60.0)
-	_pos_piece(pos, pos_root, "pos_printer", Vector3(11.85, 1.0, 4.2), -90.0)
-	pos.free()
-	_inst(PH % "metal_stool_01", co, Vector3(12.9, 0, 3.4), 20.0, "Stool")
-	# window display + cat tree
-	var plinth := _inst(FIX % "display_plinths", fx, Vector3(2.6, 0, 1.0), 0.0, "WindowDisplay")
-	_merch(plinth, "res://assets/models/fixtures/display_plinths.shelves.json", "window")
-	_inst(FIX % "cat_tree", fx, Vector3(1.0, 0, 11.2), 30.0, "CatTree")
-	# aisle signs hung from the trusses (Label3D text is localised at runtime)
-	var signs := {"SignDog": [Vector3(5.1, 2.95, 5.0), "AISLE_DOG"], "SignCat": [Vector3(8.7, 2.95, 5.0), "AISLE_CAT"],
-		"SignSmall": [Vector3(12.1, 2.95, 7.2), "AISLE_SMALL_PETS"], "SignAqua": [Vector3(1.4, 2.95, 6.0), "AISLE_AQUATICS"]}
-	for sname in signs:
-		var sd: Array = signs[sname]
-		var sg := _inst(FIX % "aisle_sign", fx, sd[0], 90.0 if sname == "SignAqua" else 0.0, sname)
-		for side in [1, -1]:
-			var l := Label3D.new()
-			l.name = "Text" + ("F" if side == 1 else "B")
-			l.text = sd[1]
-			l.font = load("res://assets/fonts/BarlowCondensed_600SemiBold.ttf")
-			l.font_size = 96
-			l.pixel_size = 0.0016
-			l.modulate = Color(0.95, 0.93, 0.88)
-			l.outline_size = 0
-			l.shaded = false
-			l.double_sided = false
-			_own(l, sg)
-			l.position = Vector3(0, -0.165, 0.017 * side)
-			l.rotation_degrees.y = 0.0 if side == 1 else 180.0
-
-
-func _pos_piece(src: Node, parent: Node, piece: String, at: Vector3, rot: float) -> void:
-	var mi: MeshInstance3D = src.find_child(piece, true, false)
-	var n := MeshInstance3D.new()
-	n.name = piece.capitalize().replace(" ", "")
-	n.mesh = mi.mesh
-	_own(n, parent)
-	n.position = at
-	n.rotation_degrees.y = rot
-
-
-func _merch(fixture: Node3D, json_path: String, id: String, max_level := 99, extra := {}) -> void:
-	var props := {"shelves_json": json_path, "unit_id": id, "max_level": max_level}
-	props.merge(extra)
-	_attach_marker(fixture, "res://scripts/store/shelf_unit.gd", props, "Merch")
-
-
 func _attach_marker(parent: Node3D, script: String, props: Dictionary, name := "Logic") -> void:
 	if not ResourceLoader.exists(script):
 		return
@@ -389,25 +296,25 @@ func _attach_marker(parent: Node3D, script: String, props: Dictionary, name := "
 # ------------------------------------------------------------------------------ props
 func _props() -> void:
 	var pr := _group("Props")
-	_inst(PH % "potted_plant_01", pr, Vector3(10.7, 0, 0.7), 15.0)
-	_inst(PH % "potted_plant_02", pr, Vector3(6.2, 0, 0.75), -30.0)
-	_inst(PH % "potted_plant_02", pr, Vector3(15.4, 0, 5.75), 60.0)
-	_inst(PH % "potted_plant_04", pr, Vector3(11.8, 1.0, 1.98), 0.0)
 	_inst(PH % "wall_clock", pr, Vector3(14.0, 2.75, 11.99), 180.0)
 	_inst(PH % "security_camera_01", pr, Vector3(15.85, 3.6, 0.4), -135.0)
 	_inst(PH % "security_camera_01", pr, Vector3(0.15, 3.6, 11.8), 45.0)
 	_inst(PH % "fire_alarm", pr, Vector3(15.99, 1.45, 5.45), -90.0)
-	_inst(PH % "WetFloorSign_01", pr, Vector3(3.4, 0, 3.0), 35.0)
-	_inst(PH % "concrete_cat_statue", pr, Vector3(2.75, 0.6, 1.0), 200.0)
-	_inst(PH % "wicker_basket_01", pr, Vector3(3.35, 0.4, 1.1), 10.0)
-	_inst(PH % "stationery_supplies", pr, Vector3(15.6, 0.9, 1.3), -90.0)
-	_inst(PH % "clipboard", pr, Vector3(15.65, 0.9, 2.1), -80.0)
 	# storeroom
 	var sr := _group("Storeroom", pr)
 	_inst(PH % "steel_frame_shelves_03", sr, Vector3(9.5, 0, 15.85), 180.0)
 	_inst(PH % "steel_frame_shelves_03", sr, Vector3(12.7, 0, 15.85), 180.0)
 	_inst(PH % "metal_office_desk", sr, Vector3(15.45, 0, 13.6), -90.0)
-	_inst(PH % "office_notepads", sr, Vector3(15.5, 0.79, 13.6), -90.0)
+	_inst(PH % "office_notepads", sr, Vector3(15.55, 0.79, 14.25), -70.0)
+	_inst(PH % "stationery_supplies", sr, Vector3(15.7, 0.79, 12.85), -90.0)
+	_inst(PH % "clipboard", sr, Vector3(15.35, 0.79, 14.45), -100.0)
+	_inst(PH % "metal_stool_01", sr, Vector3(14.75, 0, 13.45), 25.0, "OfficeStool")
+	var pc := Node3D.new()
+	pc.name = "OfficePC"
+	pc.set_script(load("res://scripts/store/office_pc.gd"))
+	_own(pc, sr)
+	pc.position = Vector3(15.72, 0.787, 13.6)
+	pc.rotation_degrees.y = 90.0
 	_inst(PH % "hand_truck", sr, Vector3(6.2, 0, 15.7), 160.0)
 	_inst(PH % "plastic_crate_01", sr, Vector3(0.4, 0, 12.7), 5.0)
 	_inst(PH % "plastic_crate_01", sr, Vector3(0.42, 0.264, 12.72), -8.0)
@@ -460,8 +367,6 @@ func _gameplay() -> void:
 		"CustomerExit": Vector3(24.0, 0.05, -2.5),
 		"EntranceOutside": Vector3(8.0, 0.05, -1.2),
 		"EntranceInside": Vector3(8.0, 0.05, 1.4),
-		"QueueHead": Vector3(10.9, 0.05, 3.3),
-		"CashierSpot": Vector3(12.6, 0.05, 3.4),
 		"DeliveryZone": Vector3(3.5, 0.05, 14.6),
 	}
 	for k in marks:
@@ -469,6 +374,5 @@ func _gameplay() -> void:
 		m.name = k
 		_own(m, gp)
 		m.position = marks[k]
-	_attach_marker(gp, "res://scripts/store/register.gd", {}, "Register")
 	_attach_marker(store, "res://scripts/store/store_door.gd", {"center": Vector3(8.0, 0.0, 0.0)}, "EntranceDoors")
 	_attach_marker(gp, "res://scripts/store/delivery_zone.gd", {}, "Deliveries")

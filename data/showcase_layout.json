@@ -1,0 +1,328 @@
+{
+ "furniture": [
+  {
+   "id": "gondola_module",
+   "uid": "GondolaA_m0",
+   "pos": [
+    5.1,
+    5.025
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaA_m1",
+   "pos": [
+    5.1,
+    6.275
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaA_m2",
+   "pos": [
+    5.1,
+    7.525
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaA_m3",
+   "pos": [
+    5.1,
+    8.775
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_endcap",
+   "uid": "GondolaA_ef",
+   "pos": [
+    5.1,
+    4.4
+   ],
+   "rot": 180
+  },
+  {
+   "id": "gondola_endcap",
+   "uid": "GondolaA_eb",
+   "pos": [
+    5.1,
+    9.4
+   ],
+   "rot": 0
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaB_m0",
+   "pos": [
+    8.7,
+    5.025
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaB_m1",
+   "pos": [
+    8.7,
+    6.275
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaB_m2",
+   "pos": [
+    8.7,
+    7.525
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaB_m3",
+   "pos": [
+    8.7,
+    8.775
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_endcap",
+   "uid": "GondolaB_ef",
+   "pos": [
+    8.7,
+    4.4
+   ],
+   "rot": 180
+  },
+  {
+   "id": "gondola_endcap",
+   "uid": "GondolaB_eb",
+   "pos": [
+    8.7,
+    9.4
+   ],
+   "rot": 0
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaC_m0",
+   "pos": [
+    12.1,
+    7.225
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaC_m1",
+   "pos": [
+    12.1,
+    8.475
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_module",
+   "uid": "GondolaC_m2",
+   "pos": [
+    12.1,
+    9.725
+   ],
+   "rot": 90
+  },
+  {
+   "id": "gondola_endcap",
+   "uid": "GondolaC_ef",
+   "pos": [
+    12.1,
+    6.6
+   ],
+   "rot": 180
+  },
+  {
+   "id": "gondola_endcap",
+   "uid": "GondolaC_eb",
+   "pos": [
+    12.1,
+    10.35
+   ],
+   "rot": 0
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallR0",
+   "pos": [
+    15.746,
+    6.4
+   ],
+   "rot": -90
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallB0",
+   "pos": [
+    3.3,
+    11.746
+   ],
+   "rot": 180
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallR1",
+   "pos": [
+    15.746,
+    7.52
+   ],
+   "rot": -90
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallB1",
+   "pos": [
+    4.42,
+    11.746
+   ],
+   "rot": 180
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallR2",
+   "pos": [
+    15.746,
+    8.64
+   ],
+   "rot": -90
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallB2",
+   "pos": [
+    5.54,
+    11.746
+   ],
+   "rot": 180
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallR3",
+   "pos": [
+    15.746,
+    9.76
+   ],
+   "rot": -90
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallB3",
+   "pos": [
+    6.66,
+    11.746
+   ],
+   "rot": 180
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallR4",
+   "pos": [
+    15.746,
+    10.88
+   ],
+   "rot": -90
+  },
+  {
+   "id": "wall_shelf",
+   "uid": "wallB4",
+   "pos": [
+    7.78,
+    11.746
+   ],
+   "rot": 180
+  },
+  {
+   "id": "cube_shelf",
+   "uid": "cube",
+   "pos": [
+    12.4,
+    11.806
+   ],
+   "rot": 180
+  },
+  {
+   "id": "pallet",
+   "uid": "pallet",
+   "pos": [
+    4.6,
+    2.6
+   ],
+   "rot": 90
+  },
+  {
+   "id": "pegboard_wall",
+   "uid": "peg_back",
+   "pos": [
+    9.95,
+    12.0
+   ],
+   "rot": 180
+  },
+  {
+   "id": "checkout_counter",
+   "uid": "checkout",
+   "pos": [
+    11.75,
+    3.2
+   ],
+   "rot": 0
+  },
+  {
+   "id": "display_plinths",
+   "uid": "window",
+   "pos": [
+    2.6,
+    1.0
+   ],
+   "rot": 0
+  },
+  {
+   "id": "cat_tree",
+   "uid": "cat_tree",
+   "pos": [
+    1.0,
+    11.2
+   ],
+   "rot": 0
+  },
+  {
+   "id": "plant_tall",
+   "uid": "plant1",
+   "pos": [
+    10.7,
+    0.7
+   ],
+   "rot": 0
+  },
+  {
+   "id": "plant_low",
+   "uid": "plant2",
+   "pos": [
+    6.0,
+    0.8
+   ],
+   "rot": 0
+  },
+  {
+   "id": "plant_low",
+   "uid": "plant3",
+   "pos": [
+    15.4,
+    5.75
+   ],
+   "rot": 0
+  }
+ ]
+}

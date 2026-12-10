@@ -19,69 +19,108 @@ func frames(n: int) -> void:
 		await get_tree().physics_frame
 
 
+func xf(x: float, z: float, rot := 0.0) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, deg_to_rad(rot)), Vector3(x, 0, z))
+
+
+func count_items() -> int:
+	var n := 0
+	for u in get_tree().get_nodes_in_group("displays"):
+		for s in u.stocked_skus().values():
+			n += s
+	return n
+
+
 func _ready() -> void:
 	SaveSystem.start_new_game(4)
 	world = load("res://scenes/game/game.tscn").instantiate()
 	add_child(world)
 	await frames(30)
-	var displays := get_tree().get_nodes_in_group("displays")
-	var stocked := 0
-	for u in displays:
-		for s in u.stocked_skus().values():
-			stocked += s
-	check(displays.size() >= 30, "displays registered (%d)" % displays.size())
-	check(stocked > 300, "starter stock on shelves (%d items)" % stocked)
-	var boxes := get_tree().get_nodes_in_group("boxes")
-	check(boxes.size() == 6, "starter cartons in storeroom (%d)" % boxes.size())
-	# --- restock from a carton
 	var player: Player = world.player
-	var box: ShippingBox = null
-	for b in boxes:
-		if b.sku == "eo_beef_can":
-			box = b
-	player.pick_up(box)
-	check(player.held == box, "player picks up carton")
-	box.set_open(true, false)
-	var target = null
-	var level := -1
-	for u in displays:
-		for i in u.levels.size():
-			if u.levels[i].sku == "eo_beef_can" and u.can_accept(i, "eo_beef_can"):
-				target = u
-				level = i
-				break
-		if target:
-			break
-	check(target != null, "found a shelf level for the carton's product")
-	var before: int = target.level_info(level).count
-	var placed := 0
-	for k in 10:
-		if target.do_action(player, "primary", level):
-			placed += 1
-	check(placed > 0 and target.level_info(level).count == before + placed, "placed %d cans on the shelf" % placed)
-	check(box.count == 24 - placed, "carton count decreased (%d)" % box.count)
-	target.do_action(player, "alt", level)
-	check(box.count == 24 - placed + 1, "take-back returns an item to the carton")
-	var prompts: Array = target.get_prompts(player, level)
-	check(prompts.size() >= 2, "shelf prompts while holding an open carton (%d)" % prompts.size())
-	player.drop()
-	check(player.held == null, "carton dropped")
+	# --- empty shop
+	check(get_tree().get_nodes_in_group("displays").is_empty(), "sales floor starts empty")
+	check(get_tree().get_nodes_in_group("furniture").is_empty(), "no furniture at start")
+	check(is_equal_approx(Game.money, 3000.0), "starting capital 3000")
+	var pc: Node = world.store.find_child("OfficePC", true, false)
+	check(pc != null and pc.has_method("get_prompts"), "office computer in the storeroom")
+	check(world.director.register() == null, "no register before a counter is bought")
+	# --- buy furniture
+	check(Game.buy_furniture("checkout_counter"), "bought checkout counter")
+	check(not Game.buy_furniture("checkout_counter"), "second checkout refused (limit 1)")
+	check(Game.buy_furniture("gondola_module") and Game.buy_furniture("gondola_module"), "bought 2 gondola modules")
+	check(Game.buy_furniture("wall_shelf"), "bought wall shelving")
+	check(is_equal_approx(Game.money, 3000.0 - 750.0 - 340.0 * 2 - 260.0), "furniture charged (%.2f)" % Game.money)
+	# --- build mode
+	var bm := player.build
+	bm.enter("checkout_counter")
+	check(bm.has_ghost(), "ghost created for the counter")
+	check(not bm.try_place(xf(8.0, 1.0)), "doorway refused (%s)" % bm.reason())
+	check(not bm.try_place(xf(-0.5, 5.0)), "outside the floor refused")
+	check(bm.try_place(xf(11.75, 3.2)), "counter placed")
+	check(world.director.register() != null, "register active after placing the counter")
+	bm.enter("gondola_module")
+	check(bm.try_place(xf(5.1, 5.025, 90)), "gondola 1 placed")
+	check(bm.has_ghost(), "next gondola ghost follows automatically")
+	check(not bm.try_place(xf(5.1, 5.6, 90)), "overlapping gondola refused")
+	check(not bm.try_place(xf(10.0, 3.2, 90)), "blocking the checkout queue refused (%s)" % bm.reason())
+	check(bm.try_place(xf(5.1, 6.275, 90)), "gondola 2 placed next to it")
+	bm.enter("wall_shelf")
+	check(bm.try_place(xf(15.746, 6.4, -90)), "wall shelf placed against the wall")
+	bm.exit()
+	check(get_tree().get_nodes_in_group("furniture").size() == 4, "4 pieces placed")
+	var displays := get_tree().get_nodes_in_group("displays")
+	check(displays.size() == 3, "3 merchandise displays (%d)" % displays.size())
+	# the snapping keeps a nearly-aligned neighbour flush
+	var d := Catalog.furniture_def("gondola_module")
+	var snap: Vector3 = bm._snap(d, xf(5.1, 7.62, 90))
+	check(absf(snap.z - (-0.095)) < 0.02, "snaps flush to the neighbour (%.3f)" % snap.z)
+	while world.nav.is_baking():
+		await get_tree().process_frame
 	# --- ordering + delivery
 	var money0 := Game.money
-	check(Game.place_order([{"sku": "sw_indoor_2kg", "boxes": 2}]), "order placed")
+	check(Game.place_order([{"sku": "eo_beef_can", "boxes": 1}, {"sku": "sw_tuna_can", "boxes": 1}]), "order placed")
 	check(Game.money < money0, "order charged (%.2f -> %.2f)" % [money0, Game.money])
-	var n_boxes := get_tree().get_nodes_in_group("boxes").size()
 	Game.minutes += 60
 	Game._check_orders()
 	await frames(5)
-	check(get_tree().get_nodes_in_group("boxes").size() == n_boxes + 2, "delivery spawned 2 cartons")
+	var boxes := get_tree().get_nodes_in_group("boxes")
+	check(boxes.size() == 2, "delivery spawned 2 cartons")
+	# --- restock from the cartons
+	for sku in ["eo_beef_can", "sw_tuna_can"]:
+		var box: ShippingBox = null
+		for b in boxes:
+			if b.sku == sku:
+				box = b
+		player.pick_up(box)
+		box.set_open(true, false)
+		var target = null
+		var level := -1
+		for u in displays:
+			for i in u.levels.size():
+				if u.levels[i].sku == "" and u.can_accept(i, sku):
+					target = u
+					level = i
+					break
+			if target:
+				break
+		check(target != null, "found an empty level for %s" % sku)
+		var placed := 0
+		for k in 12:
+			if target.do_action(player, "primary", level):
+				placed += 1
+		check(placed == 12 and target.level_info(level).count == 12, "placed %d × %s" % [placed, sku])
+		if sku == "eo_beef_can":
+			target.do_action(player, "alt", level)
+			check(target.level_info(level).count == 11, "take-back returns an item to the carton")
+		player.drop()
+	check(player.held == null, "carton dropped")
 	# --- customer purchase
 	Game.minutes = 9 * 60
 	Game.set_store_open(true)
 	check(Game.store_open, "store opened")
 	var director = world.director
 	var c: Customer = Customer.new()
-	c.setup("", [{"sku": "eo_beef_can", "qty": 2}, {"sku": "sw_tuna_can", "qty": 1}], world.register, director)
+	c.setup("", [{"sku": "eo_beef_can", "qty": 2}, {"sku": "sw_tuna_can", "qty": 1}], director.register(), director)
 	c.position = director.point("EntranceOutside") + Vector3(0, 0.05, -0.5)
 	add_child(c)
 	Engine.time_scale = 6.0
@@ -92,7 +131,7 @@ func _ready() -> void:
 	Engine.time_scale = 1.0
 	check(c.state == Customer.State.AT_COUNTER, "customer shopped and reached the counter (state %d, %d frames)" % [c.state, t])
 	check(c.basket.size() > 0, "basket %s" % str(c.basket))
-	var reg = world.register
+	var reg = director.register()
 	await get_tree().create_timer(2.0).timeout
 	for it in reg._items.duplicate():
 		reg._scan(it)
@@ -108,16 +147,24 @@ func _ready() -> void:
 	check(ok, "payment accepted")
 	check(Game.stats.served == 1 and Game.stats.revenue > rev0, "sale recorded (revenue %.2f)" % Game.stats.revenue)
 	check(c.state == Customer.State.LEAVING, "customer leaves")
-	# --- save / load
-	check(SaveSystem.save_game(4), "saved to slot 5")
-	var meta := SaveSystem.slot_meta(4)
-	check(int(meta.get("day", 0)) == 1, "save meta readable")
-	check(SaveSystem.prepare_load(4), "save loads")
-	check(SaveSystem.pending.world.size() >= 30, "world state saved (%d units)" % SaveSystem.pending.world.size())
-	# --- end of day
+	# --- save / load (full round trip into a fresh world)
 	Game.minutes = 20 * 60 + 5
 	c.queue_free()
 	await frames(2)
+	var items_before := count_items()
+	check(SaveSystem.save_game(4), "saved to slot 5")
+	var meta := SaveSystem.slot_meta(4)
+	check(int(meta.get("day", 0)) == 1, "save meta readable")
+	world.queue_free()
+	await frames(3)
+	check(SaveSystem.prepare_load(4), "save loads")
+	world = load("res://scenes/game/game.tscn").instantiate()
+	add_child(world)
+	await frames(30)
+	check(get_tree().get_nodes_in_group("furniture").size() == 4, "furniture restored (%d)" % get_tree().get_nodes_in_group("furniture").size())
+	check(count_items() == items_before, "shelf stock restored (%d / %d)" % [count_items(), items_before])
+	check(world.director.register() != null, "register restored")
+	# --- end of day
 	var summary := Game.end_day()
 	check(summary.has("profit"), "end-of-day summary (profit %.2f)" % summary.profit)
 	Game.start_next_day()
