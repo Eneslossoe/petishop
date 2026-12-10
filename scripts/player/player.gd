@@ -46,10 +46,16 @@ var _shape: CollisionShape3D
 var _hold_offset := Vector3.ZERO
 var _land_kick := 0.0
 var _was_on_floor := true
+## Co-op host: the stand-in for a friend (their peer id). It has no camera or input of
+## its own: the friend's pose and button presses arrive over the network.
+var remote_peer := 0
+var _net_pos := Vector3.ZERO
+var _net_pos_set := false
 
 
 func _ready() -> void:
-	add_to_group("player")
+	if remote_peer == 0:
+		add_to_group("player")
 	collision_layer = 1 << 1
 	collision_mask = WORLD_MASK | (1 << 3) | (1 << 4)
 	floor_snap_length = 0.3
@@ -71,12 +77,13 @@ func _ready() -> void:
 	camera.far = 400.0
 	camera.fov = Settings.fov
 	head.add_child(camera)
-	camera.current = true
+	camera.current = remote_peer == 0
 	_yaw = rotation.y
 	rotation.y = 0.0
 	Settings.changed.connect(func(): camera.fov = Settings.fov)
 	arms = FpArms.new()
 	arms.name = "Arms"
+	arms.disabled = remote_peer != 0
 	add_child(arms)
 	build = BuildMode.new()
 	build.name = "BuildMode"
@@ -85,7 +92,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if ui_locked:
+	if ui_locked or remote_peer != 0:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
 			and event.device != InputEvent.DEVICE_ID_EMULATION:
@@ -97,6 +104,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if remote_peer != 0:
+		if _net_pos_set:
+			global_position = global_position.lerp(_net_pos, 1.0 - exp(-14.0 * delta))
+		_update_head(delta)
+		_update_held(delta)
+		return
 	_move(delta)
 	_update_head(delta)
 	_update_interaction(delta)
@@ -197,6 +210,54 @@ func set_view(yaw: float, pitch: float) -> void:
 	_pitch = pitch
 
 
+func yaw() -> float:
+	return _yaw
+
+
+func pitch() -> float:
+	return _pitch
+
+
+# ------------------------------------------------------------------------- co-op
+## Host: where the friend is and where they look.
+func net_pose(pos: Vector3, p_yaw: float, p_pitch: float) -> void:
+	_net_pos = pos
+	if not _net_pos_set or global_position.distance_to(pos) > 3.0:
+		global_position = pos
+	_net_pos_set = true
+	_yaw = p_yaw
+	_pitch = p_pitch
+
+
+## Host: a friend pressed a button. Their aim is checked here, in the host's world.
+func remote_fire(action: String) -> void:
+	global_position = _net_pos if _net_pos_set else global_position
+	_update_head(0.0)
+	head.force_update_transform()
+	camera.force_update_transform()
+	var hit := _scan()
+	_target = hit[0]
+	_target_part = hit[1]
+	_prompts = _collect_prompts(_target, _target_part)
+	_fire(action)
+
+
+## Friend: the host says which box we carry (null: none).
+func net_hold(box: ShippingBox) -> void:
+	if box == held:
+		return
+	if held and is_instance_valid(held):
+		held.set_held(false)
+		arms.detach()
+	held = box
+	if box:
+		box.set_held(true)
+		_hold_offset = Vector3(0.0, -0.56 - box.size.y * 0.25, -0.5 - box.size.z * 0.5)
+		arms.attach(box)
+		Sfx.play_at("box_pick", box.global_position)
+	held_changed.emit(box)
+
+
 # ------------------------------------------------------------------------- interaction
 func _update_interaction(delta: float) -> void:
 	if build.active:
@@ -210,36 +271,12 @@ func _update_interaction(delta: float) -> void:
 	var tgt: Object = null
 	var part: Variant = null
 	if not ui_locked:
-		var from := camera.global_position
-		var to := from + look_dir() * REACH
-		var space := get_world_3d().direct_space_state
-		var q := PhysicsRayQueryParameters3D.create(from, to, INTERACT_MASK)
-		q.collide_with_areas = true
-		q.exclude = [get_rid()]
-		var hit := space.intersect_ray(q)
-		if not hit.is_empty():
-			var col: Object = hit.collider
-			if col.has_meta("target"):
-				# occlusion: a wall between us and the target cancels it
-				var q2 := PhysicsRayQueryParameters3D.create(from, hit.position, WORLD_MASK)
-				q2.exclude = [get_rid(), hit.rid]
-				var block := space.intersect_ray(q2)
-				var ok := block.is_empty() or from.distance_to(block.position) > from.distance_to(hit.position) - 0.35
-				if ok:
-					tgt = col.get_meta("target")
-					part = col.get_meta("part", null)
+		var hit := _scan()
+		tgt = hit[0]
+		part = hit[1]
 	_target = tgt
 	_target_part = part
-	var prompts: Array = []
-	if tgt and is_instance_valid(tgt) and tgt.has_method("get_prompts"):
-		prompts = tgt.get_prompts(self, part)
-	if held:
-		prompts = prompts.duplicate()
-		if not _has_action(prompts, "open_box"):
-			prompts.append({"action": "open_box", "text": tr("PROMPT_CLOSE_BOX") if held.is_open else tr("PROMPT_OPEN_BOX")})
-		prompts.append({"action": "drop", "text": tr("PROMPT_DROP_BOX")})
-		if held.count == 0 and not (tgt and tgt.is_in_group("recycle_bins")):
-			prompts.append({"action": "", "text": tr("HINT_EMPTY_BOX"), "enabled": false, "info": true})
+	var prompts := _collect_prompts(tgt, part)
 	_prompts = prompts
 	var sig := str(prompts)
 	if sig != _prompt_sig:
@@ -267,6 +304,42 @@ func _update_interaction(delta: float) -> void:
 				var p := _find_prompt(_repeat_action)
 				if p.get("repeat", false) and p.get("enabled", true):
 					_fire(_repeat_action)
+
+
+## [target, part] under the crosshair, or [null, null].
+func _scan() -> Array:
+	var from := camera.global_position
+	var to := from + look_dir() * REACH
+	var space := get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(from, to, INTERACT_MASK)
+	q.collide_with_areas = true
+	q.exclude = [get_rid()]
+	var hit := space.intersect_ray(q)
+	if not hit.is_empty():
+		var col: Object = hit.collider
+		if col.has_meta("target"):
+			# occlusion: a wall between us and the target cancels it
+			var q2 := PhysicsRayQueryParameters3D.create(from, hit.position, WORLD_MASK)
+			q2.exclude = [get_rid(), hit.rid]
+			var block := space.intersect_ray(q2)
+			var ok := block.is_empty() or from.distance_to(block.position) > from.distance_to(hit.position) - 0.35
+			if ok:
+				return [col.get_meta("target"), col.get_meta("part", null)]
+	return [null, null]
+
+
+func _collect_prompts(tgt: Object, part: Variant) -> Array:
+	var prompts: Array = []
+	if tgt and is_instance_valid(tgt) and tgt.has_method("get_prompts"):
+		prompts = tgt.get_prompts(self, part)
+	if held:
+		prompts = prompts.duplicate()
+		if not _has_action(prompts, "open_box"):
+			prompts.append({"action": "open_box", "text": tr("PROMPT_CLOSE_BOX") if held.is_open else tr("PROMPT_OPEN_BOX")})
+		prompts.append({"action": "drop", "text": tr("PROMPT_DROP_BOX")})
+		if held.count == 0 and not (tgt and tgt.is_in_group("recycle_bins")):
+			prompts.append({"action": "", "text": tr("HINT_EMPTY_BOX"), "enabled": false, "info": true})
+	return prompts
 
 
 func _update_build() -> void:
@@ -311,6 +384,9 @@ func _find_prompt(a: String) -> Dictionary:
 func _fire(action: String) -> void:
 	var p := _find_prompt(action)
 	if p.is_empty() or not p.get("enabled", true):
+		return
+	if Net.is_client():
+		Net.send_fire(action, self)     # every action runs on the host
 		return
 	if _target and is_instance_valid(_target) and _target.do_action(self, action, _target_part):
 		return

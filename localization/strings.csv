@@ -327,3 +327,29 @@ FURN_TERRARIUM,Terrarium,Teraryum
 FURN_TERRARIUM_DESC,Front-opening glass terrarium with heat lamp and water dish. Reptiles and spiders.,Önden açılan cam teraryum; ısı lambası ve su kabı. Sürüngenler ve örümcekler için.
 FURN_PET_PEN,Puppy & kitten pen,Yavru kedi-köpek bölmesi
 FURN_PET_PEN_DESC,Low glass-walled pen with a fleece floor and bowls.,"Polar zeminli, alçak cam duvarlı bölme ve mama kapları."
+MENU_COOP,Co-op (same Wi-Fi),Co-op (aynı Wi-Fi)
+COOP_TITLE,Co-op,Co-op
+COOP_INTRO,"Run the store together on the same Wi-Fi network, up to 4 players. The host opens the store and shares the code shown on screen; friends type it in to join.",Mağazayı aynı Wi-Fi ağında en fazla 4 kişi birlikte işletin. Kurucu mağazayı açar ve ekranda görünen kodu paylaşır; arkadaşlar bu kodu girerek katılır.
+COOP_HOST_TITLE,Host a store,Mağaza kur
+COOP_HOST_CONTINUE,Host: continue last save,Kur: son kayıttan devam
+COOP_HOST_NEW,Host: new store,Kur: yeni mağaza
+COOP_JOIN_TITLE,Join a friend,Arkadaşına katıl
+COOP_CODE_HINT,"Code, e.g. 6B2K-0QH","Kod, ör. 6B2K-0QH"
+COOP_JOIN,Join,Katıl
+COOP_CANCEL,Cancel,İptal
+COOP_CONNECTING,Connecting…,Bağlanıyor…
+COOP_LOADING,Connected. Loading the store…,Bağlandı. Mağaza yükleniyor…
+COOP_ERR_HOST,Could not host: the network port is in use.,Oyun kurulamadı: ağ bağlantı noktası kullanımda.
+COOP_ERR_CODE,That code is not valid.,Bu kod geçersiz.
+COOP_ERR_CONNECT,Could not connect. Are you both on the same Wi-Fi?,Bağlanılamadı. İkiniz de aynı Wi-Fi ağında mısınız?
+COOP_ERR_TIMEOUT,No answer. Check the code and that the host's store is open.,Yanıt yok. Kodu ve kurucunun mağazasının açık olduğunu kontrol edin.
+COOP_ERR_LOST,The connection to the host was lost.,Kurucuyla bağlantı koptu.
+COOP_HOST,Host,Kurucu
+COOP_FRIEND,Friend,Arkadaş
+NOTIFY_FRIEND_JOINED,A friend joined the store.,Bir arkadaş mağazaya katıldı.
+NOTIFY_FRIEND_LEFT,A friend left the store.,Bir arkadaş mağazadan ayrıldı.
+HUD_COOP_HOST,CO-OP  %s  ·  %d players,CO-OP  %s  ·  %d oyuncu
+HUD_COOP_CLIENT,CO-OP  %s,CO-OP  %s
+PAUSE_COOP_CODE,Co-op code: %s,Co-op kodu: %s
+PAUSE_COOP_HINT,Friends on the same Wi-Fi join with this code from Co-op in the main menu. The store keeps running while this menu is open.,Aynı Wi-Fi'daki arkadaşlar ana menüdeki Co-op'tan bu kodla katılır. Bu menü açıkken mağaza çalışmaya devam eder.
+PAUSE_COOP_GUEST,You are a guest in a friend's store; the host saves the game.,Bir arkadaşın mağazasında misafirsin; oyunu kurucu kaydeder.

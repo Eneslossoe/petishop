@@ -32,9 +32,17 @@ func _build() -> void:
 	p.add_child(v)
 	v.add_child(UIKit.label("PETISHOP", 44, UIKit.ACCENT, UIKit.F_COND_B))
 	v.add_child(UIKit.label(tr("HUD_DAY") % Game.day + "  ·  " + Game.clock_text() + "  ·  " + UIKit.money(Game.money), 16, UIKit.DIM))
+	if Net.is_host():
+		v.add_child(UIKit.label(tr("PAUSE_COOP_CODE") % Net.code, 18, UIKit.ACCENT, UIKit.F_SEMI))
+		v.add_child(UIKit.label(tr("PAUSE_COOP_HINT"), 14, UIKit.FAINT))
+	elif Net.is_client():
+		v.add_child(UIKit.label(tr("PAUSE_COOP_GUEST"), 14, UIKit.FAINT))
 	v.add_child(UIKit.spacer(10))
-	for item in [["PAUSE_RESUME", _resume, true], ["PAUSE_SAVE", _save, false], ["PAUSE_SETTINGS", _settings, false],
-			["PAUSE_MAIN_MENU", _main_menu, false], ["PAUSE_QUIT", _quit, false]]:
+	var items := [["PAUSE_RESUME", _resume, true], ["PAUSE_SAVE", _save, false], ["PAUSE_SETTINGS", _settings, false],
+			["PAUSE_MAIN_MENU", _main_menu, false], ["PAUSE_QUIT", _quit, false]]
+	if Net.is_client():
+		items.remove_at(1)      # the host keeps the save
+	for item in items:
 		var b := UIKit.button(tr(item[0]), item[2])
 		b.custom_minimum_size.y = 50
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -75,6 +83,7 @@ func _settings() -> void:
 
 func _main_menu() -> void:
 	SaveSystem.save_game()
+	Net.leave()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Game.clock_running = false
@@ -82,4 +91,6 @@ func _main_menu() -> void:
 
 
 func _quit() -> void:
+	SaveSystem.save_game()
+	Net.leave()
 	get_tree().quit()

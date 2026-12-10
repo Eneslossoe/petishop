@@ -35,8 +35,12 @@ func _ready() -> void:
 	inst.free()
 
 
+## Off for a co-op friend's stand-in: their body shows instead.
+var disabled := false
+
+
 func available() -> bool:
-	return _holders.size() == 2
+	return not disabled and _holders.size() == 2
 
 
 ## Grip the box: palms on its left / right faces, high enough to be in view.

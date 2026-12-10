@@ -22,6 +22,8 @@ var _fade: ColorRect
 func _ready() -> void:
 	get_tree().paused = false
 	Game.clock_running = false
+	if Net.is_online():
+		Net.leave()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var store: Node3D = (load("res://scenes/store/store.tscn") as PackedScene).instantiate()
 	add_child(store)
@@ -49,6 +51,8 @@ func _ready() -> void:
 	layer.add_child(_fade)
 	create_tween().tween_property(_fade, "color:a", 0.0, 1.2)
 	Settings.language_changed.connect(func(_c): _build())
+	if Net.status.begins_with("COOP_ERR"):
+		_show_coop.call_deferred()      # e.g. the host left: say so
 	var amb := AudioStreamPlayer.new()
 	amb.stream = Sfx.loop_stream("amb_room")
 	amb.bus = &"Ambience"
@@ -149,6 +153,9 @@ func _build() -> void:
 	lg.disabled = latest < 0
 	lg.pressed.connect(_show_load)
 	v.add_child(lg)
+	var co := _item(tr("MENU_COOP"))
+	co.pressed.connect(_show_coop)
+	v.add_child(co)
 	var st := _item(tr("MENU_SETTINGS"))
 	st.pressed.connect(_show_settings)
 	v.add_child(st)
@@ -282,6 +289,89 @@ func _show_load() -> void:
 	_ui.add_child(root)
 	_overlay = root
 	_menu_root.visible = false
+
+
+# ------------------------------------------------------------------------- co-op
+func _show_coop() -> void:
+	if _overlay:
+		_close_overlay()
+	var m := UIKit.modal(720)
+	var root: Control = m[0]
+	var v: VBoxContainer = m[1]
+	UIKit.header(v, tr("COOP_TITLE"), func():
+		if Net.is_client():
+			Net.leave()
+		Net.status = ""
+		_close_overlay())
+	var intro := UIKit.label(tr("COOP_INTRO"), 15, UIKit.DIM)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.custom_minimum_size.x = 640
+	v.add_child(intro)
+	v.add_child(UIKit.spacer(8))
+	v.add_child(UIKit.label(tr("COOP_HOST_TITLE"), 19, UIKit.TEXT, UIKit.F_SEMI))
+	var hh := HBoxContainer.new()
+	hh.add_theme_constant_override("separation", 10)
+	v.add_child(hh)
+	var latest := SaveSystem.latest_slot()
+	if latest >= 0:
+		var hc := UIKit.button(tr("COOP_HOST_CONTINUE"), true)
+		hc.custom_minimum_size.y = 50
+		hc.pressed.connect(func(): _host(latest))
+		hh.add_child(hc)
+	var hn := UIKit.button(tr("COOP_HOST_NEW"), latest < 0)
+	hn.custom_minimum_size.y = 50
+	hn.pressed.connect(func(): _host(-1))
+	hh.add_child(hn)
+	v.add_child(UIKit.spacer(6))
+	v.add_child(UIKit.hsep())
+	v.add_child(UIKit.label(tr("COOP_JOIN_TITLE"), 19, UIKit.TEXT, UIKit.F_SEMI))
+	var jh := HBoxContainer.new()
+	jh.add_theme_constant_override("separation", 10)
+	v.add_child(jh)
+	var e := LineEdit.new()
+	e.placeholder_text = tr("COOP_CODE_HINT")
+	e.custom_minimum_size = Vector2(300, 50)
+	e.max_length = 9
+	e.add_theme_font_override("font", UIKit.F_MONO)
+	e.add_theme_font_size_override("font_size", 22)
+	e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_DEFAULT
+	jh.add_child(e)
+	var jb := UIKit.button(tr("COOP_JOIN"), true)
+	jb.custom_minimum_size = Vector2(150, 50)
+	jh.add_child(jb)
+	var st := UIKit.label("", 15, UIKit.ACCENT, UIKit.F_SEMI)
+	st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	st.custom_minimum_size.x = 640
+	v.add_child(st)
+	var refresh := func():
+		if not is_instance_valid(st):
+			return
+		st.text = tr(Net.status) if Net.status != "" else ""
+		st.add_theme_color_override("font_color", UIKit.BAD if Net.status.begins_with("COOP_ERR") else UIKit.ACCENT)
+		var busy := Net.is_client()
+		jb.disabled = busy
+		e.editable = not busy
+	Net.state_changed.connect(refresh)
+	root.tree_exiting.connect(func(): Net.state_changed.disconnect(refresh))
+	var join := func(_t := ""):
+		Net.join(e.text)
+	jb.pressed.connect(join)
+	e.text_submitted.connect(join)
+	refresh.call()
+	_ui.add_child(root)
+	_overlay = root
+	_menu_root.visible = false
+
+
+## Opens the store for friends: a saved one (slot) or a new one (-1).
+func _host(slot: int) -> void:
+	if not Net.host():
+		_show_coop()
+		return
+	if slot >= 0:
+		_load(slot)
+	else:
+		_new_game()
 
 
 func _new_game() -> void:

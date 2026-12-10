@@ -28,10 +28,10 @@ func _draw() -> void:
 	draw_string(_font, Vector2(130, 29), tr("POS_TERMINAL"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, DIM)
 	draw_string(_mono, Vector2(560, 29), Game.clock_text(), HORIZONTAL_ALIGNMENT_LEFT, -1, 17, TEXT)
 	var r = register
-	if r.current == null:
+	if not r.is_serving():
 		draw_string(_bold, Vector2(0, 190), tr("POS_READY"), HORIZONTAL_ALIGNMENT_CENTER, 640, 30, TEXT)
 		draw_string(_font, Vector2(0, 228), tr("POS_READY_HINT"), HORIZONTAL_ALIGNMENT_CENTER, 640, 16, DIM)
-		var q: int = r.queue.size()
+		var q: int = r.queue_size()
 		if q > 0:
 			draw_string(_font, Vector2(0, 360), tr("POS_QUEUE") % q, HORIZONTAL_ALIGNMENT_CENTER, 640, 16, ACCENT)
 		return

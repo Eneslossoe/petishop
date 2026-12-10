@@ -28,6 +28,9 @@ var cash_given := 0.0
 var _items: Array[Node3D] = []
 var _screen_vp: SubViewport
 var _screen_ui: Control
+var _iid := 0                     # counter item ids (co-op mirrors follow them)
+var _net_serving := false         # co-op mirror: the host is serving someone
+var _net_queue := 0
 
 
 func _ready() -> void:
@@ -120,6 +123,8 @@ func _spawn_item(sku: String, at: Vector3, delay: float) -> void:
 	body.set_meta("target", self)
 	body.set_meta("part", root)
 	root.set_meta("sku", sku)
+	_iid += 1
+	root.set_meta("iid", _iid)
 	_items.append(root)
 	root.scale = Vector3.ONE * 0.001
 	var tw := create_tween()
@@ -190,6 +195,9 @@ func submit_card(amount: float) -> bool:
 	if absf(amount - total) > 0.004:
 		Sfx.play_ui("notify_warn")
 		return false
+	if Net.is_client():
+		Net.send_register(self, "card", amount)
+		return true
 	Sfx.play_at("terminal_ok", global_transform * Vector3(11.55, 1.05, 2.95))
 	_complete()
 	return true
@@ -201,6 +209,9 @@ func submit_change(change: float) -> bool:
 	if absf(change - (cash_given - total)) > 0.004:
 		Sfx.play_ui("notify_warn")
 		return false
+	if Net.is_client():
+		Net.send_register(self, "cash", change)
+		return true
 	Sfx.play_at("drawer_open", global_transform * MONITOR)
 	Sfx.play_at("coins", global_transform * MONITOR, -3.0)
 	_complete()
@@ -239,6 +250,66 @@ func _clear_service() -> void:
 	total = 0.0
 	cash_given = 0.0
 	pos_changed.emit()
+
+
+func is_serving() -> bool:
+	return current != null or _net_serving
+
+
+func queue_size() -> int:
+	return _net_queue if Net.is_client() else queue.size()
+
+
+# ------------------------------------------------------------------------- co-op mirror
+func net_state() -> Dictionary:
+	var items := []
+	for it in _items:
+		if is_instance_valid(it):
+			items.append([int(it.get_meta("iid")), String(it.get_meta("sku")), it.position])
+	return {"phase": phase, "total": total, "cash": cash_given, "scanned": scanned, "lines": lines,
+		"serving": current != null, "queue": queue.size(), "items": items}
+
+
+func net_apply(s: Dictionary) -> void:
+	phase = int(s.phase) as Phase
+	total = float(s.total)
+	cash_given = float(s.cash)
+	lines = s.lines
+	_net_serving = bool(s.serving)
+	_net_queue = int(s.queue)
+	var want := {}
+	for e: Array in s.items:
+		want[int(e[0])] = e
+	var had := {}
+	for it in _items.duplicate():
+		var iid := int(it.get_meta("iid"))
+		if want.has(iid):
+			had[iid] = true
+		elif scanned != s.scanned:
+			_scan_mirror(it)
+		else:
+			_items.erase(it)
+			it.queue_free()
+	scanned = s.scanned
+	for iid in want:
+		if not had.has(iid):
+			var e: Array = want[iid]
+			_spawn_item(String(e[1]), e[2], 0.0)
+			_items[-1].set_meta("iid", iid)
+	pos_changed.emit()
+
+
+## A friend's copy of a scanned item: the same beep and slide into the bag.
+func _scan_mirror(item: Node3D) -> void:
+	_items.erase(item)
+	Sfx.play_at("scanner_beep", global_transform * SCAN_POINT)
+	for b in item.find_children("*", "StaticBody3D", true, false):
+		b.queue_free()
+	var tw := create_tween()
+	tw.tween_property(item, "position", SCAN_POINT + Vector3(0, 0.03, 0), 0.12)
+	tw.tween_property(item, "position", BAG_POINT, 0.22)
+	tw.tween_property(item, "scale", Vector3.ONE * 0.001, 0.15).set_delay(0.1)
+	tw.tween_callback(item.queue_free)
 
 
 func player_behind_counter(player: Node3D) -> bool:

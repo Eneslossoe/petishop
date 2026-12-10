@@ -21,6 +21,7 @@ var sealed := true
 var held := false
 var carton := "m"
 var size := Vector3.ONE * 0.3
+var net_id := 0               # co-op: the id the host streams this box under
 
 var _model: Node3D
 var _flaps: Dictionary = {}
@@ -77,6 +78,12 @@ func _ready() -> void:
 	_tape.visible = sealed and not is_open
 	_build_contents()
 	_update_mass()
+	if Net.is_host():
+		Net.register_box(self)
+	elif Net.is_client():
+		# a friend's copy only follows the host: no physics of its own
+		freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+		freeze = true
 
 
 func _make_stickers() -> void:
@@ -280,7 +287,7 @@ func _fit_inside() -> Array[Transform3D]:
 func set_held(h: bool) -> void:
 	held = h
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
-	freeze = h
+	freeze = h or Net.is_client()
 	collision_layer = 0 if h else (1 | INTERACT_LAYER | ITEMS_LAYER)
 	collision_mask = 0 if h else (1 | ITEMS_LAYER)
 	if not h:
@@ -310,10 +317,28 @@ func do_action(player: Node, action: String, _part: Variant) -> bool:
 	return false
 
 
+## Co-op mirror: the host's view of this box.
+func net_apply(p_sku: String, p_count: int, open: bool, p_sealed: bool, p_held: bool) -> void:
+	if p_sku != sku:
+		sku = p_sku
+		_layout.clear()
+		_build_contents()
+	if p_count != count:
+		count = p_count
+		_refresh_contents()
+	if open != is_open:
+		set_open(open)
+	if p_sealed != sealed:
+		sealed = p_sealed
+		_tape.visible = sealed and not is_open
+	if p_held != held:
+		set_held(p_held)
+
+
 # ------------------------------------------------------------------------- persistence
 func save_state() -> Dictionary:
 	var t := global_transform
-	return {"type": "box", "sku": sku, "count": count, "open": is_open, "sealed": sealed,
+	return {"type": "box", "sku": sku, "count": count, "open": is_open, "sealed": sealed, "nid": net_id,
 		"pos": [t.origin.x, t.origin.y, t.origin.z], "rot": [t.basis.get_euler().x, t.basis.get_euler().y, t.basis.get_euler().z]}
 
 
@@ -321,6 +346,7 @@ static func from_state(d: Dictionary) -> ShippingBox:
 	var b := ShippingBox.create(d.get("sku", ""), int(d.get("count", 0)))
 	b.is_open = d.get("open", false)
 	b.sealed = d.get("sealed", true)
+	b.net_id = int(d.get("nid", 0))
 	var p: Array = d.get("pos", [0, 0, 0])
 	var r: Array = d.get("rot", [0, 0, 0])
 	b.transform = Transform3D(Basis.from_euler(Vector3(r[0], r[1], r[2])), Vector3(p[0], p[1], p[2]))

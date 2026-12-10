@@ -33,6 +33,7 @@ const CARD_KEYS := ["hair", "brow", "lash", "ponytail", "bob0", "afro", "braid",
 
 var anim: AnimationPlayer
 var model: Node3D
+var path := ""          # the character file (co-op mirrors load the same one)
 var _current := ""
 
 
@@ -61,6 +62,7 @@ func setup(path: String) -> bool:
 	var scene: PackedScene = load(path)
 	if scene == null:
 		return false
+	self.path = path
 	model = scene.instantiate() as Node3D
 	add_child(model)
 	var players := model.find_children("*", "AnimationPlayer", true, false)

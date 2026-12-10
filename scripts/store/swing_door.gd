@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var c := hinge + Vector3(width * 0.5, 0, 0)
 	var want := 0.0
-	for n in get_tree().get_nodes_in_group("player"):
+	for n in get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("co_players"):
 		var p := (n as Node3D).global_position
 		var d := p - c
 		if absf(d.x) < width * 0.5 + 0.45 and absf(d.z) < reach:

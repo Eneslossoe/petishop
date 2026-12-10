@@ -83,9 +83,30 @@ func delete_slot(slot: int) -> void:
 		DirAccess.remove_absolute(slot_path(slot))
 
 
+## A co-op friend starts from the host's world as it is right now.
+func prepare_snapshot(data: Dictionary) -> void:
+	new_game = false
+	pending = data
+	Game.from_dict(data.get("game", {}))
+
+
 func save_game(slot := -1) -> bool:
+	if Net.is_client():
+		return false      # the host keeps the save
 	if slot >= 0:
 		current_slot = slot
+	var data := snapshot()
+	var f := FileAccess.open(slot_path(current_slot), FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(data, "\t"))
+	f.close()
+	saved.emit(current_slot)
+	return true
+
+
+## Everything a save holds, as a dictionary.
+func snapshot() -> Dictionary:
 	var tree := get_tree()
 	var world := {}
 	for n in tree.get_nodes_in_group("persist"):
@@ -104,13 +125,7 @@ func save_game(slot := -1) -> bool:
 		"dynamic": dynamic,
 		"player": player.save_state() if player and player.has_method("save_state") else {},
 	}
-	var f := FileAccess.open(slot_path(current_slot), FileAccess.WRITE)
-	if f == null:
-		return false
-	f.store_string(JSON.stringify(data, "\t"))
-	f.close()
-	saved.emit(current_slot)
-	return true
+	return data
 
 
 func _read(slot: int) -> Dictionary:

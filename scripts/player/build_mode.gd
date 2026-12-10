@@ -393,6 +393,22 @@ func _place() -> void:
 	var world := player.get_tree().get_first_node_in_group("game_world")
 	var id := ghost_id
 	var placed_pos := _xf.origin
+	if Net.is_client():
+		# the host places it; our copy appears with the next update
+		if moving:
+			Net.send_place(id, moving.uid, _xf)
+			moving.global_transform = _xf
+			moving.set_moving(false)
+			moving = null
+		else:
+			Net.send_place(id, "", _xf)
+			Game.release_reserved(id)
+		_free_ghost()
+		Sfx.play_at("place_box_1", placed_pos + Vector3.UP * 0.3, -2.0)
+		if int(Game.furniture_owned.get(id, 0)) > 0:
+			start_place(id)
+		changed.emit()
+		return
 	if moving:
 		moving.global_transform = _xf
 		moving.set_moving(false)
@@ -411,6 +427,12 @@ func _place() -> void:
 
 
 func store_away(f: Furniture) -> void:
+	if Net.is_client():
+		Net.send_store_away(f.uid)
+		hover = null
+		Sfx.play_at("box_pick", f.global_position + Vector3.UP * 0.5)
+		changed.emit()
+		return
 	var world := player.get_tree().get_first_node_in_group("game_world")
 	Game.return_furniture(f.furniture_id)
 	hover = null

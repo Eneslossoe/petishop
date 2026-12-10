@@ -24,8 +24,21 @@ Sound effects and ambience: CC0 1.0 recordings from Freesound (freesound.org), t
   and loudness-normalised by tools/audio/fetch_freesound.py; every file, author and
   source link is listed in assets/audio/SOURCES.md. UI tones are synthesised.
 
-Animals (fish, birds, small mammals, reptiles, tarantula, kittens, puppies) are modelled,
-  textured and animated procedurally for this project (tools/blender/build_animals.py).
+Animals: free Creative Commons models first published on Sketchfab (fetched from the
+  Objaverse mirror), rescaled, re-oriented, decimated and rigged / animated where needed.
+  CC BY 4.0: Comet goldfish by somitsu; Blue Betta by Chaitanya Krishnan; Parakeet by
+  69.ash.lucas.69; Parrot by SDPM Esare; Guinea pig by Jom; Rabbit by victory_mirosya;
+  Tokay Gecko "Big Mama" and Eastern Painted Turtle by DigitalLife3D; Chameleon by Abner Wu;
+  Snake Animate by yaman.serhan; Animated Spider by Shadocks; Miniature cat by Lassi
+  Kaukonen; Animated Dog, Shiba Inu by quander.
+  CC BY-SA 4.0: African Grey Parrot by Gert-Jan van den Boom.
+  Neon tetra, guppy and angelfish are modelled for this project. Every model, link and
+  change is listed in assets/characters/animals/SOURCES.md.
+
+The city around the store is modelled for this project (tools/blender/build_city.py) with
+  Poly Haven CC0 textures and props, plus two CC BY 4.0 models from Sketchfab:
+  "Tree For Games" by dangry and "Car" by BryanSanchinolo
+  (details in assets/models/city/SOURCES.md).
 
 Store architecture, fixtures, packaging, cartons and product labels were generated
 procedurally for this project.

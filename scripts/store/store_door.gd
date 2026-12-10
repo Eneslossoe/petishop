@@ -79,7 +79,8 @@ func get_prompts(_player: Node, _part: Variant) -> Array:
 	if Game.store_open:
 		return [{"action": "interact", "text": tr("PROMPT_CLOSE_STORE")}]
 	if Game.is_after_closing():
-		if get_tree().get_nodes_in_group("customers").is_empty():
+		if get_tree().get_nodes_in_group("customers").is_empty() \
+				and get_tree().get_nodes_in_group("customer_puppets").is_empty():
 			return [{"action": "interact", "text": tr("PROMPT_END_DAY")}]
 		return [{"action": "", "text": tr("PROMPT_WAIT_CUSTOMERS"), "enabled": false}]
 	return [{"action": "interact", "text": tr("PROMPT_OPEN_STORE")}]

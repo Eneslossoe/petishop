@@ -38,6 +38,8 @@ var history: Array = []             # past day summaries
 var tasks: Array = []               # [{id, key, goal, progress, reward, done}]
 var tutorial_done := false
 var furniture_owned: Dictionary = {}   # furniture id -> pieces bought but not placed
+var day_over := false               # the day summary is up, waiting for the next day
+var _reserved: Dictionary = {}      # co-op friend: pieces taken out for a build-mode ghost
 var _uid_seq := 0
 var _order_seq := 0
 var _closing_announced := false
@@ -59,6 +61,8 @@ func reset() -> void:
 	history.clear()
 	tutorial_done = false
 	furniture_owned.clear()
+	_reserved.clear()
+	day_over = false
 	_uid_seq = 0
 	_order_seq = 0
 	_new_day_stats()
@@ -70,6 +74,12 @@ func _process(delta: float) -> void:
 		return
 	var before := minutes
 	minutes += delta * MINUTES_PER_SECOND
+	if Net.is_client():
+		# a friend's clock only runs between the host's updates
+		minutes = minf(minutes, 24 * 60 - 1)
+		if int(before) != int(minutes):
+			time_changed.emit(minutes)
+		return
 	if int(before) != int(minutes):
 		time_changed.emit(minutes)
 		_check_orders()
@@ -103,6 +113,8 @@ func night_factor() -> float:
 func set_store_open(open: bool) -> void:
 	if open == store_open:
 		return
+	if Net.forward("set_store_open", [open]):
+		return
 	if open and minutes < OPEN_TIME:
 		notify.emit(tr("NOTIFY_TOO_EARLY") % clock_text(OPEN_TIME), "warn")
 		return
@@ -126,11 +138,13 @@ func end_day() -> Dictionary:
 	summary["reputation"] = reputation
 	summary["profit"] = stats.revenue - stats.cogs - stats.bills
 	history.append(summary)
+	day_over = true
 	day_summary.emit(summary)
 	return summary
 
 
 func start_next_day() -> void:
+	day_over = false
 	day += 1
 	minutes = DAY_START
 	store_open = false
@@ -163,6 +177,10 @@ func price_of(sku: String) -> float:
 
 func set_price(sku: String, value: float) -> void:
 	value = clampf(snappedf(value, 0.01), 0.01, 9999.0)
+	if Net.forward("set_price", [sku, value]):
+		prices[sku] = value          # shown at once; the host confirms
+		price_changed.emit(sku, value)
+		return
 	prices[sku] = value
 	price_changed.emit(sku, value)
 	report("set_price")
@@ -204,6 +222,8 @@ func place_order(lines: Array) -> bool:
 	if lines.is_empty() or not can_afford(total):
 		notify.emit(tr("NOTIFY_CANNOT_AFFORD"), "warn")
 		return false
+	if Net.forward("place_order", [lines]):
+		return true
 	_order_seq += 1
 	var o := {"id": _order_seq, "lines": lines.duplicate(true), "total": total,
 		"arrive": absolute_minutes() + randf_range(20.0, 40.0)}
@@ -226,6 +246,8 @@ func buy_animal(species_id: String) -> String:
 	var cost := float(sp.get("cost", 0.0))
 	if not can_afford(cost):
 		return "NOTIFY_CANNOT_AFFORD"
+	if Net.forward("buy_animal", [species_id]):
+		return ""
 	var target: Node = null
 	var reason := "ANIMAL_NEEDS_HABITAT"
 	for h in get_tree().get_nodes_in_group("habitats"):
@@ -285,6 +307,8 @@ func buy_furniture(id: String) -> bool:
 	if not can_afford(price):
 		notify.emit(tr("NOTIFY_CANNOT_AFFORD"), "warn")
 		return false
+	if Net.forward("buy_furniture", [id]):
+		return true
 	add_money(-price, "furniture")
 	stats.furniture = float(stats.get("furniture", 0.0)) + price
 	furniture_owned[id] = int(furniture_owned.get(id, 0)) + 1
@@ -302,13 +326,23 @@ func take_furniture(id: String) -> bool:
 	furniture_owned[id] = int(furniture_owned[id]) - 1
 	if furniture_owned[id] <= 0:
 		furniture_owned.erase(id)
+	if Net.is_client():
+		_reserved[id] = int(_reserved.get(id, 0)) + 1
 	furniture_changed.emit()
 	return true
 
 
 func return_furniture(id: String) -> void:
 	furniture_owned[id] = int(furniture_owned.get(id, 0)) + 1
+	if Net.is_client() and int(_reserved.get(id, 0)) > 0:
+		_reserved[id] = int(_reserved[id]) - 1
 	furniture_changed.emit()
+
+
+## Co-op friend: a reserved piece was sent to the host to place.
+func release_reserved(id: String) -> void:
+	if int(_reserved.get(id, 0)) > 0:
+		_reserved[id] = int(_reserved[id]) - 1
 
 
 func next_uid() -> String:
@@ -360,6 +394,8 @@ func _task(id: String, key: String, goal: float) -> void:
 
 
 func report(event: String, amount := 1.0) -> void:
+	if Net.is_client():
+		return      # tasks are counted on the host
 	var changed := false
 	for t: Dictionary in tasks:
 		if t.id == event and not t.done:
@@ -392,6 +428,62 @@ func to_dict() -> Dictionary:
 	return {"money": money, "day": day, "minutes": minutes, "store_open": store_open, "reputation": reputation,
 		"prices": prices, "pending_orders": pending_orders, "stats": stats, "history": history, "tasks": tasks,
 		"order_seq": _order_seq, "tutorial_done": tutorial_done, "furniture_owned": furniture_owned, "uid_seq": _uid_seq}
+
+
+## Co-op friend: the host's game state (all but the clock). Emits only what changed.
+func net_apply(d: Dictionary) -> void:
+	var old_money := money
+	var old_open := store_open
+	var old_day := day
+	var old_rep := reputation
+	var old_prices := prices.duplicate()
+	var old_tasks := var_to_str(tasks)
+	var old_furn := var_to_str(furniture_owned)
+	money = float(d.get("money", money))
+	day = int(d.get("day", day))
+	store_open = bool(d.get("store_open", store_open))
+	reputation = float(d.get("reputation", reputation))
+	prices = d.get("prices", prices)
+	pending_orders = d.get("pending_orders", pending_orders)
+	stats = d.get("stats", stats)
+	if d.has("history"):
+		history = d["history"]
+	tasks = d.get("tasks", tasks)
+	_order_seq = int(d.get("order_seq", _order_seq))
+	tutorial_done = bool(d.get("tutorial_done", tutorial_done))
+	_uid_seq = int(d.get("uid_seq", _uid_seq))
+	furniture_owned = (d.get("furniture_owned", furniture_owned) as Dictionary).duplicate()
+	for id in _reserved:
+		var n := int(furniture_owned.get(id, 0)) - int(_reserved[id])
+		if n > 0:
+			furniture_owned[id] = n
+		else:
+			furniture_owned.erase(id)
+	day_over = bool(d.get("day_over", day_over))
+	if day != old_day:
+		_closing_announced = false
+		day_started.emit(day)
+	if not is_equal_approx(money, old_money):
+		money_changed.emit(money, money - old_money)
+	if store_open != old_open:
+		store_open_changed.emit(store_open)
+	if not is_equal_approx(reputation, old_rep):
+		reputation_changed.emit(reputation)
+	for sku in prices:
+		if not old_prices.has(sku) or not is_equal_approx(float(old_prices[sku]), float(prices[sku])):
+			price_changed.emit(sku, float(prices[sku]))
+	if var_to_str(tasks) != old_tasks:
+		tasks_changed.emit()
+	if var_to_str(furniture_owned) != old_furn:
+		furniture_changed.emit()
+
+
+## Co-op friend: the host's clock.
+func net_minutes(m: float) -> void:
+	var before := minutes
+	minutes = m
+	if int(before) != int(minutes):
+		time_changed.emit(minutes)
 
 
 func from_dict(d: Dictionary) -> void:

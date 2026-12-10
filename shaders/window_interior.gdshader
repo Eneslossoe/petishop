@@ -37,6 +37,41 @@ vec3 palette(float h) {
 	return c[int(h * 5.999)];
 }
 
+// muted retail packaging: kraft, cream, red, teal, navy, green, mustard, white
+vec3 packaging(float h) {
+	vec3 c[8] = vec3[](vec3(0.62, 0.48, 0.32), vec3(0.86, 0.82, 0.70), vec3(0.66, 0.20, 0.16),
+		vec3(0.18, 0.46, 0.48), vec3(0.16, 0.22, 0.38), vec3(0.30, 0.48, 0.26), vec3(0.80, 0.62, 0.22),
+		vec3(0.90, 0.90, 0.88));
+	return mix(c[int(h * 7.999)], vec3(0.55), 0.22);
+}
+
+// a run of shelving seen in a shop: boards, rows of products of varied height in
+// facings of alike packs, a few gaps, the shadow under each board
+vec3 shelving(vec3 wall, float x, float y, float cols, float seed) {
+	if (y < 0.05 || y > 0.74) {
+		return wall;
+	}
+	float row = floor(y * 6.0);
+	float f = fract(y * 6.0);
+	vec3 col = wall * 0.5;                                   // shelving back panel
+	float cx = x * cols;
+	float ci = floor(cx);
+	float cf = fract(cx);
+	float facing = floor(ci / 3.0);
+	float item_h = 0.38 + 0.4 * hash13(vec3(facing, row, seed));
+	float gap = step(0.07, cf) * step(cf, 0.95);
+	float present = step(0.1, hash13(vec3(ci, row, seed + 3.1)));
+	float item = step(f, item_h) * step(0.03, f) * gap * present;
+	vec3 pk = packaging(hash13(vec3(facing, row, seed + 7.7)));
+	float band = step(0.35, f / item_h) * step(f / item_h, 0.62) * step(0.5, hash13(vec3(facing, row, seed + 1.3)));
+	pk = mix(pk, vec3(0.9, 0.89, 0.86), band * 0.6);         // label band
+	pk *= 0.78 + 0.22 * smoothstep(0.0, 0.5, cf);            // rounded side shading
+	col = mix(col, pk, item);
+	col = mix(col, vec3(0.74, 0.74, 0.72), step(0.88, f));   // the board above
+	col *= 0.62 + 0.38 * smoothstep(0.88, 0.45, f);          // its shadow
+	return col;
+}
+
 void fragment() {
 	// facade frame: outward normal n, tangent t (horizontal), up
 	vec3 n = abs(w_nrm.x) > abs(w_nrm.z) ? vec3(sign(w_nrm.x), 0.0, 0.0) : vec3(0.0, 0.0, sign(w_nrm.z));
@@ -70,10 +105,7 @@ void fragment() {
 		// back wall: picture frame / shelving / doorway
 		col = wall * 0.92;
 		if (shop > 0.5) {
-			float shelf = step(0.82, fract(p.y * 6.0)) * step(0.08, p.y) * step(p.y, 0.7);
-			vec3 goods = mix(vec3(0.75, 0.25, 0.18), vec3(0.2, 0.45, 0.7), hash13(vec3(floor(p.x * 24.0), floor(p.y * 6.0), h2)));
-			col = mix(col, goods, step(p.y, 0.7) * step(0.08, p.y) * 0.85);
-			col = mix(col, vec3(0.9), shelf);
+			col = shelving(col, p.x, p.y, 34.0, h2);
 		} else {
 			float sofa = step(p.y, 0.26) * step(0.2 + h2 * 0.2, p.x) * step(p.x, 0.65 + h2 * 0.2);
 			col = mix(col, mix(vec3(0.25, 0.22, 0.2), vec3(0.35, 0.18, 0.12), h3), sofa);
@@ -95,10 +127,7 @@ void fragment() {
 	} else {
 		col = wall;                               // side walls
 		if (shop > 0.5) {
-			float shelf = step(0.8, fract(p.y * 6.0)) * step(p.y, 0.7);
-			vec3 goods = mix(vec3(0.82, 0.7, 0.3), vec3(0.3, 0.6, 0.4), hash13(vec3(floor(p.z * 18.0), floor(p.y * 6.0), h3)));
-			col = mix(col, goods, step(p.y, 0.7) * step(0.08, p.y) * 0.8);
-			col = mix(col, vec3(0.92), shelf);
+			col = shelving(col, p.z, p.y, 26.0, h3 + 5.0);
 		}
 	}
 	// curtains / blinds just behind the glass (per room)
@@ -116,7 +145,7 @@ void fragment() {
 	}
 
 	// lighting: daylight from the window falls off with depth; lamps at night
-	float day = mix(1.0, 0.35, depth) * day_light * (shop > 0.5 ? 2.6 : 1.0);
+	float day = mix(1.0, 0.35, depth) * day_light * (shop > 0.5 ? 1.8 : 1.0);
 	bool lit = h3 < lit_chance || shop > 0.5;
 	vec3 lamp = vec3(1.0, 0.82, 0.58) * (shop > 0.5 ? vec3(0.95, 0.98, 1.05) : vec3(1.0));
 	float spot = 1.0 - smoothstep(0.0, 0.75, length(vec2(p.x - 0.5, (p.z - 0.45) * 1.4)));

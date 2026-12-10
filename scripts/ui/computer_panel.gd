@@ -56,6 +56,8 @@ func _on_money(v: float, _d: float) -> void:
 		_money_l.text = UIKit.money(v)
 	_fill_furniture()
 	_fill_animals()
+	if Net.is_client():
+		_refresh_cart()      # a friend's order shows up once the host has it
 
 
 func on_escape() -> void:

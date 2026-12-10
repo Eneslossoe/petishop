@@ -181,7 +181,7 @@ func _load_factor() -> float:
 
 
 func _on_minute(_m: float) -> void:
-	if animals.is_empty():
+	if animals.is_empty() or Net.is_client():
 		return
 	var k := _load_factor()
 	food = maxf(food - DRAIN.food * k, 0.0)
@@ -195,7 +195,7 @@ func _on_minute(_m: float) -> void:
 
 
 func _on_new_day(_d: int) -> void:
-	if animals.is_empty():
+	if animals.is_empty() or Net.is_client():
 		return
 	var k := _load_factor()
 	food = maxf(food - OVERNIGHT.food * k, 0.0)
@@ -412,6 +412,34 @@ func save_state() -> Dictionary:
 	for a in animals:
 		list.append([a.species.id, snappedf(a.health, 0.01)])
 	return {"animals": list, "food": snappedf(food, 0.001), "water": snappedf(water, 0.001), "clean": snappedf(clean, 0.001)}
+
+
+## Co-op mirror: only the animals that came or went change; the rest keep roaming.
+func net_apply(d: Dictionary) -> void:
+	var want := {}
+	var list: Array = d.get("animals", [])
+	for e: Array in list:
+		want[String(e[0])] = int(want.get(String(e[0]), 0)) + 1
+	for a in animals.duplicate():
+		var id: String = a.species.id
+		if int(want.get(id, 0)) > 0:
+			want[id] = int(want[id]) - 1
+		else:
+			remove_animal(a)
+	for id in want:
+		for k in int(want[id]):
+			if not Catalog.animal(id).is_empty():
+				add_animal(id)
+	for i in mini(list.size(), animals.size()):
+		for a in animals:
+			if a.species.id == String(list[i][0]):
+				a.health = float(list[i][1])
+				break
+	food = float(d.get("food", food))
+	water = float(d.get("water", water))
+	clean = float(d.get("clean", clean))
+	_refresh_fill()
+	changed.emit()
 
 
 func load_state(d: Dictionary) -> void:

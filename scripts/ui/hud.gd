@@ -39,6 +39,7 @@ var _panel: Control = null
 var _panel_name := ""
 var _has_target := false
 var _touch: TouchControls = null
+var _coop: Label
 
 
 func _ready() -> void:
@@ -80,8 +81,12 @@ func _ready() -> void:
 	Game.time_changed.connect(func(_m): _refresh_clock())
 	Game.store_open_changed.connect(func(_o): _refresh_status())
 	Game.tasks_changed.connect(_refresh_tasks)
-	Game.notify.connect(toast)
-	Game.day_started.connect(func(_d): _refresh_clock())
+	Game.notify.connect(_on_notify)
+	Game.day_started.connect(func(_d):
+		_refresh_clock()
+		if _panel_name == "summary":
+			close_panel())       # in co-op someone else may have started the day
+	Net.state_changed.connect(_refresh_coop)
 	Settings.language_changed.connect(func(_c): _refresh_all())
 	_refresh_all()
 
@@ -144,6 +149,7 @@ func _refresh_all() -> void:
 	_refresh_clock()
 	_refresh_status()
 	_refresh_tasks()
+	_refresh_coop()
 
 
 # ------------------------------------------------------------------------- status
@@ -183,6 +189,27 @@ func _build_status() -> void:
 	_money_delta.size_flags_vertical = Control.SIZE_SHRINK_END
 	_money_delta.modulate.a = 0.0
 	mrow.add_child(_money_delta)
+	_coop = UIKit.label("", 13, UIKit.ACCENT, UIKit.F_SEMI)
+	_coop.visible = false
+	v.add_child(_coop)
+
+
+## Co-op: the join code and who is in.
+func _refresh_coop() -> void:
+	if _coop == null:
+		return
+	_coop.visible = Net.is_online()
+	if Net.is_host():
+		_coop.text = tr("HUD_COOP_HOST") % [Net.code, Net.friend_count() + 1]
+	elif Net.is_client():
+		_coop.text = tr("HUD_COOP_CLIENT") % Net.code
+
+
+## A friend's action on the host is reported to that friend, not here.
+func _on_notify(text: String, kind: String) -> void:
+	if Net.acting_peer != 0:
+		return
+	toast(text, kind)
 
 
 func _refresh_clock() -> void:
@@ -426,8 +453,8 @@ func open_panel(name: String, data: Variant = null) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.visible = name in ["card", "cash"]
 	_prompts.get_parent().visible = false
-	if name == "pause" or name == "summary":
-		get_tree().paused = true
+	if (name == "pause" or name == "summary") and not Net.is_online():
+		get_tree().paused = true     # a shared store keeps running
 	panel_opened.emit(name)
 	_cross.queue_redraw()
 

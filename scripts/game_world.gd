@@ -41,6 +41,8 @@ func _ready() -> void:
 	director.name = "Customers"
 	director.store = store
 	add_child(director)
+	if Net.is_client():
+		director.process_mode = Node.PROCESS_MODE_DISABLED   # the host's customers are mirrored
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
@@ -63,6 +65,7 @@ func _ready() -> void:
 	Game.clock_running = true
 	Settings.capture_mouse(true)
 	_update_environment(true)
+	Net.world_ready(self)
 
 
 func _process(delta: float) -> void:
@@ -203,6 +206,8 @@ func _on_closing_time() -> void:
 
 
 func end_day() -> void:
+	if Net.is_client():
+		return      # the host ends the day (the store sign runs there)
 	if not get_tree().get_nodes_in_group("customers").is_empty():
 		Game.notify.emit(tr("PROMPT_WAIT_CUSTOMERS"), "warn")
 		return
@@ -212,6 +217,10 @@ func end_day() -> void:
 
 
 func start_next_day() -> void:
+	if Net.is_client():
+		Net.send_next_day()
+		return
+	Game.day_over = false
 	Game.start_next_day()
 	SaveSystem.save_game()
 	Game.notify.emit(tr("NOTIFY_NEW_DAY") % Game.day, "info")
