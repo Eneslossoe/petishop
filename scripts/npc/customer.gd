@@ -29,6 +29,7 @@ var _bubble_t := 0.0
 var _gravity := 9.8
 var _stuck_t := 0.0
 var _last_pos := Vector3.ZERO
+var _step_d := 0.0
 
 
 func setup(avatar_path: String, p_plan: Array, p_register: Node, p_director: Node) -> void:
@@ -170,6 +171,11 @@ func _move(delta: float) -> void:
 	if state != State.AT_SHELF:
 		if hs > 0.15:
 			avatar.play("walk_slow" if _speed < WALK_SPEED else "walk", 0.3, clampf(hs / _speed, 0.6, 1.2))
+			# a footfall every half stride (the walk clips cover 1.3 m per cycle)
+			_step_d += hs * delta
+			if _step_d >= 0.65:
+				_step_d = 0.0
+				Sfx.footstep(global_position, false, false, -7.0)
 		elif state in [State.AT_COUNTER, State.PAYING]:
 			avatar.play("idle")
 		else:

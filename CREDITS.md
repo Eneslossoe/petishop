@@ -20,6 +20,13 @@ Customers and the player's hands: MakeHuman (makehumancommunity.org) assets, CC0
 
 Fonts (SIL Open Font License 1.1): Inter, Barlow Condensed, JetBrains Mono.
 
-Store architecture, fixtures, packaging, cartons, product labels and all sound
-effects were generated procedurally for this project.
+Sound effects and ambience: CC0 1.0 recordings from Freesound (freesound.org), trimmed
+  and loudness-normalised by tools/audio/fetch_freesound.py; every file, author and
+  source link is listed in assets/audio/SOURCES.md. UI tones are synthesised.
+
+Animals (fish, birds, small mammals, reptiles, tarantula, kittens, puppies) are modelled,
+  textured and animated procedurally for this project (tools/blender/build_animals.py).
+
+Store architecture, fixtures, packaging, cartons and product labels were generated
+procedurally for this project.
 All product brands are fictional.
