@@ -147,7 +147,19 @@ func is_mobile_renderer() -> bool:
 func effective_ui_scale() -> float:
 	if ui_scale > 0.0:
 		return ui_scale
-	return 1.5 if is_mobile() else 1.0
+	if not is_mobile():
+		return 1.0
+	# Phones: the UI is laid out for 1080p with ~16 px body text and the canvas stretch
+	# already scales it by the window size, so pick the extra factor that puts body
+	# text at about 11 sp on this screen, keeping at least 600 px of logical height.
+	var win := Vector2(DisplayServer.window_get_size())
+	var stretch := minf(win.x / 1920.0, win.y / 1080.0)
+	var dpi := float(DisplayServer.screen_get_dpi())
+	if dpi <= 0.0 or stretch <= 0.0:
+		return 1.5
+	var s := (11.0 * dpi / 160.0) / (16.0 * stretch)
+	s = minf(s, win.y / (stretch * 600.0))
+	return clampf(s, 1.0, 2.0)
 
 
 ## Mouse capture is a desktop concept; touch play never captures.

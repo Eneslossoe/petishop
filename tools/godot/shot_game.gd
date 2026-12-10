@@ -2,6 +2,8 @@ extends Node
 ## Gameplay screenshots with HUD for look-dev / QA:
 ##   xvfb-run godot --path . res://tools/godot/shot_game.tscn --resolution 1600x900 -- <out_dir> [shot ...]
 ## Shots: entrance aisle carton checkout computer price night
+## Modifiers (anywhere in the shot list): "touch" forces the touch HUD,
+## "stocked" places the showcase furniture and fills it before shooting.
 
 const SHOTS := {
 	"entrance": [Vector3(8.0, 0.05, 1.6), 180.0, -4.0, ""],
@@ -22,11 +24,26 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out := args[0] if args.size() > 0 else "user://shots"
 	var names: Array = Array(args.slice(1)) if args.size() > 1 else SHOTS.keys()
+	var touch := names.has("touch")
+	var stocked := names.has("stocked")
+	names.erase("touch")
+	names.erase("stocked")
 	DirAccess.make_dir_recursive_absolute(out)
 	Settings.quality = "high"
+	if touch:
+		Settings.touch_mode = "on"
+		# Phone UI scale; SHOT_UI_SCALE overrides (1.5 = the Android default).
+		Settings.ui_scale = float(OS.get_environment("SHOT_UI_SCALE")) if OS.has_environment("SHOT_UI_SCALE") else 1.5
+		Settings.apply()
 	SaveSystem.start_new_game(4)
 	world = load("res://scenes/game/game.tscn").instantiate()
 	add_child(world)
+	if stocked:
+		for e: Dictionary in Furniture.load_layout("res://data/showcase_layout.json"):
+			world.spawn_furniture(e)
+		await get_tree().process_frame
+		Furniture.stock_from_planogram(get_tree(), 0.85, 0.95)
+		world.rebake_navigation()
 	for i in 20:
 		await get_tree().process_frame
 	Game.minutes = 10 * 60 + 25
