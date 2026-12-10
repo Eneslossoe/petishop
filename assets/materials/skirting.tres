@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "skirting"
+albedo_color = Color(0.05, 0.05, 0.055, 1.0)
+roughness = 0.5

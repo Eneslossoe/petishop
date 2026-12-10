@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "plastic_grey"
+albedo_color = Color(0.3, 0.31, 0.32, 1.0)
+roughness = 0.5

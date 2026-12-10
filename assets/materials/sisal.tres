@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/generated/sisal/sisal_diff.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/sisal/sisal_nor_gl.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/sisal/sisal_arm.png" id="3"]
+
+[resource]
+resource_name = "sisal"
+albedo_color = Color(1, 1, 1, 1.0)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+uv1_scale = Vector3(8.33333, 8.33333, 8.33333)
+texture_filter = 5

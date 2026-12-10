@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/painted_plaster_wall/painted_plaster_wall_arm_2k.jpg" id="3"]
+
+[resource]
+resource_name = "wall_storeroom"
+albedo_color = Color(0.9, 0.93, 0.95, 1.0)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+texture_filter = 5

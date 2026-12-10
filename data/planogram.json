@@ -1,0 +1,281 @@
+{
+ "units": {
+  "GondolaA_m0": [
+   "nv_adult_12kg",
+   "nv_puppy_3kg",
+   "eo_beef_can",
+   "eo_dental_box",
+   "aq_gravel",
+   "aq_conditioner",
+   "aq_flakes",
+   "aq_flakes"
+  ],
+  "GondolaA_m1": [
+   "nv_grainfree_12kg",
+   "nv_puppy_3kg",
+   "eo_chicken_can",
+   "eo_dental_box",
+   "aq_gravel",
+   "aq_conditioner",
+   "aq_flakes",
+   "mf_parakeet"
+  ],
+  "GondolaA_m2": [
+   "nv_adult_12kg",
+   "nv_puppy_3kg",
+   "eo_beef_can",
+   "tf_ball",
+   "mf_hay",
+   "mf_parakeet",
+   "mf_parakeet",
+   "gw_shampoo"
+  ],
+  "GondolaA_m3": [
+   "nv_grainfree_12kg",
+   "eo_dental_box",
+   "eo_chicken_can",
+   "tf_rope",
+   "mf_hay",
+   "mf_parakeet",
+   "gw_shampoo",
+   "gw_shampoo"
+  ],
+  "GondolaB_m0": [
+   "sw_indoor_2kg",
+   "sw_indoor_2kg",
+   "sw_tuna_can",
+   "sw_treats",
+   "eo_beef_can",
+   "eo_chicken_can",
+   "tf_ball",
+   "tf_rope"
+  ],
+  "GondolaB_m1": [
+   "sw_kitten_2kg",
+   "sw_kitten_2kg",
+   "sw_tuna_can",
+   "sw_pouch_box",
+   "eo_dental_box",
+   "eo_beef_can",
+   "tf_ball",
+   "sw_treats"
+  ],
+  "GondolaB_m2": [
+   "sw_indoor_2kg",
+   "sw_pouch_box",
+   "sw_tuna_can",
+   "sw_treats",
+   "eo_chicken_can",
+   "eo_dental_box",
+   "tf_rope",
+   "tf_ball"
+  ],
+  "GondolaB_m3": [
+   "sw_kitten_2kg",
+   "sw_pouch_box",
+   "sw_tuna_can",
+   "sw_treats",
+   "eo_beef_can",
+   "eo_chicken_can",
+   "tf_ball",
+   "eo_dental_box"
+  ],
+  "GondolaC_m0": [
+   "gs_litter_10l",
+   "gs_litter_10l",
+   "gw_shampoo",
+   "kf_bowl",
+   "sw_pouch_box",
+   "sw_treats",
+   "tf_ball",
+   "kf_bowl"
+  ],
+  "GondolaC_m1": [
+   "gs_litter_10l",
+   "gs_litter_10l",
+   "gw_shampoo",
+   "kf_bowl",
+   "sw_pouch_box",
+   "sw_treats",
+   "tf_ball",
+   "kf_bowl"
+  ],
+  "GondolaC_m2": [
+   "gs_litter_10l",
+   "gs_litter_10l",
+   "gw_shampoo",
+   "kf_bowl",
+   "sw_pouch_box",
+   "sw_treats",
+   "tf_ball",
+   "kf_bowl"
+  ],
+  "GondolaA_ef": [
+   "nv_puppy_3kg",
+   "eo_dental_box",
+   "eo_beef_can",
+   "tf_ball"
+  ],
+  "GondolaA_eb": [
+   "aq_gravel",
+   "aq_conditioner",
+   "aq_flakes",
+   "mf_parakeet"
+  ],
+  "GondolaB_ef": [
+   "sw_kitten_2kg",
+   "sw_pouch_box",
+   "sw_treats",
+   "tf_ball"
+  ],
+  "GondolaB_eb": [
+   "sw_indoor_2kg",
+   "sw_tuna_can",
+   "tf_rope",
+   "sw_treats"
+  ],
+  "GondolaC_ef": [
+   "mf_hay",
+   "gw_shampoo",
+   "kf_bowl",
+   "tf_rope"
+  ],
+  "GondolaC_eb": [
+   "gs_litter_10l",
+   "kf_bowl",
+   "gw_shampoo",
+   "sw_treats"
+  ],
+  "wallR0": [
+   "nv_adult_12kg",
+   "nv_grainfree_12kg",
+   "gs_litter_10l",
+   "mf_hay"
+  ],
+  "wallB0": [
+   "gs_litter_10l",
+   "mf_hay",
+   "aq_gravel",
+   "sw_indoor_2kg"
+  ],
+  "wallR1": [
+   "nv_grainfree_12kg",
+   "nv_adult_12kg",
+   "gs_litter_10l",
+   "aq_gravel"
+  ],
+  "wallB1": [
+   "gs_litter_10l",
+   "aq_gravel",
+   "mf_hay",
+   "sw_kitten_2kg"
+  ],
+  "wallR2": [
+   "nv_adult_12kg",
+   "nv_grainfree_12kg",
+   "gs_litter_10l",
+   "mf_hay"
+  ],
+  "wallB2": [
+   "gs_litter_10l",
+   "mf_hay",
+   "aq_gravel",
+   "sw_indoor_2kg"
+  ],
+  "wallR3": [
+   "nv_grainfree_12kg",
+   "nv_adult_12kg",
+   "gs_litter_10l",
+   "aq_gravel"
+  ],
+  "wallB3": [
+   "gs_litter_10l",
+   "aq_gravel",
+   "mf_hay",
+   "sw_kitten_2kg"
+  ],
+  "wallR4": [
+   "nv_adult_12kg",
+   "nv_grainfree_12kg",
+   "gs_litter_10l",
+   "mf_hay"
+  ],
+  "wallB4": [
+   "gs_litter_10l",
+   "mf_hay",
+   "aq_gravel",
+   "sw_indoor_2kg"
+  ],
+  "window": [
+   "nv_grainfree_12kg",
+   "sw_kitten_2kg",
+   "tf_ball"
+  ],
+  "cube": [
+   "kf_bowl",
+   "gw_shampoo",
+   "tf_rope",
+   "sw_treats",
+   "aq_conditioner"
+  ],
+  "pallet": [
+   "nv_adult_12kg"
+  ],
+  "peg_back": [
+   "tm_leash",
+   "tm_leash",
+   "tm_collar",
+   "tm_collar",
+   "tm_collar",
+   "tm_leash",
+   "tm_leash",
+   "tm_leash",
+   "tm_leash",
+   "tm_collar",
+   "tm_collar",
+   "tm_collar",
+   "tm_leash",
+   "tm_leash",
+   "tm_leash",
+   "tm_leash",
+   "tm_collar",
+   "tm_collar",
+   "tm_collar",
+   "tm_leash",
+   "tm_leash",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ]
+ },
+ "starter_boxes": [
+  [
+   "nv_adult_12kg",
+   4
+  ],
+  [
+   "sw_tuna_can",
+   48
+  ],
+  [
+   "eo_beef_can",
+   24
+  ],
+  [
+   "gs_litter_10l",
+   4
+  ],
+  [
+   "tm_collar",
+   10
+  ],
+  [
+   "sw_treats",
+   16
+  ]
+ ]
+}

@@ -1,0 +1,1802 @@
+{
+ "WetFloorSign_01": [
+  0.3,
+  0.359,
+  0.63
+ ],
+ "base_angled_large_01": [
+  3.2,
+  3.2,
+  0.75
+ ],
+ "base_angled_small_01": [
+  2.2,
+  2.2,
+  0.75
+ ],
+ "base_corner_large_01": [
+  3.2,
+  3.2,
+  0.75
+ ],
+ "base_corner_large_02": [
+  3.0,
+  3.0,
+  0.75
+ ],
+ "base_corner_small_01": [
+  2.2,
+  2.2,
+  0.75
+ ],
+ "base_corner_small_02": [
+  2.0,
+  2.0,
+  0.75
+ ],
+ "base_end_01": [
+  0.2,
+  0.2,
+  0.75
+ ],
+ "base_end_02": [
+  0.2,
+  0.2,
+  0.75
+ ],
+ "base_standard_01": [
+  3.0,
+  0.2,
+  0.75
+ ],
+ "baseball_01": [
+  0.074,
+  0.075,
+  0.075
+ ],
+ "cardboard_box_01": [
+  0.387,
+  0.516,
+  0.342
+ ],
+ "clipboard": [
+  0.229,
+  0.337,
+  0.042
+ ],
+ "concrete_cat_statue": [
+  0.153,
+  0.25,
+  0.283
+ ],
+ "cornice_end_01": [
+  0.14,
+  0.14,
+  0.2
+ ],
+ "cornice_end_02": [
+  0.14,
+  0.14,
+  0.2
+ ],
+ "cornice_pier_angled_01": [
+  0.497,
+  0.277,
+  0.2
+ ],
+ "cornice_pier_corner_01": [
+  0.35,
+  0.35,
+  0.2
+ ],
+ "cornice_pier_corner_02": [
+  0.35,
+  0.35,
+  0.2
+ ],
+ "cornice_pier_standard_01": [
+  0.35,
+  0.1,
+  0.2
+ ],
+ "cornice_standard_angled_large_01": [
+  3.04,
+  3.04,
+  0.2
+ ],
+ "cornice_standard_angled_small_01": [
+  2.04,
+  2.04,
+  0.2
+ ],
+ "cornice_standard_corner_large_01": [
+  3.04,
+  3.04,
+  0.2
+ ],
+ "cornice_standard_corner_large_02": [
+  3.0,
+  3.0,
+  0.2
+ ],
+ "cornice_standard_corner_small_01": [
+  2.04,
+  2.04,
+  0.2
+ ],
+ "cornice_standard_corner_small_02": [
+  2.0,
+  2.0,
+  0.2
+ ],
+ "cornice_standard_standard_01": [
+  3.0,
+  0.04,
+  0.2
+ ],
+ "crown_end_01": [
+  0.43,
+  0.43,
+  0.75
+ ],
+ "crown_end_02": [
+  0.43,
+  0.43,
+  0.75
+ ],
+ "crown_pier_angled_01": [
+  1.072,
+  0.826,
+  0.835
+ ],
+ "crown_pier_corner_01": [
+  0.855,
+  0.855,
+  0.835
+ ],
+ "crown_pier_corner_02": [
+  0.63,
+  0.63,
+  0.835
+ ],
+ "crown_pier_pedestal_01": [
+  0.71,
+  0.525,
+  0.835
+ ],
+ "crown_standard_angled_large_01": [
+  3.33,
+  3.33,
+  0.75
+ ],
+ "crown_standard_angled_small_01": [
+  2.33,
+  2.33,
+  0.75
+ ],
+ "crown_standard_corner_large_01": [
+  3.33,
+  3.33,
+  0.75
+ ],
+ "crown_standard_corner_large_02": [
+  3.1,
+  3.1,
+  0.75
+ ],
+ "crown_standard_corner_small_01": [
+  2.33,
+  2.33,
+  0.75
+ ],
+ "crown_standard_corner_small_02": [
+  2.1,
+  2.1,
+  0.75
+ ],
+ "crown_standard_standard_01": [
+  3.0,
+  0.43,
+  0.75
+ ],
+ "dado_door_angled_large_01": [
+  3.04,
+  3.04,
+  0.5
+ ],
+ "dado_door_angled_small_01": [
+  2.04,
+  2.04,
+  0.5
+ ],
+ "dado_door_centered_large_01": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "dado_door_centered_small_01": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "dado_door_centered_small_02": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "dado_door_offset_small_01": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "dado_door_offset_small_02": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "dado_door_window_small_01": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "dado_end_01": [
+  0.14,
+  0.08,
+  0.5
+ ],
+ "dado_end_02": [
+  0.14,
+  0.08,
+  0.5
+ ],
+ "dado_pier_angled_01": [
+  0.57,
+  0.349,
+  0.54
+ ],
+ "dado_pier_corner_01": [
+  0.41,
+  0.41,
+  0.54
+ ],
+ "dado_pier_corner_02": [
+  0.38,
+  0.38,
+  0.54
+ ],
+ "dado_pier_pedestal_01": [
+  0.4,
+  0.13,
+  0.54
+ ],
+ "dado_standard_angled_large_01": [
+  3.04,
+  3.04,
+  0.5
+ ],
+ "dado_standard_angled_small_01": [
+  2.04,
+  2.04,
+  0.5
+ ],
+ "dado_standard_corner_large_01": [
+  3.04,
+  3.04,
+  0.5
+ ],
+ "dado_standard_corner_large_02": [
+  3.0,
+  3.0,
+  0.5
+ ],
+ "dado_standard_corner_small_01": [
+  2.04,
+  2.04,
+  0.5
+ ],
+ "dado_standard_corner_small_02": [
+  2.0,
+  2.0,
+  0.5
+ ],
+ "dado_standard_standard_01": [
+  3.0,
+  0.04,
+  0.5
+ ],
+ "door_angled_large_01": [
+  1.779,
+  1.779,
+  2.81
+ ],
+ "door_angled_small_01": [
+  1.355,
+  1.355,
+  2.81
+ ],
+ "door_centered_large_01": [
+  2.08,
+  0.44,
+  2.81
+ ],
+ "door_centered_small_01": [
+  1.48,
+  0.44,
+  2.81
+ ],
+ "door_centered_small_02": [
+  1.12,
+  0.23,
+  2.26
+ ],
+ "door_offset_small_01": [
+  1.12,
+  0.23,
+  2.26
+ ],
+ "door_offset_small_02": [
+  1.12,
+  0.23,
+  2.26
+ ],
+ "door_offset_small_03": [
+  1.48,
+  0.44,
+  2.81
+ ],
+ "door_offset_small_04": [
+  1.48,
+  0.44,
+  2.81
+ ],
+ "door_window_small_01": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "door_window_small_010": [
+  2.48,
+  0.255,
+  2.26
+ ],
+ "door_window_small_011": [
+  2.66,
+  0.44,
+  2.81
+ ],
+ "door_window_small_012": [
+  2.66,
+  0.44,
+  2.81
+ ],
+ "door_window_small_02": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "door_window_small_03": [
+  2.8,
+  0.44,
+  2.81
+ ],
+ "door_window_small_04": [
+  2.8,
+  0.44,
+  2.81
+ ],
+ "door_window_small_05": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "door_window_small_06": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "door_window_small_07": [
+  2.8,
+  0.44,
+  2.81
+ ],
+ "door_window_small_08": [
+  2.8,
+  0.44,
+  2.81
+ ],
+ "door_window_small_09": [
+  2.48,
+  0.255,
+  2.26
+ ],
+ "fire_alarm": [
+  0.099,
+  0.026,
+  0.144
+ ],
+ "fire_hydrant": [
+  0.875,
+  0.318,
+  0.799
+ ],
+ "hand_truck": [
+  0.593,
+  0.693,
+  1.403
+ ],
+ "hanging_industrial_lamp": [
+  0.55,
+  0.55,
+  1.355
+ ],
+ "industrial_wall_lamp": [
+  0.273,
+  0.14,
+  0.43
+ ],
+ "metal_office_desk": [
+  2.0,
+  0.947,
+  0.788
+ ],
+ "metal_stool_01": [
+  0.352,
+  0.355,
+  0.883
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_bend_half": [
+  0.371,
+  0.296,
+  0.384
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_bend_quater": [
+  0.371,
+  0.178,
+  0.377
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_brace": [
+  0.374,
+  0.039,
+  0.672
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_brace_extention": [
+  0.248,
+  0.039,
+  0.045
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_brace_extention_wires": [
+  0.213,
+  0.006,
+  0.604
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_double": [
+  0.37,
+  0.948,
+  0.371
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_fan": [
+  0.543,
+  0.151,
+  0.543
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_single": [
+  0.37,
+  0.474,
+  0.371
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_smooth_bend_half": [
+  0.371,
+  0.296,
+  0.384
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_smooth_bend_quater": [
+  0.371,
+  0.178,
+  0.377
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_smooth_double": [
+  0.371,
+  0.431,
+  0.371
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_smooth_single": [
+  0.371,
+  0.228,
+  0.371
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_smooth_triple": [
+  0.371,
+  0.85,
+  0.371
+ ],
+ "modular_airduct_circular_01/modular_airduct_circular_triple": [
+  0.37,
+  1.422,
+  0.371
+ ],
+ "modular_airduct_circular_01/modular_airduct_rectangular_converter": [
+  0.552,
+  0.359,
+  0.42
+ ],
+ "modular_airduct_circular_01/modular_airduct_rectangular_vent_fan": [
+  0.552,
+  0.111,
+  0.42
+ ],
+ "modular_airduct_circular_bend_half": [
+  0.371,
+  0.296,
+  0.384
+ ],
+ "modular_airduct_circular_bend_quater": [
+  0.371,
+  0.178,
+  0.377
+ ],
+ "modular_airduct_circular_brace": [
+  0.374,
+  0.039,
+  0.672
+ ],
+ "modular_airduct_circular_brace_extention": [
+  0.248,
+  0.039,
+  0.045
+ ],
+ "modular_airduct_circular_brace_extention_wires": [
+  0.213,
+  0.006,
+  0.604
+ ],
+ "modular_airduct_circular_double": [
+  0.37,
+  0.948,
+  0.371
+ ],
+ "modular_airduct_circular_fan": [
+  0.543,
+  0.151,
+  0.543
+ ],
+ "modular_airduct_circular_single": [
+  0.37,
+  0.474,
+  0.371
+ ],
+ "modular_airduct_circular_smooth_bend_half": [
+  0.371,
+  0.296,
+  0.384
+ ],
+ "modular_airduct_circular_smooth_bend_quater": [
+  0.371,
+  0.178,
+  0.377
+ ],
+ "modular_airduct_circular_smooth_double": [
+  0.371,
+  0.431,
+  0.371
+ ],
+ "modular_airduct_circular_smooth_single": [
+  0.371,
+  0.228,
+  0.371
+ ],
+ "modular_airduct_circular_smooth_triple": [
+  0.371,
+  0.85,
+  0.371
+ ],
+ "modular_airduct_circular_triple": [
+  0.37,
+  1.422,
+  0.371
+ ],
+ "modular_airduct_rectangular_converter": [
+  0.552,
+  0.359,
+  0.42
+ ],
+ "modular_airduct_rectangular_vent_fan": [
+  0.552,
+  0.111,
+  0.42
+ ],
+ "modular_urban_apartments_facade/base_angled_large_01": [
+  3.2,
+  3.2,
+  0.75
+ ],
+ "modular_urban_apartments_facade/base_angled_small_01": [
+  2.2,
+  2.2,
+  0.75
+ ],
+ "modular_urban_apartments_facade/base_corner_large_01": [
+  3.2,
+  3.2,
+  0.75
+ ],
+ "modular_urban_apartments_facade/base_corner_large_02": [
+  3.0,
+  3.0,
+  0.75
+ ],
+ "modular_urban_apartments_facade/base_corner_small_01": [
+  2.2,
+  2.2,
+  0.75
+ ],
+ "modular_urban_apartments_facade/base_corner_small_02": [
+  2.0,
+  2.0,
+  0.75
+ ],
+ "modular_urban_apartments_facade/base_end_01": [
+  0.2,
+  0.2,
+  0.75
+ ],
+ "modular_urban_apartments_facade/base_end_02": [
+  0.2,
+  0.2,
+  0.75
+ ],
+ "modular_urban_apartments_facade/base_standard_01": [
+  3.0,
+  0.2,
+  0.75
+ ],
+ "modular_urban_apartments_facade/cornice_end_01": [
+  0.14,
+  0.14,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_end_02": [
+  0.14,
+  0.14,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_pier_angled_01": [
+  0.497,
+  0.277,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_pier_corner_01": [
+  0.35,
+  0.35,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_pier_corner_02": [
+  0.35,
+  0.35,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_pier_standard_01": [
+  0.35,
+  0.1,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_standard_angled_large_01": [
+  3.04,
+  3.04,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_standard_angled_small_01": [
+  2.04,
+  2.04,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_standard_corner_large_01": [
+  3.04,
+  3.04,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_standard_corner_large_02": [
+  3.0,
+  3.0,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_standard_corner_small_01": [
+  2.04,
+  2.04,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_standard_corner_small_02": [
+  2.0,
+  2.0,
+  0.2
+ ],
+ "modular_urban_apartments_facade/cornice_standard_standard_01": [
+  3.0,
+  0.04,
+  0.2
+ ],
+ "modular_urban_apartments_facade/crown_end_01": [
+  0.43,
+  0.43,
+  0.75
+ ],
+ "modular_urban_apartments_facade/crown_end_02": [
+  0.43,
+  0.43,
+  0.75
+ ],
+ "modular_urban_apartments_facade/crown_pier_angled_01": [
+  1.072,
+  0.826,
+  0.835
+ ],
+ "modular_urban_apartments_facade/crown_pier_corner_01": [
+  0.855,
+  0.855,
+  0.835
+ ],
+ "modular_urban_apartments_facade/crown_pier_corner_02": [
+  0.63,
+  0.63,
+  0.835
+ ],
+ "modular_urban_apartments_facade/crown_pier_pedestal_01": [
+  0.71,
+  0.525,
+  0.835
+ ],
+ "modular_urban_apartments_facade/crown_standard_angled_large_01": [
+  3.33,
+  3.33,
+  0.75
+ ],
+ "modular_urban_apartments_facade/crown_standard_angled_small_01": [
+  2.33,
+  2.33,
+  0.75
+ ],
+ "modular_urban_apartments_facade/crown_standard_corner_large_01": [
+  3.33,
+  3.33,
+  0.75
+ ],
+ "modular_urban_apartments_facade/crown_standard_corner_large_02": [
+  3.1,
+  3.1,
+  0.75
+ ],
+ "modular_urban_apartments_facade/crown_standard_corner_small_01": [
+  2.33,
+  2.33,
+  0.75
+ ],
+ "modular_urban_apartments_facade/crown_standard_corner_small_02": [
+  2.1,
+  2.1,
+  0.75
+ ],
+ "modular_urban_apartments_facade/crown_standard_standard_01": [
+  3.0,
+  0.43,
+  0.75
+ ],
+ "modular_urban_apartments_facade/dado_door_angled_large_01": [
+  3.04,
+  3.04,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_door_angled_small_01": [
+  2.04,
+  2.04,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_door_centered_large_01": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_door_centered_small_01": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_door_centered_small_02": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_door_offset_small_01": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_door_offset_small_02": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_door_window_small_01": [
+  3.0,
+  0.08,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_end_01": [
+  0.14,
+  0.08,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_end_02": [
+  0.14,
+  0.08,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_pier_angled_01": [
+  0.57,
+  0.349,
+  0.54
+ ],
+ "modular_urban_apartments_facade/dado_pier_corner_01": [
+  0.41,
+  0.41,
+  0.54
+ ],
+ "modular_urban_apartments_facade/dado_pier_corner_02": [
+  0.38,
+  0.38,
+  0.54
+ ],
+ "modular_urban_apartments_facade/dado_pier_pedestal_01": [
+  0.4,
+  0.13,
+  0.54
+ ],
+ "modular_urban_apartments_facade/dado_standard_angled_large_01": [
+  3.04,
+  3.04,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_standard_angled_small_01": [
+  2.04,
+  2.04,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_standard_corner_large_01": [
+  3.04,
+  3.04,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_standard_corner_large_02": [
+  3.0,
+  3.0,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_standard_corner_small_01": [
+  2.04,
+  2.04,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_standard_corner_small_02": [
+  2.0,
+  2.0,
+  0.5
+ ],
+ "modular_urban_apartments_facade/dado_standard_standard_01": [
+  3.0,
+  0.04,
+  0.5
+ ],
+ "modular_urban_apartments_facade/door_angled_large_01": [
+  1.779,
+  1.779,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_angled_small_01": [
+  1.355,
+  1.355,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_centered_large_01": [
+  2.08,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_centered_small_01": [
+  1.48,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_centered_small_02": [
+  1.12,
+  0.23,
+  2.26
+ ],
+ "modular_urban_apartments_facade/door_offset_small_01": [
+  1.12,
+  0.23,
+  2.26
+ ],
+ "modular_urban_apartments_facade/door_offset_small_02": [
+  1.12,
+  0.23,
+  2.26
+ ],
+ "modular_urban_apartments_facade/door_offset_small_03": [
+  1.48,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_offset_small_04": [
+  1.48,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_window_small_01": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/door_window_small_010": [
+  2.48,
+  0.255,
+  2.26
+ ],
+ "modular_urban_apartments_facade/door_window_small_011": [
+  2.66,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_window_small_012": [
+  2.66,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_window_small_02": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/door_window_small_03": [
+  2.8,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_window_small_04": [
+  2.8,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_window_small_05": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/door_window_small_06": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/door_window_small_07": [
+  2.8,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_window_small_08": [
+  2.8,
+  0.44,
+  2.81
+ ],
+ "modular_urban_apartments_facade/door_window_small_09": [
+  2.48,
+  0.255,
+  2.26
+ ],
+ "modular_urban_apartments_facade/wall_door_angled_large_01": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_angled_small_01": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_centered_large_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_centered_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_centered_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_offset_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_offset_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_offset_small_03": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_offset_small_04": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_010": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_012": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_013": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_03": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_04": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_05": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_06": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_07": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_08": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_door_window_small_09": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_pier_angled_01": [
+  0.373,
+  0.191,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_pier_corner_01": [
+  0.25,
+  0.25,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_pier_corner_02": [
+  0.3,
+  0.3,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_pier_standard_01": [
+  0.25,
+  0.05,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_standard_angled_large_01": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_standard_angled_small_01": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_standard_corner_large_01": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_standard_corner_large_02": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_standard_corner_small_01": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_standard_corner_small_02": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_standard_standard_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_angled_large_01": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_angled_large_02": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_angled_small_01": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_angled_small_02": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_double_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_double_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_double_03": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_large_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_large_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_large_03": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_centered_small_03": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_offset_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_offset_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_offset_small_03": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_offset_small_04": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_offset_small_05": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/wall_window_offset_small_06": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "modular_urban_apartments_facade/window_angled_large_01": [
+  1.773,
+  1.773,
+  2.3
+ ],
+ "modular_urban_apartments_facade/window_angled_large_02": [
+  1.773,
+  1.773,
+  2.0
+ ],
+ "modular_urban_apartments_facade/window_angled_small_01": [
+  1.065,
+  1.065,
+  2.3
+ ],
+ "modular_urban_apartments_facade/window_angled_small_02": [
+  1.065,
+  1.065,
+  2.0
+ ],
+ "modular_urban_apartments_facade/window_centered_double_01": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/window_centered_double_02": [
+  2.62,
+  0.39,
+  2.0
+ ],
+ "modular_urban_apartments_facade/window_centered_double_03": [
+  2.34,
+  0.255,
+  1.685
+ ],
+ "modular_urban_apartments_facade/window_centered_large_01": [
+  2.12,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/window_centered_large_02": [
+  2.12,
+  0.39,
+  2.0
+ ],
+ "modular_urban_apartments_facade/window_centered_large_03": [
+  1.74,
+  0.205,
+  1.685
+ ],
+ "modular_urban_apartments_facade/window_centered_small_01": [
+  1.12,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/window_centered_small_02": [
+  1.12,
+  0.39,
+  2.0
+ ],
+ "modular_urban_apartments_facade/window_centered_small_03": [
+  0.84,
+  0.255,
+  1.685
+ ],
+ "modular_urban_apartments_facade/window_offset_small_01": [
+  1.12,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/window_offset_small_02": [
+  1.12,
+  0.39,
+  2.3
+ ],
+ "modular_urban_apartments_facade/window_offset_small_03": [
+  1.12,
+  0.39,
+  2.0
+ ],
+ "modular_urban_apartments_facade/window_offset_small_04": [
+  1.12,
+  0.39,
+  2.0
+ ],
+ "modular_urban_apartments_facade/window_offset_small_05": [
+  0.84,
+  0.255,
+  1.685
+ ],
+ "modular_urban_apartments_facade/window_offset_small_06": [
+  0.84,
+  0.255,
+  1.685
+ ],
+ "mounted_fluorescent_lights": [
+  0.912,
+  0.645,
+  0.035
+ ],
+ "multi_cleaner_bottle": [
+  0.088,
+  0.09,
+  0.229
+ ],
+ "office_notepads": [
+  1.103,
+  0.66,
+  0.022
+ ],
+ "plastic_container": [
+  0.895,
+  0.626,
+  0.43
+ ],
+ "plastic_crate_01": [
+  0.298,
+  0.408,
+  0.264
+ ],
+ "potted_plant_01": [
+  0.587,
+  0.634,
+  1.35
+ ],
+ "potted_plant_02": [
+  0.701,
+  0.657,
+  0.841
+ ],
+ "potted_plant_04": [
+  0.168,
+  0.185,
+  0.267
+ ],
+ "rubber_duck_toy": [
+  0.214,
+  0.3,
+  0.286
+ ],
+ "security_camera_01": [
+  0.17,
+  0.554,
+  0.286
+ ],
+ "single_root": [
+  0.555,
+  1.836,
+  0.178
+ ],
+ "standing_chalkboard_01": [
+  0.92,
+  0.759,
+  1.509
+ ],
+ "stationery_supplies": [
+  0.302,
+  0.084,
+  0.164
+ ],
+ "steel_frame_shelves_01": [
+  1.097,
+  0.502,
+  2.14
+ ],
+ "steel_frame_shelves_02": [
+  0.593,
+  0.502,
+  2.142
+ ],
+ "steel_frame_shelves_03": [
+  2.351,
+  0.721,
+  2.312
+ ],
+ "stone_01": [
+  0.147,
+  0.089,
+  0.072
+ ],
+ "street_lamp_01": [
+  0.704,
+  0.386,
+  3.871
+ ],
+ "utility_box_01": [
+  0.52,
+  0.432,
+  1.12
+ ],
+ "wall_clock": [
+  0.32,
+  0.047,
+  0.32
+ ],
+ "wall_door_angled_large_01": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "wall_door_angled_small_01": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "wall_door_centered_large_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_centered_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_centered_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_offset_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_offset_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_offset_small_03": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_offset_small_04": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_010": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wall_door_window_small_012": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wall_door_window_small_013": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wall_door_window_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_03": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_04": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_05": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_06": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_07": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_08": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_door_window_small_09": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wall_pier_angled_01": [
+  0.373,
+  0.191,
+  3.0
+ ],
+ "wall_pier_corner_01": [
+  0.25,
+  0.25,
+  3.0
+ ],
+ "wall_pier_corner_02": [
+  0.3,
+  0.3,
+  3.0
+ ],
+ "wall_pier_standard_01": [
+  0.25,
+  0.05,
+  3.0
+ ],
+ "wall_standard_angled_large_01": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "wall_standard_angled_small_01": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "wall_standard_corner_large_01": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "wall_standard_corner_large_02": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "wall_standard_corner_small_01": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "wall_standard_corner_small_02": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "wall_standard_standard_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_angled_large_01": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "wall_window_angled_large_02": [
+  3.0,
+  3.0,
+  3.0
+ ],
+ "wall_window_angled_small_01": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "wall_window_angled_small_02": [
+  2.0,
+  2.0,
+  3.0
+ ],
+ "wall_window_centered_double_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_centered_double_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_centered_double_03": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wall_window_centered_large_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_centered_large_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_centered_large_03": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wall_window_centered_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_centered_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_centered_small_03": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wall_window_offset_small_01": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_offset_small_02": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_offset_small_03": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_offset_small_04": [
+  3.0,
+  0.0,
+  3.0
+ ],
+ "wall_window_offset_small_05": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wall_window_offset_small_06": [
+  3.0,
+  0.18,
+  3.0
+ ],
+ "wicker_basket_01": [
+  0.383,
+  0.295,
+  0.117
+ ],
+ "window_angled_large_01": [
+  1.773,
+  1.773,
+  2.3
+ ],
+ "window_angled_large_02": [
+  1.773,
+  1.773,
+  2.0
+ ],
+ "window_angled_small_01": [
+  1.065,
+  1.065,
+  2.3
+ ],
+ "window_angled_small_02": [
+  1.065,
+  1.065,
+  2.0
+ ],
+ "window_centered_double_01": [
+  2.62,
+  0.39,
+  2.3
+ ],
+ "window_centered_double_02": [
+  2.62,
+  0.39,
+  2.0
+ ],
+ "window_centered_double_03": [
+  2.34,
+  0.255,
+  1.685
+ ],
+ "window_centered_large_01": [
+  2.12,
+  0.39,
+  2.3
+ ],
+ "window_centered_large_02": [
+  2.12,
+  0.39,
+  2.0
+ ],
+ "window_centered_large_03": [
+  1.74,
+  0.205,
+  1.685
+ ],
+ "window_centered_small_01": [
+  1.12,
+  0.39,
+  2.3
+ ],
+ "window_centered_small_02": [
+  1.12,
+  0.39,
+  2.0
+ ],
+ "window_centered_small_03": [
+  0.84,
+  0.255,
+  1.685
+ ],
+ "window_offset_small_01": [
+  1.12,
+  0.39,
+  2.3
+ ],
+ "window_offset_small_02": [
+  1.12,
+  0.39,
+  2.3
+ ],
+ "window_offset_small_03": [
+  1.12,
+  0.39,
+  2.0
+ ],
+ "window_offset_small_04": [
+  1.12,
+  0.39,
+  2.0
+ ],
+ "window_offset_small_05": [
+  0.84,
+  0.255,
+  1.685
+ ],
+ "window_offset_small_06": [
+  0.84,
+  0.255,
+  1.685
+ ],
+ "wooden_display_shelves_01": [
+  0.372,
+  1.078,
+  1.556
+ ]
+}

@@ -1,0 +1,92 @@
+; Engine configuration file.
+; Petishop — Godot 4.7 (Forward+), PC keyboard & mouse.
+
+config_version=5
+
+[application]
+
+config/name="Petishop"
+config/description="A realistic pet store simulation."
+config/version="0.1.0"
+run/main_scene="res://scenes/ui/main_menu.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0.055, 0.058, 0.063, 1)
+boot_splash/show_image=false
+config/icon="res://assets/ui/icon.svg"
+
+[autoload]
+
+Settings="*res://scripts/autoload/settings.gd"
+Catalog="*res://scripts/autoload/catalog.gd"
+Game="*res://scripts/autoload/game.gd"
+SaveSystem="*res://scripts/autoload/save_system.gd"
+Sfx="*res://scripts/autoload/sfx.gd"
+
+[debug]
+
+gdscript/warnings/inference_on_variant=1
+gdscript/warnings/integer_division=0
+gdscript/warnings/narrowing_conversion=0
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/petishop_pipeline/plugin.cfg")
+
+[gui]
+
+theme/custom="res://assets/ui/theme.tres"
+theme/custom_font="res://assets/fonts/Inter_500Medium.ttf"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/strings.en.translation", "res://localization/strings.tr.translation")
+locale/fallback="en"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="interactable"
+3d_physics/layer_4="items"
+3d_physics/layer_5="npc"
+
+[physics]
+
+common/physics_ticks_per_second=120
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+textures/default_filters/anisotropic_filtering_level=4
+textures/vram_compression/import_etc2_astc=false
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/use_taa=true
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/atlas_size=8192
+lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv=1
+lights_and_shadows/positional_shadow/atlas_quadrant_1_subdiv=2
+lights_and_shadows/positional_shadow/atlas_quadrant_2_subdiv=3
+lights_and_shadows/positional_shadow/atlas_quadrant_3_subdiv=4
+environment/ssao/quality=3
+environment/ssil/quality=2
+environment/glow/upscale_mode=1
+environment/screen_space_reflection/roughness_quality=2
+global_illumination/voxel_gi/quality=1
+environment/defaults/default_clear_color=Color(0.055, 0.058, 0.063, 1)
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"

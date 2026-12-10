@@ -1,0 +1,211 @@
+keys,en,tr
+AISLE_DOG,DOG,KÖPEK
+AISLE_CAT,CAT,KEDİ
+AISLE_SMALL_PETS,SMALL PETS & CARE,KÜÇÜK HAYVANLAR & BAKIM
+AISLE_AQUATICS,AQUATICS,AKVARYUM
+SIGN_OPEN,OPEN,AÇIK
+SIGN_CLOSED,CLOSED,KAPALI
+STORE_SIGN,Open / Closed sign,Açık / Kapalı tabelası
+RECYCLING_BIN,Cardboard recycling,Karton geri dönüşüm
+POS_NAME,Checkout computer,Kasa bilgisayarı
+BOX_EMPTY,Empty box,Boş koli
+BOX_OPEN,Open,Açık
+BOX_CLOSED,Closed,Kapalı
+BOX_SEALED,Sealed,Bantlı
+PROMPT_PICK_UP,Pick up,Al
+PROMPT_OPEN_BOX,Open box,Koliyi aç
+PROMPT_CLOSE_BOX,Close box,Koliyi kapat
+PROMPT_DROP_BOX,Put down,Yere bırak
+PROMPT_PLACE_ITEM,Place item (%d/%d),Ürün yerleştir (%d/%d)
+PROMPT_TAKE_ITEM,Take item back,Ürünü geri al
+PROMPT_SET_PRICE,Set price (%s),Fiyat belirle (%s)
+PROMPT_SHELF_OTHER,Shelf holds %s,Rafta başka ürün var: %s
+PROMPT_DOES_NOT_FIT,Does not fit on this shelf,Bu rafa sığmıyor
+PROMPT_NEEDS_PEGBOARD,Hang this on the pegboard,Bunu askılı panoya as
+PROMPT_NEEDS_SHELF,This goes on a shelf,Bu ürün rafa konur
+PROMPT_RECYCLE_BOX,Recycle empty box,Boş koliyi geri dönüşüme at
+PROMPT_BOX_NOT_EMPTY,Empty the box first,Önce koliyi boşalt
+PROMPT_OPEN_STORE,Open the store,Mağazayı aç
+PROMPT_CLOSE_STORE,Close the store,Mağazayı kapat
+PROMPT_END_DAY,End the day,Günü bitir
+PROMPT_WAIT_CUSTOMERS,Wait for the last customers to leave,Son müşterilerin çıkmasını bekle
+PROMPT_STORE_CLOSED_TODAY,Closed for today,Bugünlük kapalı
+PROMPT_USE_COMPUTER,Use computer,Bilgisayarı kullan
+PROMPT_SCAN_ITEM,Scan item (%s),Ürünü okut (%s)
+PROMPT_GO_BEHIND_COUNTER,Go behind the counter,Tezgâhın arkasına geç
+PROMPT_WAIT_UNLOAD,Customer is unloading…,Müşteri ürünleri bırakıyor…
+PROMPT_CARD_PAYMENT,Card payment: enter %s,Kartla ödeme: %s gir
+PROMPT_GIVE_CHANGE,Give change: %s,Para üstü ver: %s
+PROMPT_CLEAN_GLASS,Clean glass,Camı temizle
+PROMPT_FEED_FISH,Feed fish,Balıkları besle
+PROMPT_SERVICE_FILTER,Service filter,Filtre bakımı
+AQ_NAME,Aquarium %d,Akvaryum %d
+AQ_STATUS,Glass %d%%  ·  Water %d%%  ·  Fed %s,Cam %d%%  ·  Su %d%%  ·  Yem %s
+AQ_FED_YES,yes,evet
+AQ_FED_NO,no,hayır
+HUD_DAY,Day %d,Gün %d
+HUD_OPEN,Open,Açık
+HUD_CLOSED,Closed,Kapalı
+HUD_TASKS,Today's tasks,Bugünün görevleri
+HUD_HOLDING,Holding,Elinde
+TASK_ORDER_STOCK,Order stock on the checkout computer,Kasa bilgisayarından stok sipariş et
+TASK_STOCK_ITEMS,Restock %s items,%s ürünü rafa diz
+TASK_CHECK_PRICES,Review a shelf price,Bir raf fiyatını kontrol et
+TASK_OPEN_STORE,Open the store (sign at the entrance),Mağazayı aç (girişteki tabela)
+TASK_SERVE_CUSTOMERS,Serve %s customers,%s müşteriye hizmet ver
+TASK_REVENUE,Take %s in sales,%s satış yap
+TASK_AQUARIUM_CARE,Look after the aquariums (%s jobs),Akvaryumlarla ilgilen (%s iş)
+NOTIFY_WELCOME,Welcome to Petishop. Check your tasks (Tab) and get the store ready.,Petishop'a hoş geldin. Görevlerine (Tab) bak ve mağazayı hazırla.
+NOTIFY_CLOSING_TIME,It's 20:00 — no new customers will come in.,Saat 20:00 — artık yeni müşteri gelmeyecek.
+NOTIFY_TOO_EARLY,The store opens at %s.,Mağaza %s'de açılır.
+NOTIFY_TOO_LATE,It's past closing time.,Kapanış saati geçti.
+NOTIFY_CANNOT_AFFORD,Not enough money for this order.,Bu sipariş için yeterli paran yok.
+NOTIFY_ORDER_PLACED,Order #%d placed — arriving around %s.,#%d numaralı sipariş verildi — tahmini varış %s.
+NOTIFY_DELIVERY,Order #%d has been delivered to the storeroom.,#%d numaralı sipariş depoya teslim edildi.
+NOTIFY_TASK_DONE,Task complete: %s,Görev tamamlandı: %s
+NOTIFY_SAVED,Game saved.,Oyun kaydedildi.
+NOTIFY_NEW_DAY,Day %d — the store opens at 08:00.,Gün %d — mağaza 08:00'de açılır.
+BUBBLE_OUT_OF_STOCK,No %s?,%s yok mu?
+BUBBLE_TOO_EXPENSIVE,Too expensive.,Çok pahalı.
+BUBBLE_TOO_SLOW,I can't wait any longer.,Daha fazla bekleyemem.
+BUBBLE_THANKS,Thanks!,Teşekkürler!
+BUBBLE_CARD,"Card, please.",Kartla ödeyeceğim.
+BUBBLE_CASH,Here's %s.,"Buyurun, %s."
+POS_TERMINAL,Point of sale,Satış noktası
+POS_READY,Ready,Hazır
+POS_READY_HINT,Click to open the store computer,Mağaza bilgisayarını açmak için tıkla
+POS_QUEUE,%d waiting in line,Sırada %d kişi
+POS_ITEM,Item,Ürün
+POS_QTY,Qty,Adet
+POS_AMOUNT,Amount,Tutar
+POS_TOTAL,Total,Toplam
+POS_SCANNING,Scanning items…,Ürünler okutuluyor…
+POS_AWAIT_CARD,Card payment — enter the amount on the terminal,Kartla ödeme — tutarı terminale gir
+POS_AWAIT_CASH,Cash: $%.2f received — change $%.2f,Nakit: $%.2f alındı — para üstü $%.2f
+CARD_TITLE,Card payment,Kartla ödeme
+CARD_HINT,Type the total and confirm.,Toplam tutarı yaz ve onayla.
+CARD_CONFIRM,Charge card,Karttan çek
+CARD_WRONG,That amount doesn't match the total.,Bu tutar toplamla eşleşmiyor.
+CASH_TITLE,Cash payment,Nakit ödeme
+CASH_RECEIVED,Received,Alınan
+CASH_CHANGE_DUE,Change due,Para üstü
+CASH_DRAWER,Cash drawer,Kasa çekmecesi
+CASH_GIVEN,Giving:,Verilen:
+CASH_UNDO,Undo,Geri al
+CASH_CLEAR,Clear,Temizle
+CASH_CONFIRM,Hand over change,Para üstünü ver
+CASH_WRONG_OVER,That's %s too much.,%s fazla.
+CASH_WRONG_UNDER,That's %s short.,%s eksik.
+PRICE_TITLE,Shelf price,Raf fiyatı
+PRICE_UNIT_COST,Unit cost,Birim maliyet
+PRICE_MARKET,Market price,Piyasa fiyatı
+PRICE_CURRENT,Your price,Senin fiyatın
+PRICE_NEW,New price,Yeni fiyat
+PRICE_PRESET_MARKET,Market,Piyasa
+PRICE_MARGIN,Profit per unit %s  (%.0f%% margin),Birim kâr %s  (%%%.0f marj)
+PRICE_DEMAND,Shopper reaction: %s,Müşteri tepkisi: %s
+PRICE_DEMAND_HIGH,happy to buy,seve seve alır
+PRICE_DEMAND_MED,some will hesitate,bazıları tereddüt eder
+PRICE_DEMAND_LOW,most will walk away,çoğu almaz
+PRICE_APPLY,Apply price,Fiyatı uygula
+PC_TITLE,Store management,Mağaza yönetimi
+PC_TAB_ORDER,Supplier,Tedarikçi
+PC_TAB_PRICES,Price list,Fiyat listesi
+PC_TAB_STOCK,Stock,Stok
+PC_TAB_FINANCE,Finance,Finans
+PC_ALL,All,Tümü
+PC_COL_PRODUCT,Product,Ürün
+PC_COL_BOX,Per box,Koli içi
+PC_COL_COST,Box cost,Koli fiyatı
+PC_COL_STOCK,Shelf / Back,Raf / Depo
+PC_COL_MARGIN,Margin,Marj
+PC_ADD,Add,Ekle
+PC_SELLS_FOR,sells for %s,satış fiyatı %s
+PC_CART,Order,Sipariş
+PC_CART_EMPTY,Add boxes from the catalogue.,Katalogdan koli ekle.
+PC_DELIVERY_FEE,Delivery: %s,Teslimat: %s
+PC_TOTAL,Total %s,Toplam %s
+PC_PLACE_ORDER,Place order,Sipariş ver
+PC_DELIVERIES,Incoming deliveries,Gelecek teslimatlar
+PC_NO_DELIVERIES,None,Yok
+PC_DELIVERY_LINE,#%d · %d boxes · ~%s,#%d · %d koli · ~%s
+PC_ON_SHELVES,On shelves,Rafta
+PC_IN_STOREROOM,In storeroom,Depoda
+PC_SOLD_TODAY,Sold today,Bugün satılan
+PC_TODAY,Today,Bugün
+PC_HISTORY,Previous days,Önceki günler
+PC_NO_HISTORY,No completed days yet.,Henüz tamamlanmış gün yok.
+PC_HISTORY_LINE,Day %d   revenue %s   profit %s   customers %d,Gün %d   ciro %s   kâr %s   müşteri %d
+SUM_TITLE,Day %d report,Gün %d raporu
+SUM_REVENUE,Revenue,Ciro
+SUM_COGS,Cost of goods sold,Satılan malın maliyeti
+SUM_BILLS,Rent & utilities,Kira ve faturalar
+SUM_PROFIT,Profit,Kâr
+SUM_ORDERS,Spent on orders,Siparişlere harcanan
+SUM_CUSTOMERS,Customers served,Hizmet verilen müşteri
+SUM_ITEMS,Items sold,Satılan ürün
+SUM_LOST,Missed sales,Kaçırılan satış
+SUM_REPUTATION,Reputation,İtibar
+SUM_BALANCE,Balance,Bakiye
+SUM_BEST,Best seller: %s (%d),En çok satan: %s (%d)
+SUM_NEXT_DAY,Start day %d,%d. günü başlat
+PAUSE_RESUME,Resume,Devam et
+PAUSE_SAVE,Save game,Oyunu kaydet
+PAUSE_SETTINGS,Settings,Ayarlar
+PAUSE_MAIN_MENU,Main menu,Ana menü
+PAUSE_QUIT,Quit to desktop,Masaüstüne çık
+MENU_SUBTITLE,Pet store simulator,Evcil hayvan mağazası simülatörü
+MENU_CONTINUE,Continue,Devam et
+MENU_NEW_GAME,New game,Yeni oyun
+MENU_LOAD_GAME,Load game,Oyun yükle
+MENU_SETTINGS,Settings,Ayarlar
+MENU_CREDITS,Credits,Emeği geçenler
+MENU_QUIT,Quit,Çıkış
+MENU_SAVE_INFO,Day %d · %s · %s,Gün %d · %s · %s
+MENU_SLOT,Slot %d,Kayıt %d
+MENU_SLOT_EMPTY,Empty,Boş
+MENU_LOAD,Load,Yükle
+MENU_DELETE,Delete,Sil
+SET_TITLE,Settings,Ayarlar
+SET_TAB_GENERAL,General,Genel
+SET_TAB_GRAPHICS,Graphics,Grafik
+SET_TAB_AUDIO,Audio,Ses
+SET_TAB_CONTROLS,Controls,Kontroller
+SET_LANGUAGE,Language,Dil
+SET_HEAD_BOB,Head bob,Kafa sallanması
+SET_QUALITY,Quality preset,Kalite ön ayarı
+SET_Q_LOW,Low,Düşük
+SET_Q_MEDIUM,Medium,Orta
+SET_Q_HIGH,High,Yüksek
+SET_Q_ULTRA,Ultra,Ultra
+SET_FULLSCREEN,Fullscreen,Tam ekran
+SET_VSYNC,V-Sync,Dikey senkronizasyon
+SET_RENDER_SCALE,Render scale (FSR 2),Çözünürlük ölçeği (FSR 2)
+SET_FOV,Field of view,Görüş alanı
+SET_MAX_FPS,Frame rate limit,Kare hızı sınırı
+SET_UNLIMITED,Unlimited,Sınırsız
+SET_MASTER,Master volume,Ana ses
+SET_SFX,Effects,Efektler
+SET_AMBIENCE,Ambience,Ortam sesi
+SET_SENSITIVITY,Mouse sensitivity,Fare hassasiyeti
+SET_INVERT_Y,Invert mouse Y,Fare Y eksenini ters çevir
+SET_RESET_KEYS,Reset key bindings,Tuş atamalarını sıfırla
+SET_PRESS_KEY,Press a key…,Bir tuşa bas…
+ACTION_MOVE_FORWARD,Move forward,İleri
+ACTION_MOVE_BACK,Move back,Geri
+ACTION_MOVE_LEFT,Move left,Sola
+ACTION_MOVE_RIGHT,Move right,Sağa
+ACTION_SPRINT,Sprint,Koş
+ACTION_CROUCH,Crouch,Eğil
+ACTION_JUMP,Jump,Zıpla
+ACTION_INTERACT,Interact,Etkileşim
+ACTION_SECONDARY,Secondary interact,İkincil etkileşim
+ACTION_PRIMARY,Place / use,Yerleştir / kullan
+ACTION_ALT,Take back,Geri al
+ACTION_DROP,Put down,Yere bırak
+ACTION_OPEN_BOX,Open / close box,Koliyi aç / kapat
+ACTION_TOGGLE_TASKS,Show / hide tasks,Görevleri göster / gizle
+ACTION_QUICKSAVE,Quick save,Hızlı kayıt
+UI_CLOSE,Close,Kapat
+UI_CANCEL,Cancel,İptal
+UI_DONE,Done,Tamam

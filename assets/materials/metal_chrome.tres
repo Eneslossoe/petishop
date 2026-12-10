@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "metal_chrome"
+albedo_color = Color(0.9, 0.9, 0.92, 1.0)
+metallic = 1.0
+roughness = 0.08

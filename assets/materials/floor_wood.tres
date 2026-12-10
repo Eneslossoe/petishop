@@ -1,0 +1,19 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/oak_wood_planks/oak_wood_planks_diff_2k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/oak_wood_planks/oak_wood_planks_nor_gl_2k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/oak_wood_planks/oak_wood_planks_arm_2k.jpg" id="3"]
+
+[resource]
+resource_name = "floor_wood"
+albedo_color = Color(0.92, 0.86, 0.8, 1.0)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+roughness = 0.85
+clearcoat_enabled = true
+clearcoat = 0.25
+clearcoat_roughness = 0.35
+uv1_scale = Vector3(0.83333, 0.83333, 0.83333)
+texture_filter = 5

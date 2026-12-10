@@ -1,0 +1,18 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/generated/pegboard/pegboard_diff.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/pegboard/pegboard_nor_gl.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/generated/pegboard/pegboard_arm.png" id="3"]
+
+[resource]
+resource_name = "pegboard"
+transparency = 2
+alpha_scissor_threshold = 0.5
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 1.0)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+uv1_scale = Vector3(2.0, 2.0, 2.0)
+texture_filter = 5
