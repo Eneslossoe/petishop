@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkxxq4cu4c3dh"
-path="res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-8320b6402a1092774e2bafadd5f55f65.ctex"
+path.s3tc="res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-8320b6402a1092774e2bafadd5f55f65.s3tc.ctex"
+path.etc2="res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-8320b6402a1092774e2bafadd5f55f65.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fab9e70890bf5a6ca62ef2c0263dc015"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/metal_trash_can_metal_trash_can_diff_1k.jpg"
-dest_files=["res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-8320b6402a1092774e2bafadd5f55f65.ctex"]
+dest_files=["res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-8320b6402a1092774e2bafadd5f55f65.s3tc.ctex", "res://.godot/imported/metal_trash_can_metal_trash_can_diff_1k.jpg-8320b6402a1092774e2bafadd5f55f65.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

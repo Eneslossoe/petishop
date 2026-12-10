@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dx0oqx63xgu1t"
-path="res://.godot/imported/modular_metal_gutter_modular_metal_gutter_arm_1k.jpg-40572b3c80bf867f8c0c5f3b652ad676.ctex"
+path.s3tc="res://.godot/imported/modular_metal_gutter_modular_metal_gutter_arm_1k.jpg-40572b3c80bf867f8c0c5f3b652ad676.s3tc.ctex"
+path.etc2="res://.godot/imported/modular_metal_gutter_modular_metal_gutter_arm_1k.jpg-40572b3c80bf867f8c0c5f3b652ad676.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9d7518669d0236e6f58b0e098062aed9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/modular_metal_gutter_modular_metal_gutter_arm_1k.jpg"
-dest_files=["res://.godot/imported/modular_metal_gutter_modular_metal_gutter_arm_1k.jpg-40572b3c80bf867f8c0c5f3b652ad676.ctex"]
+dest_files=["res://.godot/imported/modular_metal_gutter_modular_metal_gutter_arm_1k.jpg-40572b3c80bf867f8c0c5f3b652ad676.s3tc.ctex", "res://.godot/imported/modular_metal_gutter_modular_metal_gutter_arm_1k.jpg-40572b3c80bf867f8c0c5f3b652ad676.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1

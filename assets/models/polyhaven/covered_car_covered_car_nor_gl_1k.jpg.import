@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv7uicd0efbon"
-path="res://.godot/imported/covered_car_covered_car_nor_gl_1k.jpg-74111ec52ea1b9470153a6bc51984e18.ctex"
+path.s3tc="res://.godot/imported/covered_car_covered_car_nor_gl_1k.jpg-74111ec52ea1b9470153a6bc51984e18.s3tc.ctex"
+path.etc2="res://.godot/imported/covered_car_covered_car_nor_gl_1k.jpg-74111ec52ea1b9470153a6bc51984e18.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ad8c99c2c69bba1da3d5b89b899230a5"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/covered_car_covered_car_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/covered_car_covered_car_nor_gl_1k.jpg-74111ec52ea1b9470153a6bc51984e18.ctex"]
+dest_files=["res://.godot/imported/covered_car_covered_car_nor_gl_1k.jpg-74111ec52ea1b9470153a6bc51984e18.s3tc.ctex", "res://.godot/imported/covered_car_covered_car_nor_gl_1k.jpg-74111ec52ea1b9470153a6bc51984e18.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

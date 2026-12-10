@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clf13rl072m3r"
-path="res://.godot/imported/trashbag_trashbag_diff_1k.jpg-181de364da87176117272722af7464a4.ctex"
+path.s3tc="res://.godot/imported/trashbag_trashbag_diff_1k.jpg-181de364da87176117272722af7464a4.s3tc.ctex"
+path.etc2="res://.godot/imported/trashbag_trashbag_diff_1k.jpg-181de364da87176117272722af7464a4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e7aa4288667911c68a5d769b7c93f6ab"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/trashbag_trashbag_diff_1k.jpg"
-dest_files=["res://.godot/imported/trashbag_trashbag_diff_1k.jpg-181de364da87176117272722af7464a4.ctex"]
+dest_files=["res://.godot/imported/trashbag_trashbag_diff_1k.jpg-181de364da87176117272722af7464a4.s3tc.ctex", "res://.godot/imported/trashbag_trashbag_diff_1k.jpg-181de364da87176117272722af7464a4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

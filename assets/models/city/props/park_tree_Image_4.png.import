@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://burjqyrks5tyn"
-path="res://.godot/imported/park_tree_Image_4.png-9e3dffaa47915510b66574097accb0cf.ctex"
+path.s3tc="res://.godot/imported/park_tree_Image_4.png-9e3dffaa47915510b66574097accb0cf.s3tc.ctex"
+path.etc2="res://.godot/imported/park_tree_Image_4.png-9e3dffaa47915510b66574097accb0cf.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1afd593d2dfc23e0af1b1a7fc6deb8a9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/city/props/park_tree_Image_4.png"
-dest_files=["res://.godot/imported/park_tree_Image_4.png-9e3dffaa47915510b66574097accb0cf.ctex"]
+dest_files=["res://.godot/imported/park_tree_Image_4.png-9e3dffaa47915510b66574097accb0cf.s3tc.ctex", "res://.godot/imported/park_tree_Image_4.png-9e3dffaa47915510b66574097accb0cf.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

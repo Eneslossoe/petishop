@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3602a0u85psw"
-path="res://.godot/imported/painted_turtle_Image_0.webp-3c5715086960550dd71a286dc3910d81.ctex"
+path.s3tc="res://.godot/imported/painted_turtle_Image_0.webp-3c5715086960550dd71a286dc3910d81.s3tc.ctex"
+path.etc2="res://.godot/imported/painted_turtle_Image_0.webp-3c5715086960550dd71a286dc3910d81.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3fd820aa3fed8724e417c5029e5e33ba"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/painted_turtle_Image_0.webp"
-dest_files=["res://.godot/imported/painted_turtle_Image_0.webp-3c5715086960550dd71a286dc3910d81.ctex"]
+dest_files=["res://.godot/imported/painted_turtle_Image_0.webp-3c5715086960550dd71a286dc3910d81.s3tc.ctex", "res://.godot/imported/painted_turtle_Image_0.webp-3c5715086960550dd71a286dc3910d81.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7n712w1wkdiv"
-path="res://.godot/imported/tokay_gecko_Image_0.webp-c46d3f430266b64f118f5146901e690d.ctex"
+path.s3tc="res://.godot/imported/tokay_gecko_Image_0.webp-c46d3f430266b64f118f5146901e690d.s3tc.ctex"
+path.etc2="res://.godot/imported/tokay_gecko_Image_0.webp-c46d3f430266b64f118f5146901e690d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "26a04ef5af2ed35b22048364bca4ebe2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/tokay_gecko_Image_0.webp"
-dest_files=["res://.godot/imported/tokay_gecko_Image_0.webp-c46d3f430266b64f118f5146901e690d.ctex"]
+dest_files=["res://.godot/imported/tokay_gecko_Image_0.webp-c46d3f430266b64f118f5146901e690d.s3tc.ctex", "res://.godot/imported/tokay_gecko_Image_0.webp-c46d3f430266b64f118f5146901e690d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

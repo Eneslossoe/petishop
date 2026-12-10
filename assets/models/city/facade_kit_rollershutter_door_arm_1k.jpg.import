@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://q3apprpfbpqb"
-path="res://.godot/imported/facade_kit_rollershutter_door_arm_1k.jpg-92dc93a5a3290d9ff69f88a4105cace4.ctex"
+path.s3tc="res://.godot/imported/facade_kit_rollershutter_door_arm_1k.jpg-92dc93a5a3290d9ff69f88a4105cace4.s3tc.ctex"
+path.etc2="res://.godot/imported/facade_kit_rollershutter_door_arm_1k.jpg-92dc93a5a3290d9ff69f88a4105cace4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "32a59f232b2fbdaaf85d155f0a9bf247"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/city/facade_kit_rollershutter_door_arm_1k.jpg"
-dest_files=["res://.godot/imported/facade_kit_rollershutter_door_arm_1k.jpg-92dc93a5a3290d9ff69f88a4105cace4.ctex"]
+dest_files=["res://.godot/imported/facade_kit_rollershutter_door_arm_1k.jpg-92dc93a5a3290d9ff69f88a4105cace4.s3tc.ctex", "res://.godot/imported/facade_kit_rollershutter_door_arm_1k.jpg-92dc93a5a3290d9ff69f88a4105cace4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

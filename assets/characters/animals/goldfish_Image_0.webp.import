@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfq0vbadd36sw"
-path="res://.godot/imported/goldfish_Image_0.webp-2545ca48cb665559bd349d173180bd91.ctex"
+path.s3tc="res://.godot/imported/goldfish_Image_0.webp-2545ca48cb665559bd349d173180bd91.s3tc.ctex"
+path.etc2="res://.godot/imported/goldfish_Image_0.webp-2545ca48cb665559bd349d173180bd91.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "42d03731bb96c341b3200bad5a70887b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/goldfish_Image_0.webp"
-dest_files=["res://.godot/imported/goldfish_Image_0.webp-2545ca48cb665559bd349d173180bd91.ctex"]
+dest_files=["res://.godot/imported/goldfish_Image_0.webp-2545ca48cb665559bd349d173180bd91.s3tc.ctex", "res://.godot/imported/goldfish_Image_0.webp-2545ca48cb665559bd349d173180bd91.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

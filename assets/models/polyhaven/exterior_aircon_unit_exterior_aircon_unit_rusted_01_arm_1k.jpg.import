@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brvbf43by5ji"
-path="res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_rusted_01_arm_1k.jpg-ba9340659b0201f5f4310f369db3520f.ctex"
+path.s3tc="res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_rusted_01_arm_1k.jpg-ba9340659b0201f5f4310f369db3520f.s3tc.ctex"
+path.etc2="res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_rusted_01_arm_1k.jpg-ba9340659b0201f5f4310f369db3520f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7a2ab60513f922dea3ddc4531710121a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/exterior_aircon_unit_exterior_aircon_unit_rusted_01_arm_1k.jpg"
-dest_files=["res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_rusted_01_arm_1k.jpg-ba9340659b0201f5f4310f369db3520f.ctex"]
+dest_files=["res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_rusted_01_arm_1k.jpg-ba9340659b0201f5f4310f369db3520f.s3tc.ctex", "res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_rusted_01_arm_1k.jpg-ba9340659b0201f5f4310f369db3520f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dg8gx8rcojkj2"
-path="res://.godot/imported/betta_Image_1.webp-d80f63a3d3f9374e0e6ab805cdf9359e.ctex"
+path.s3tc="res://.godot/imported/betta_Image_1.webp-d80f63a3d3f9374e0e6ab805cdf9359e.s3tc.ctex"
+path.etc2="res://.godot/imported/betta_Image_1.webp-d80f63a3d3f9374e0e6ab805cdf9359e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e12add8cd5decf91ab0a66414208116e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/betta_Image_1.webp"
-dest_files=["res://.godot/imported/betta_Image_1.webp-d80f63a3d3f9374e0e6ab805cdf9359e.ctex"]
+dest_files=["res://.godot/imported/betta_Image_1.webp-d80f63a3d3f9374e0e6ab805cdf9359e.s3tc.ctex", "res://.godot/imported/betta_Image_1.webp-d80f63a3d3f9374e0e6ab805cdf9359e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

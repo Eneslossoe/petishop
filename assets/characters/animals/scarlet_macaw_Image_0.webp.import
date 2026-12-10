@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bk5y0hvj134ra"
-path="res://.godot/imported/scarlet_macaw_Image_0.webp-defa83c58e993bdd1d7230d450167e7b.ctex"
+path.s3tc="res://.godot/imported/scarlet_macaw_Image_0.webp-defa83c58e993bdd1d7230d450167e7b.s3tc.ctex"
+path.etc2="res://.godot/imported/scarlet_macaw_Image_0.webp-defa83c58e993bdd1d7230d450167e7b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6541d779eef222bb3df2a5ea1cf22b59"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/scarlet_macaw_Image_0.webp"
-dest_files=["res://.godot/imported/scarlet_macaw_Image_0.webp-defa83c58e993bdd1d7230d450167e7b.ctex"]
+dest_files=["res://.godot/imported/scarlet_macaw_Image_0.webp-defa83c58e993bdd1d7230d450167e7b.s3tc.ctex", "res://.godot/imported/scarlet_macaw_Image_0.webp-defa83c58e993bdd1d7230d450167e7b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

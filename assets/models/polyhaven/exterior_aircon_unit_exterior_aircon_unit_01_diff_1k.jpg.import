@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cl0eh3gggsuod"
-path="res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_01_diff_1k.jpg-284303d060679aeefeebb3ee7e79f583.ctex"
+path.s3tc="res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_01_diff_1k.jpg-284303d060679aeefeebb3ee7e79f583.s3tc.ctex"
+path.etc2="res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_01_diff_1k.jpg-284303d060679aeefeebb3ee7e79f583.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1a1e51209e1ce5525a75911758c40a07"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/exterior_aircon_unit_exterior_aircon_unit_01_diff_1k.jpg"
-dest_files=["res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_01_diff_1k.jpg-284303d060679aeefeebb3ee7e79f583.ctex"]
+dest_files=["res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_01_diff_1k.jpg-284303d060679aeefeebb3ee7e79f583.s3tc.ctex", "res://.godot/imported/exterior_aircon_unit_exterior_aircon_unit_01_diff_1k.jpg-284303d060679aeefeebb3ee7e79f583.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

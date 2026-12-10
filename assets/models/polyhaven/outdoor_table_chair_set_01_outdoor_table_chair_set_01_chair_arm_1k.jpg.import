@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2yohcte8xixi"
-path="res://.godot/imported/outdoor_table_chair_set_01_outdoor_table_chair_set_01_chair_arm_1k.jpg-8e89bbf279ba011f06fc02c36a720e2b.ctex"
+path.s3tc="res://.godot/imported/outdoor_table_chair_set_01_outdoor_table_chair_set_01_chair_arm_1k.jpg-8e89bbf279ba011f06fc02c36a720e2b.s3tc.ctex"
+path.etc2="res://.godot/imported/outdoor_table_chair_set_01_outdoor_table_chair_set_01_chair_arm_1k.jpg-8e89bbf279ba011f06fc02c36a720e2b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5a0bdb0cdf9ca59c4f06da0dfa4f7e10"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/outdoor_table_chair_set_01_outdoor_table_chair_set_01_chair_arm_1k.jpg"
-dest_files=["res://.godot/imported/outdoor_table_chair_set_01_outdoor_table_chair_set_01_chair_arm_1k.jpg-8e89bbf279ba011f06fc02c36a720e2b.ctex"]
+dest_files=["res://.godot/imported/outdoor_table_chair_set_01_outdoor_table_chair_set_01_chair_arm_1k.jpg-8e89bbf279ba011f06fc02c36a720e2b.s3tc.ctex", "res://.godot/imported/outdoor_table_chair_set_01_outdoor_table_chair_set_01_chair_arm_1k.jpg-8e89bbf279ba011f06fc02c36a720e2b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1

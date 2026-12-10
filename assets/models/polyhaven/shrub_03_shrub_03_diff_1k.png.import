@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq4u4cnrn2bt3"
-path="res://.godot/imported/shrub_03_shrub_03_diff_1k.png-daa095c1e0ca4ab9c22e6a0b49c61281.ctex"
+path.s3tc="res://.godot/imported/shrub_03_shrub_03_diff_1k.png-daa095c1e0ca4ab9c22e6a0b49c61281.s3tc.ctex"
+path.etc2="res://.godot/imported/shrub_03_shrub_03_diff_1k.png-daa095c1e0ca4ab9c22e6a0b49c61281.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f7795e90693f0471b5b12e2449d41e98"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/shrub_03_shrub_03_diff_1k.png"
-dest_files=["res://.godot/imported/shrub_03_shrub_03_diff_1k.png-daa095c1e0ca4ab9c22e6a0b49c61281.ctex"]
+dest_files=["res://.godot/imported/shrub_03_shrub_03_diff_1k.png-daa095c1e0ca4ab9c22e6a0b49c61281.s3tc.ctex", "res://.godot/imported/shrub_03_shrub_03_diff_1k.png-daa095c1e0ca4ab9c22e6a0b49c61281.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

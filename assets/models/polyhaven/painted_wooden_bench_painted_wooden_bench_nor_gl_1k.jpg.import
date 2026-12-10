@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dchahmr1oi8ja"
-path="res://.godot/imported/painted_wooden_bench_painted_wooden_bench_nor_gl_1k.jpg-03b34a9dd126602f16075c7529a179e5.ctex"
+path.s3tc="res://.godot/imported/painted_wooden_bench_painted_wooden_bench_nor_gl_1k.jpg-03b34a9dd126602f16075c7529a179e5.s3tc.ctex"
+path.etc2="res://.godot/imported/painted_wooden_bench_painted_wooden_bench_nor_gl_1k.jpg-03b34a9dd126602f16075c7529a179e5.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "987ce8b555ed7405148219e0c3d42f8e"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/painted_wooden_bench_painted_wooden_bench_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/painted_wooden_bench_painted_wooden_bench_nor_gl_1k.jpg-03b34a9dd126602f16075c7529a179e5.ctex"]
+dest_files=["res://.godot/imported/painted_wooden_bench_painted_wooden_bench_nor_gl_1k.jpg-03b34a9dd126602f16075c7529a179e5.s3tc.ctex", "res://.godot/imported/painted_wooden_bench_painted_wooden_bench_nor_gl_1k.jpg-03b34a9dd126602f16075c7529a179e5.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

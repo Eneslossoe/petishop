@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgis0sfmvxeke"
-path="res://.godot/imported/granite_tile_arm_1k.jpg-156224321fc83dc95fd0c678da9c2cab.ctex"
+path.s3tc="res://.godot/imported/granite_tile_arm_1k.jpg-156224321fc83dc95fd0c678da9c2cab.s3tc.ctex"
+path.etc2="res://.godot/imported/granite_tile_arm_1k.jpg-156224321fc83dc95fd0c678da9c2cab.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/granite_tile/granite_tile_arm_1k.jpg"
-dest_files=["res://.godot/imported/granite_tile_arm_1k.jpg-156224321fc83dc95fd0c678da9c2cab.ctex"]
+dest_files=["res://.godot/imported/granite_tile_arm_1k.jpg-156224321fc83dc95fd0c678da9c2cab.s3tc.ctex", "res://.godot/imported/granite_tile_arm_1k.jpg-156224321fc83dc95fd0c678da9c2cab.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

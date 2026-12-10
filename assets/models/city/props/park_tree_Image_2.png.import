@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqnvfocvwc4xj"
-path="res://.godot/imported/park_tree_Image_2.png-7efd770a5df964b299bbee2f9c6bba32.ctex"
+path.s3tc="res://.godot/imported/park_tree_Image_2.png-7efd770a5df964b299bbee2f9c6bba32.s3tc.ctex"
+path.etc2="res://.godot/imported/park_tree_Image_2.png-7efd770a5df964b299bbee2f9c6bba32.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "353a465202e78a0f00f6d81726c8d98b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/city/props/park_tree_Image_2.png"
-dest_files=["res://.godot/imported/park_tree_Image_2.png-7efd770a5df964b299bbee2f9c6bba32.ctex"]
+dest_files=["res://.godot/imported/park_tree_Image_2.png-7efd770a5df964b299bbee2f9c6bba32.s3tc.ctex", "res://.godot/imported/park_tree_Image_2.png-7efd770a5df964b299bbee2f9c6bba32.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

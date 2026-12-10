@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckpmmwr7jnysf"
-path="res://.godot/imported/modular_street_seating_modular_street_seating_timber_diff_1k.jpg-d181fb469e22ec5def07d3d08ffb34ef.ctex"
+path.s3tc="res://.godot/imported/modular_street_seating_modular_street_seating_timber_diff_1k.jpg-d181fb469e22ec5def07d3d08ffb34ef.s3tc.ctex"
+path.etc2="res://.godot/imported/modular_street_seating_modular_street_seating_timber_diff_1k.jpg-d181fb469e22ec5def07d3d08ffb34ef.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fdce4fc1f692a8e147688b6f64b94e4a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/modular_street_seating_modular_street_seating_timber_diff_1k.jpg"
-dest_files=["res://.godot/imported/modular_street_seating_modular_street_seating_timber_diff_1k.jpg-d181fb469e22ec5def07d3d08ffb34ef.ctex"]
+dest_files=["res://.godot/imported/modular_street_seating_modular_street_seating_timber_diff_1k.jpg-d181fb469e22ec5def07d3d08ffb34ef.s3tc.ctex", "res://.godot/imported/modular_street_seating_modular_street_seating_timber_diff_1k.jpg-d181fb469e22ec5def07d3d08ffb34ef.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

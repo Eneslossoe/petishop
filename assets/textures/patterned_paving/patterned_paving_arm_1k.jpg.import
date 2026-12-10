@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbx4sb6hveob1"
-path="res://.godot/imported/patterned_paving_arm_1k.jpg-4c34fc915da201d943c260868e6b69ee.ctex"
+path.s3tc="res://.godot/imported/patterned_paving_arm_1k.jpg-4c34fc915da201d943c260868e6b69ee.s3tc.ctex"
+path.etc2="res://.godot/imported/patterned_paving_arm_1k.jpg-4c34fc915da201d943c260868e6b69ee.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/patterned_paving/patterned_paving_arm_1k.jpg"
-dest_files=["res://.godot/imported/patterned_paving_arm_1k.jpg-4c34fc915da201d943c260868e6b69ee.ctex"]
+dest_files=["res://.godot/imported/patterned_paving_arm_1k.jpg-4c34fc915da201d943c260868e6b69ee.s3tc.ctex", "res://.godot/imported/patterned_paving_arm_1k.jpg-4c34fc915da201d943c260868e6b69ee.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

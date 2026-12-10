@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6dwnjab1icwf"
-path="res://.godot/imported/tarantula_Image_0.webp-a790ca78f1952d5e762fa146e2fb25e3.ctex"
+path.s3tc="res://.godot/imported/tarantula_Image_0.webp-a790ca78f1952d5e762fa146e2fb25e3.s3tc.ctex"
+path.etc2="res://.godot/imported/tarantula_Image_0.webp-a790ca78f1952d5e762fa146e2fb25e3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7fee5c39c4abcb6539f89a914d0f9e26"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/tarantula_Image_0.webp"
-dest_files=["res://.godot/imported/tarantula_Image_0.webp-a790ca78f1952d5e762fa146e2fb25e3.ctex"]
+dest_files=["res://.godot/imported/tarantula_Image_0.webp-a790ca78f1952d5e762fa146e2fb25e3.s3tc.ctex", "res://.godot/imported/tarantula_Image_0.webp-a790ca78f1952d5e762fa146e2fb25e3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

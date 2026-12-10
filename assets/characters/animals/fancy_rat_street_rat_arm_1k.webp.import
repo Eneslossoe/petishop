@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1drfvrtdgsep"
-path="res://.godot/imported/fancy_rat_street_rat_arm_1k.webp-0df009f957d332ffdd446772bcfde386.ctex"
+path.s3tc="res://.godot/imported/fancy_rat_street_rat_arm_1k.webp-0df009f957d332ffdd446772bcfde386.s3tc.ctex"
+path.etc2="res://.godot/imported/fancy_rat_street_rat_arm_1k.webp-0df009f957d332ffdd446772bcfde386.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ee68c15a65d34ee34d75ef63a2563b17"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/fancy_rat_street_rat_arm_1k.webp"
-dest_files=["res://.godot/imported/fancy_rat_street_rat_arm_1k.webp-0df009f957d332ffdd446772bcfde386.ctex"]
+dest_files=["res://.godot/imported/fancy_rat_street_rat_arm_1k.webp-0df009f957d332ffdd446772bcfde386.s3tc.ctex", "res://.godot/imported/fancy_rat_street_rat_arm_1k.webp-0df009f957d332ffdd446772bcfde386.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

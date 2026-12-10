@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgbvsfacbfkf7"
-path="res://.godot/imported/modular_metal_gutter_modular_metal_gutter_diff_1k.jpg-119834251498494b89484533458c5f0e.ctex"
+path.s3tc="res://.godot/imported/modular_metal_gutter_modular_metal_gutter_diff_1k.jpg-119834251498494b89484533458c5f0e.s3tc.ctex"
+path.etc2="res://.godot/imported/modular_metal_gutter_modular_metal_gutter_diff_1k.jpg-119834251498494b89484533458c5f0e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b9adde9fcfce121344dca45dc4c43b01"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/modular_metal_gutter_modular_metal_gutter_diff_1k.jpg"
-dest_files=["res://.godot/imported/modular_metal_gutter_modular_metal_gutter_diff_1k.jpg-119834251498494b89484533458c5f0e.ctex"]
+dest_files=["res://.godot/imported/modular_metal_gutter_modular_metal_gutter_diff_1k.jpg-119834251498494b89484533458c5f0e.s3tc.ctex", "res://.godot/imported/modular_metal_gutter_modular_metal_gutter_diff_1k.jpg-119834251498494b89484533458c5f0e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

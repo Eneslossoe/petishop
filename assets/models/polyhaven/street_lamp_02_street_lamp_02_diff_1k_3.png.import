@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pekw76r0upsh"
-path="res://.godot/imported/street_lamp_02_street_lamp_02_diff_1k_3.png-01ee11ea2648e5052b96aaf7a20343bc.ctex"
+path.s3tc="res://.godot/imported/street_lamp_02_street_lamp_02_diff_1k_3.png-01ee11ea2648e5052b96aaf7a20343bc.s3tc.ctex"
+path.etc2="res://.godot/imported/street_lamp_02_street_lamp_02_diff_1k_3.png-01ee11ea2648e5052b96aaf7a20343bc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a59eca165e13829c590758f7785de3f3"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/street_lamp_02_street_lamp_02_diff_1k_3.png"
-dest_files=["res://.godot/imported/street_lamp_02_street_lamp_02_diff_1k_3.png-01ee11ea2648e5052b96aaf7a20343bc.ctex"]
+dest_files=["res://.godot/imported/street_lamp_02_street_lamp_02_diff_1k_3.png-01ee11ea2648e5052b96aaf7a20343bc.s3tc.ctex", "res://.godot/imported/street_lamp_02_street_lamp_02_diff_1k_3.png-01ee11ea2648e5052b96aaf7a20343bc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

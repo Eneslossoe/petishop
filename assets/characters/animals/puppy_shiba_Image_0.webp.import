@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccjspctwhljw4"
-path="res://.godot/imported/puppy_shiba_Image_0.webp-d5d64511e0a978909c9fab30106944d0.ctex"
+path.s3tc="res://.godot/imported/puppy_shiba_Image_0.webp-d5d64511e0a978909c9fab30106944d0.s3tc.ctex"
+path.etc2="res://.godot/imported/puppy_shiba_Image_0.webp-d5d64511e0a978909c9fab30106944d0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3feacdd92e477f8c297d5e65a3bdc309"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/puppy_shiba_Image_0.webp"
-dest_files=["res://.godot/imported/puppy_shiba_Image_0.webp-d5d64511e0a978909c9fab30106944d0.ctex"]
+dest_files=["res://.godot/imported/puppy_shiba_Image_0.webp-d5d64511e0a978909c9fab30106944d0.s3tc.ctex", "res://.godot/imported/puppy_shiba_Image_0.webp-d5d64511e0a978909c9fab30106944d0.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

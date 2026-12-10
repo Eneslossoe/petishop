@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3xtkyu2164lc"
-path="res://.godot/imported/rollershutter_door_rollershutter_door_arm_1k.jpg-0c5c0327aeb173db7ca681637fe9f167.ctex"
+path.s3tc="res://.godot/imported/rollershutter_door_rollershutter_door_arm_1k.jpg-0c5c0327aeb173db7ca681637fe9f167.s3tc.ctex"
+path.etc2="res://.godot/imported/rollershutter_door_rollershutter_door_arm_1k.jpg-0c5c0327aeb173db7ca681637fe9f167.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "32a59f232b2fbdaaf85d155f0a9bf247"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/rollershutter_door_rollershutter_door_arm_1k.jpg"
-dest_files=["res://.godot/imported/rollershutter_door_rollershutter_door_arm_1k.jpg-0c5c0327aeb173db7ca681637fe9f167.ctex"]
+dest_files=["res://.godot/imported/rollershutter_door_rollershutter_door_arm_1k.jpg-0c5c0327aeb173db7ca681637fe9f167.s3tc.ctex", "res://.godot/imported/rollershutter_door_rollershutter_door_arm_1k.jpg-0c5c0327aeb173db7ca681637fe9f167.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1

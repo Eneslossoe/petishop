@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wp613uwqwjso"
-path="res://.godot/imported/suv_parked_Image_1.png-41c8b0d013daf91047d1db38c81cd26a.ctex"
+path.s3tc="res://.godot/imported/suv_parked_Image_1.png-41c8b0d013daf91047d1db38c81cd26a.s3tc.ctex"
+path.etc2="res://.godot/imported/suv_parked_Image_1.png-41c8b0d013daf91047d1db38c81cd26a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c33353f94590fef11dad90d4de97004f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/city/props/suv_parked_Image_1.png"
-dest_files=["res://.godot/imported/suv_parked_Image_1.png-41c8b0d013daf91047d1db38c81cd26a.ctex"]
+dest_files=["res://.godot/imported/suv_parked_Image_1.png-41c8b0d013daf91047d1db38c81cd26a.s3tc.ctex", "res://.godot/imported/suv_parked_Image_1.png-41c8b0d013daf91047d1db38c81cd26a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

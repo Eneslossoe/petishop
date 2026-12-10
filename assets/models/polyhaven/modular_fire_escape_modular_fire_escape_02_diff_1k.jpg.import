@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6ndb5sd0sujf"
-path="res://.godot/imported/modular_fire_escape_modular_fire_escape_02_diff_1k.jpg-af275f2914b36c16c238ac533957c323.ctex"
+path.s3tc="res://.godot/imported/modular_fire_escape_modular_fire_escape_02_diff_1k.jpg-af275f2914b36c16c238ac533957c323.s3tc.ctex"
+path.etc2="res://.godot/imported/modular_fire_escape_modular_fire_escape_02_diff_1k.jpg-af275f2914b36c16c238ac533957c323.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0a265ca62eb0646fc98ad424e5308642"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/modular_fire_escape_modular_fire_escape_02_diff_1k.jpg"
-dest_files=["res://.godot/imported/modular_fire_escape_modular_fire_escape_02_diff_1k.jpg-af275f2914b36c16c238ac533957c323.ctex"]
+dest_files=["res://.godot/imported/modular_fire_escape_modular_fire_escape_02_diff_1k.jpg-af275f2914b36c16c238ac533957c323.s3tc.ctex", "res://.godot/imported/modular_fire_escape_modular_fire_escape_02_diff_1k.jpg-af275f2914b36c16c238ac533957c323.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

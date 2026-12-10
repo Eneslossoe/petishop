@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ih02etrwkndp"
-path="res://.godot/imported/chameleon_Image_3.webp-b073e39e91a3bc958a2a798444caf73a.ctex"
+path.s3tc="res://.godot/imported/chameleon_Image_3.webp-b073e39e91a3bc958a2a798444caf73a.s3tc.ctex"
+path.etc2="res://.godot/imported/chameleon_Image_3.webp-b073e39e91a3bc958a2a798444caf73a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "18cb3b3b24d03fcc01c2dc14c9b02ef7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/chameleon_Image_3.webp"
-dest_files=["res://.godot/imported/chameleon_Image_3.webp-b073e39e91a3bc958a2a798444caf73a.ctex"]
+dest_files=["res://.godot/imported/chameleon_Image_3.webp-b073e39e91a3bc958a2a798444caf73a.s3tc.ctex", "res://.godot/imported/chameleon_Image_3.webp-b073e39e91a3bc958a2a798444caf73a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

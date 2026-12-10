@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cquavgae6mwu5"
-path="res://.godot/imported/modular_street_seating_modular_street_seating_supports_arm_1k.jpg-4f2631e5e39ebd57e55210784bc6d613.ctex"
+path.s3tc="res://.godot/imported/modular_street_seating_modular_street_seating_supports_arm_1k.jpg-4f2631e5e39ebd57e55210784bc6d613.s3tc.ctex"
+path.etc2="res://.godot/imported/modular_street_seating_modular_street_seating_supports_arm_1k.jpg-4f2631e5e39ebd57e55210784bc6d613.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ff8121d95a3cdbd29f660aa81e573af4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/modular_street_seating_modular_street_seating_supports_arm_1k.jpg"
-dest_files=["res://.godot/imported/modular_street_seating_modular_street_seating_supports_arm_1k.jpg-4f2631e5e39ebd57e55210784bc6d613.ctex"]
+dest_files=["res://.godot/imported/modular_street_seating_modular_street_seating_supports_arm_1k.jpg-4f2631e5e39ebd57e55210784bc6d613.s3tc.ctex", "res://.godot/imported/modular_street_seating_modular_street_seating_supports_arm_1k.jpg-4f2631e5e39ebd57e55210784bc6d613.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -39,5 +41,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1

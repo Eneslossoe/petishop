@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbyhssbe0ap5e"
-path="res://.godot/imported/guinea_pig_Image_2.webp-cb603add369a99836a374fd82bc20c4e.ctex"
+path.s3tc="res://.godot/imported/guinea_pig_Image_2.webp-cb603add369a99836a374fd82bc20c4e.s3tc.ctex"
+path.etc2="res://.godot/imported/guinea_pig_Image_2.webp-cb603add369a99836a374fd82bc20c4e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b207633bab3a042069f0b8ddde7a212a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/guinea_pig_Image_2.webp"
-dest_files=["res://.godot/imported/guinea_pig_Image_2.webp-cb603add369a99836a374fd82bc20c4e.ctex"]
+dest_files=["res://.godot/imported/guinea_pig_Image_2.webp-cb603add369a99836a374fd82bc20c4e.s3tc.ctex", "res://.godot/imported/guinea_pig_Image_2.webp-cb603add369a99836a374fd82bc20c4e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

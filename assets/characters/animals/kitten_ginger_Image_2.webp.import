@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccic4ty18qwn3"
-path="res://.godot/imported/kitten_ginger_Image_2.webp-80dfee7bef0a835b55155b944a6fbaeb.ctex"
+path.s3tc="res://.godot/imported/kitten_ginger_Image_2.webp-80dfee7bef0a835b55155b944a6fbaeb.s3tc.ctex"
+path.etc2="res://.godot/imported/kitten_ginger_Image_2.webp-80dfee7bef0a835b55155b944a6fbaeb.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f777240d822bc41fb6918faf55cae03c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/kitten_ginger_Image_2.webp"
-dest_files=["res://.godot/imported/kitten_ginger_Image_2.webp-80dfee7bef0a835b55155b944a6fbaeb.ctex"]
+dest_files=["res://.godot/imported/kitten_ginger_Image_2.webp-80dfee7bef0a835b55155b944a6fbaeb.s3tc.ctex", "res://.godot/imported/kitten_ginger_Image_2.webp-80dfee7bef0a835b55155b944a6fbaeb.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

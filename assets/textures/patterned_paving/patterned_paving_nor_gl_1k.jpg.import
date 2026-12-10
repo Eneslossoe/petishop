@@ -3,25 +3,27 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3r7to00ljrvv"
-path="res://.godot/imported/patterned_paving_nor_gl_1k.jpg-171cdf22a11a6ce5b7f4fa69118bbf7b.ctex"
+path.s3tc="res://.godot/imported/patterned_paving_nor_gl_1k.jpg-171cdf22a11a6ce5b7f4fa69118bbf7b.s3tc.ctex"
+path.etc2="res://.godot/imported/patterned_paving_nor_gl_1k.jpg-171cdf22a11a6ce5b7f4fa69118bbf7b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/patterned_paving/patterned_paving_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/patterned_paving_nor_gl_1k.jpg-171cdf22a11a6ce5b7f4fa69118bbf7b.ctex"]
+dest_files=["res://.godot/imported/patterned_paving_nor_gl_1k.jpg-171cdf22a11a6ce5b7f4fa69118bbf7b.s3tc.ctex", "res://.godot/imported/patterned_paving_nor_gl_1k.jpg-171cdf22a11a6ce5b7f4fa69118bbf7b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1

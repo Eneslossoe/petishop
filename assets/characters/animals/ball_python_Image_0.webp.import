@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmnaudpxn3stl"
-path="res://.godot/imported/ball_python_Image_0.webp-6cda9754aeae1dbd5105384eb15a758e.ctex"
+path.s3tc="res://.godot/imported/ball_python_Image_0.webp-6cda9754aeae1dbd5105384eb15a758e.s3tc.ctex"
+path.etc2="res://.godot/imported/ball_python_Image_0.webp-6cda9754aeae1dbd5105384eb15a758e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6100150a6f52ac1422d8fbee8808475d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/ball_python_Image_0.webp"
-dest_files=["res://.godot/imported/ball_python_Image_0.webp-6cda9754aeae1dbd5105384eb15a758e.ctex"]
+dest_files=["res://.godot/imported/ball_python_Image_0.webp-6cda9754aeae1dbd5105384eb15a758e.s3tc.ctex", "res://.godot/imported/ball_python_Image_0.webp-6cda9754aeae1dbd5105384eb15a758e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

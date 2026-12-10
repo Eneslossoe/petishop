@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c38h7cgw2g8o7"
-path="res://.godot/imported/angelfish_angelfish_albedo.webp-cd251d2096f3ad4114ec8a78da703c77.ctex"
+path.s3tc="res://.godot/imported/angelfish_angelfish_albedo.webp-cd251d2096f3ad4114ec8a78da703c77.s3tc.ctex"
+path.etc2="res://.godot/imported/angelfish_angelfish_albedo.webp-cd251d2096f3ad4114ec8a78da703c77.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1d5143d9664dc3d5ab447730ba57e3e3"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/angelfish_angelfish_albedo.webp"
-dest_files=["res://.godot/imported/angelfish_angelfish_albedo.webp-cd251d2096f3ad4114ec8a78da703c77.ctex"]
+dest_files=["res://.godot/imported/angelfish_angelfish_albedo.webp-cd251d2096f3ad4114ec8a78da703c77.s3tc.ctex", "res://.godot/imported/angelfish_angelfish_albedo.webp-cd251d2096f3ad4114ec8a78da703c77.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

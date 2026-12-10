@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv7euburrew2"
-path="res://.godot/imported/facade_kit_rollershutter_door_graffiti_diff_1k.jpg-0bccc3b732afb732b082a5e175e851bd.ctex"
+path.s3tc="res://.godot/imported/facade_kit_rollershutter_door_graffiti_diff_1k.jpg-0bccc3b732afb732b082a5e175e851bd.s3tc.ctex"
+path.etc2="res://.godot/imported/facade_kit_rollershutter_door_graffiti_diff_1k.jpg-0bccc3b732afb732b082a5e175e851bd.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "91e16633712ae6154cecb001197bd180"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/city/facade_kit_rollershutter_door_graffiti_diff_1k.jpg"
-dest_files=["res://.godot/imported/facade_kit_rollershutter_door_graffiti_diff_1k.jpg-0bccc3b732afb732b082a5e175e851bd.ctex"]
+dest_files=["res://.godot/imported/facade_kit_rollershutter_door_graffiti_diff_1k.jpg-0bccc3b732afb732b082a5e175e851bd.s3tc.ctex", "res://.godot/imported/facade_kit_rollershutter_door_graffiti_diff_1k.jpg-0bccc3b732afb732b082a5e175e851bd.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

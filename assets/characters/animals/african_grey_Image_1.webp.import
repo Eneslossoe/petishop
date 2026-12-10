@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0i83udb2yubp"
-path="res://.godot/imported/african_grey_Image_1.webp-a2f577c6ded56e3927580945a5809606.ctex"
+path.s3tc="res://.godot/imported/african_grey_Image_1.webp-a2f577c6ded56e3927580945a5809606.s3tc.ctex"
+path.etc2="res://.godot/imported/african_grey_Image_1.webp-a2f577c6ded56e3927580945a5809606.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "76f2b5a6072952f7b294ef8fd92f915b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/african_grey_Image_1.webp"
-dest_files=["res://.godot/imported/african_grey_Image_1.webp-a2f577c6ded56e3927580945a5809606.ctex"]
+dest_files=["res://.godot/imported/african_grey_Image_1.webp-a2f577c6ded56e3927580945a5809606.s3tc.ctex", "res://.godot/imported/african_grey_Image_1.webp-a2f577c6ded56e3927580945a5809606.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

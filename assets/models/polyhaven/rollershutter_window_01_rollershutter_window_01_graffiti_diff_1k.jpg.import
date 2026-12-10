@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://l323cx8e6yrx"
-path="res://.godot/imported/rollershutter_window_01_rollershutter_window_01_graffiti_diff_1k.jpg-6952d86c30ccc1f5c6e5eb43301ae762.ctex"
+path.s3tc="res://.godot/imported/rollershutter_window_01_rollershutter_window_01_graffiti_diff_1k.jpg-6952d86c30ccc1f5c6e5eb43301ae762.s3tc.ctex"
+path.etc2="res://.godot/imported/rollershutter_window_01_rollershutter_window_01_graffiti_diff_1k.jpg-6952d86c30ccc1f5c6e5eb43301ae762.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a48dbb4ca0f77746af63f491e5fffb24"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/rollershutter_window_01_rollershutter_window_01_graffiti_diff_1k.jpg"
-dest_files=["res://.godot/imported/rollershutter_window_01_rollershutter_window_01_graffiti_diff_1k.jpg-6952d86c30ccc1f5c6e5eb43301ae762.ctex"]
+dest_files=["res://.godot/imported/rollershutter_window_01_rollershutter_window_01_graffiti_diff_1k.jpg-6952d86c30ccc1f5c6e5eb43301ae762.s3tc.ctex", "res://.godot/imported/rollershutter_window_01_rollershutter_window_01_graffiti_diff_1k.jpg-6952d86c30ccc1f5c6e5eb43301ae762.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

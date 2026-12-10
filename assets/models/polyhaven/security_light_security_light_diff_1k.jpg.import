@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c34libtvwiapq"
-path="res://.godot/imported/security_light_security_light_diff_1k.jpg-6560324d6af0bf952b633cfe14055a02.ctex"
+path.s3tc="res://.godot/imported/security_light_security_light_diff_1k.jpg-6560324d6af0bf952b633cfe14055a02.s3tc.ctex"
+path.etc2="res://.godot/imported/security_light_security_light_diff_1k.jpg-6560324d6af0bf952b633cfe14055a02.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "efb04c1bc4a653b92fd22b423ab70d5c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/polyhaven/security_light_security_light_diff_1k.jpg"
-dest_files=["res://.godot/imported/security_light_security_light_diff_1k.jpg-6560324d6af0bf952b633cfe14055a02.ctex"]
+dest_files=["res://.godot/imported/security_light_security_light_diff_1k.jpg-6560324d6af0bf952b633cfe14055a02.s3tc.ctex", "res://.godot/imported/security_light_security_light_diff_1k.jpg-6560324d6af0bf952b633cfe14055a02.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

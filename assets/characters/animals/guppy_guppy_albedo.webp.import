@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv6o7v70ktgsc"
-path="res://.godot/imported/guppy_guppy_albedo.webp-a94a4f0973e45705994c7ed0c7691628.ctex"
+path.s3tc="res://.godot/imported/guppy_guppy_albedo.webp-a94a4f0973e45705994c7ed0c7691628.s3tc.ctex"
+path.etc2="res://.godot/imported/guppy_guppy_albedo.webp-a94a4f0973e45705994c7ed0c7691628.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "82f8cee3e28d5ca3916a65f92f32a80a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/guppy_guppy_albedo.webp"
-dest_files=["res://.godot/imported/guppy_guppy_albedo.webp-a94a4f0973e45705994c7ed0c7691628.ctex"]
+dest_files=["res://.godot/imported/guppy_guppy_albedo.webp-a94a4f0973e45705994c7ed0c7691628.s3tc.ctex", "res://.godot/imported/guppy_guppy_albedo.webp-a94a4f0973e45705994c7ed0c7691628.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

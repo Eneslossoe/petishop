@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk3pjykcoklcw"
-path="res://.godot/imported/guppy_guppy_rough.webp-e6abf20167feca83389d217b28ee1e82.ctex"
+path.s3tc="res://.godot/imported/guppy_guppy_rough.webp-e6abf20167feca83389d217b28ee1e82.s3tc.ctex"
+path.etc2="res://.godot/imported/guppy_guppy_rough.webp-e6abf20167feca83389d217b28ee1e82.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6811c482ead27c0b1165ecfbe996c2b4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/animals/guppy_guppy_rough.webp"
-dest_files=["res://.godot/imported/guppy_guppy_rough.webp-e6abf20167feca83389d217b28ee1e82.ctex"]
+dest_files=["res://.godot/imported/guppy_guppy_rough.webp-e6abf20167feca83389d217b28ee1e82.s3tc.ctex", "res://.godot/imported/guppy_guppy_rough.webp-e6abf20167feca83389d217b28ee1e82.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
