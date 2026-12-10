@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://q3ua80bf7s2w"
-path="res://.godot/imported/m_young_asian_male_casualsuit02_diffuse.webp-51c050a201af922d1a84a3396779b1db.ctex"
+path.s3tc="res://.godot/imported/m_young_asian_male_casualsuit02_diffuse.webp-51c050a201af922d1a84a3396779b1db.s3tc.ctex"
+path.etc2="res://.godot/imported/m_young_asian_male_casualsuit02_diffuse.webp-51c050a201af922d1a84a3396779b1db.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3e5034f10e878c2f8ba112f10b72c15b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/humans/m_young_asian_male_casualsuit02_diffuse.webp"
-dest_files=["res://.godot/imported/m_young_asian_male_casualsuit02_diffuse.webp-51c050a201af922d1a84a3396779b1db.ctex"]
+dest_files=["res://.godot/imported/m_young_asian_male_casualsuit02_diffuse.webp-51c050a201af922d1a84a3396779b1db.s3tc.ctex", "res://.godot/imported/m_young_asian_male_casualsuit02_diffuse.webp-51c050a201af922d1a84a3396779b1db.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

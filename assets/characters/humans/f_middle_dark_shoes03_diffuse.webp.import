@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bj6t2l878s6ol"
-path="res://.godot/imported/f_middle_dark_shoes03_diffuse.webp-2d2d8776ce681503732933eb722afabd.ctex"
+path.s3tc="res://.godot/imported/f_middle_dark_shoes03_diffuse.webp-2d2d8776ce681503732933eb722afabd.s3tc.ctex"
+path.etc2="res://.godot/imported/f_middle_dark_shoes03_diffuse.webp-2d2d8776ce681503732933eb722afabd.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "465d90b40defdef6116fe43c2ee2992a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/humans/f_middle_dark_shoes03_diffuse.webp"
-dest_files=["res://.godot/imported/f_middle_dark_shoes03_diffuse.webp-2d2d8776ce681503732933eb722afabd.ctex"]
+dest_files=["res://.godot/imported/f_middle_dark_shoes03_diffuse.webp-2d2d8776ce681503732933eb722afabd.s3tc.ctex", "res://.godot/imported/f_middle_dark_shoes03_diffuse.webp-2d2d8776ce681503732933eb722afabd.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

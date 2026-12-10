@@ -70,6 +70,26 @@ MATERIALS = {
     "plastic_bin_blue": dict(albedo=(0.05, 0.2, 0.46), roughness=0.62, specular=0.4),
     "plastic_bin_lid": dict(albedo=(0.06, 0.065, 0.07), roughness=0.55),
     "rubber_tyre": dict(albedo=(0.025, 0.025, 0.025), roughness=0.9),
+    # ---------------------------------------------------------------- animal habitats
+    "gravel_fine": dict(tex=("floor_pebbles_01", "1k"), uv_m=0.25, albedo=(0.62, 0.58, 0.54), aniso=True),
+    "sand_terrarium": dict(tex=("coast_sand_01", "1k"), uv_m=0.32, albedo=(1.12, 1.0, 0.84), roughness=1.0),
+    "bedding": dict(tex=("aerial_wood_snips", "1k"), uv_m=0.45, albedo=(1.35, 1.22, 1.0), roughness=1.0),
+    "fleece": dict(tex=("curly_teddy_natural", "1k"), uv_m=0.4, albedo=(0.8, 0.7, 0.6), roughness=1.0),
+    "perch_wood": dict(tex=("bark_brown_01", "1k"), uv_m=0.12, albedo=(1.1, 1.0, 0.9)),
+    "seed_mix": dict(tex=("aerial_wood_snips", "1k"), uv_m=0.09, albedo=(1.5, 1.3, 0.75), roughness=0.8),
+    "plant_aquatic": dict(albedo=(0.14, 0.36, 0.1), roughness=0.5, specular=0.4, cull="disabled", backlight=(0.2, 0.45, 0.1)),
+    "plant_aquatic_red": dict(albedo=(0.42, 0.14, 0.08), roughness=0.5, specular=0.4, cull="disabled",
+                              backlight=(0.45, 0.15, 0.05)),
+    "backdrop_aqua": dict(albedo=(0.015, 0.04, 0.06), roughness=0.6),
+    "ceramic_white": dict(albedo=(0.92, 0.91, 0.88), roughness=0.12, specular=0.6, clearcoat=0.5,
+                          clearcoat_roughness=0.1),
+    "plastic_teal": dict(albedo=(0.05, 0.33, 0.36), roughness=0.32),
+    "plastic_clear": dict(albedo=(0.9, 0.95, 0.97), alpha=0.28, roughness=0.05, specular=0.6, cull="disabled",
+                          transparent=True),
+    "mesh_screen": dict(albedo=(0.04, 0.04, 0.045), alpha=0.6, roughness=0.7, transparent=True),
+    "water_tank": dict(albedo=(0.55, 0.78, 0.74), alpha=0.1, roughness=0.02, specular=0.7, transparent=True),
+    "water_still": dict(albedo=(0.45, 0.58, 0.62), alpha=0.55, roughness=0.02, specular=0.7, transparent=True),
+    "light_heat": dict(albedo=(1, 0.8, 0.6), emission=(1.0, 0.5, 0.2), emission_energy=6.0, roughness=0.3),
     # ---------------------------------------------------------------- glass / light
     "glass_clear": dict(albedo=(0.85, 0.92, 0.92), alpha=0.1, roughness=0.02, specular=0.6, cull="disabled",
                         transparent=True),
@@ -124,6 +144,8 @@ def write(name, d):
                   f"clearcoat_roughness = {d['clearcoat_roughness']}"]
     if "anisotropy" in d:
         lines += ["anisotropy_enabled = true", f"anisotropy = {d['anisotropy']}"]
+    if "backlight" in d:
+        lines += ["backlight_enabled = true", f"backlight = {color(d['backlight'])}"]
     if "emission" in d:
         lines += ["emission_enabled = true", f"emission = {color(d['emission'])}",
                   f"emission_energy_multiplier = {d.get('emission_energy', 1.0)}"]

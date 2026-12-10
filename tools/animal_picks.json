@@ -1,0 +1,252 @@
+{
+ "goldfish": {
+  "source": "objaverse",
+  "uid": "5adcbf784df540a0b46dae8950bd3ec6",
+  "name": "Comet goldfish",
+  "author": "somitsu",
+  "author_url": "https://sketchfab.com/somitsu",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/5adcbf784df540a0b46dae8950bd3ec6",
+  "import": {},
+  "imported": true
+ },
+ "betta": {
+  "source": "objaverse",
+  "uid": "8a16e526271c488f8dcad766cc746c76",
+  "name": "Blue Betta",
+  "author": "Chaitanya Krishnan",
+  "author_url": "https://sketchfab.com/chaitanyak",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/8a16e526271c488f8dcad766cc746c76",
+  "import": {
+   "rig": "fish"
+  },
+  "imported": true
+ },
+ "budgie": {
+  "source": "objaverse",
+  "uid": "186c4984fa68448ebdb76f7118d3cb47",
+  "name": "Parakeet",
+  "author": "69.ash.lucas.69",
+  "author_url": "https://sketchfab.com/69.ash.lucas.69",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/186c4984fa68448ebdb76f7118d3cb47",
+  "import": {
+   "fit_height": true
+  },
+  "imported": true
+ },
+ "budgie_green": {
+  "source": "objaverse",
+  "uid": "a7226f53d1dc4f73a18bbec3e6f75e1a",
+  "name": "Parrot",
+  "author": "pinakoza",
+  "author_url": "https://sketchfab.com/pinakoza",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/a7226f53d1dc4f73a18bbec3e6f75e1a",
+  "import": {
+   "fit_height": true
+  }
+ },
+ "african_grey": {
+  "source": "objaverse",
+  "uid": "6f729a4cb4db425599aa79257cc17c98",
+  "name": "African Grey Parrot",
+  "author": "Gert-Jan van den Boom",
+  "author_url": "https://sketchfab.com/alphafluff",
+  "licence": "by-sa",
+  "url": "https://sketchfab.com/3d-models/6f729a4cb4db425599aa79257cc17c98",
+  "import": {
+   "drop": [
+    "stand"
+   ],
+   "fit_height": true,
+   "rig": "bird"
+  },
+  "imported": true
+ },
+ "scarlet_macaw": {
+  "source": "objaverse",
+  "uid": "eedf3a271ae742129282ff74ab8603f9",
+  "name": "Parrot",
+  "author": "SDPM Esare",
+  "author_url": "https://sketchfab.com/sdpm",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/eedf3a271ae742129282ff74ab8603f9",
+  "import": {
+   "fit_height": true,
+   "rig": "bird"
+  },
+  "imported": true
+ },
+ "guinea_pig": {
+  "source": "objaverse",
+  "uid": "e2613341a1664ddfbaccdbb9fb8ee362",
+  "name": "Guinea pig",
+  "author": "Jom",
+  "author_url": "https://sketchfab.com/jom239300891",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/e2613341a1664ddfbaccdbb9fb8ee362",
+  "import": {
+   "thin": {
+    "fur_g2870": 0.3,
+    "fur_w1802": 0.5,
+    "fur_d001": 0.5
+   },
+   "tris": 30000
+  },
+  "imported": true
+ },
+ "rabbit": {
+  "source": "objaverse",
+  "uid": "ce07bc73ca66435680e227767725f3f8",
+  "name": "Rabbit",
+  "author": "victory_mirosya",
+  "author_url": "https://sketchfab.com/victory_mirosya",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/ce07bc73ca66435680e227767725f3f8",
+  "import": {},
+  "imported": true
+ },
+ "tokay_gecko": {
+  "source": "objaverse",
+  "uid": "27231576e5d44349891dd5e7d43056a9",
+  "name": "Model 40A - Tokay Gecko \"Big Mama\"",
+  "author": "DigitalLife3D",
+  "author_url": "https://sketchfab.com/DigitalLife3D",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/27231576e5d44349891dd5e7d43056a9",
+  "import": {},
+  "imported": true
+ },
+ "ball_python": {
+  "source": "objaverse",
+  "uid": "74166573c34c40bc977c7a8db5b92ff4",
+  "name": "Ball python",
+  "author": "bluekiwi.dog",
+  "author_url": "https://sketchfab.com/bluekiwi.dog",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/74166573c34c40bc977c7a8db5b92ff4",
+  "import": {},
+  "imported": true
+ },
+ "chameleon": {
+  "source": "objaverse",
+  "uid": "3877371976754df68d2b93a181bd4893",
+  "name": "Chameleon",
+  "author": "Abner Wu",
+  "author_url": "https://sketchfab.com/dashdu",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/3877371976754df68d2b93a181bd4893",
+  "import": {
+   "drop": [
+    "branch"
+   ],
+   "tris": 20000
+  },
+  "imported": true
+ },
+ "painted_turtle": {
+  "source": "objaverse",
+  "uid": "154214dec4c14e959e975aa8d17b1578",
+  "name": "Model 64A - Eastern Painted Turtle",
+  "author": "DigitalLife3D",
+  "author_url": "https://sketchfab.com/DigitalLife3D",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/154214dec4c14e959e975aa8d17b1578",
+  "import": {
+   "tris": 16000
+  },
+  "imported": true
+ },
+ "tarantula": {
+  "source": "objaverse",
+  "uid": "af87017501fc44e39a33c220f2435100",
+  "name": "Animated Spider",
+  "author": "Shadocks",
+  "author_url": "https://sketchfab.com/shadocks",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/af87017501fc44e39a33c220f2435100",
+  "import": {
+   "tris": 12000
+  },
+  "imported": true
+ },
+ "puppy_shiba": {
+  "source": "objaverse",
+  "uid": "9abfce885a834399b2c3ccaed51cd474",
+  "name": "Animated Dog, Shiba Inu",
+  "author": "quander",
+  "author_url": "https://sketchfab.com/quander",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/9abfce885a834399b2c3ccaed51cd474",
+  "import": {
+   "tris": 24000
+  },
+  "imported": true
+ },
+ "kitten_ginger": {
+  "source": "objaverse",
+  "uid": "7aabffe566ef462db6d1cd6a6dd46345",
+  "name": "Miniature cat",
+  "author": "Lassi Kaukonen",
+  "author_url": "https://sketchfab.com/thesidekick",
+  "licence": "by",
+  "url": "https://sketchfab.com/3d-models/7aabffe566ef462db6d1cd6a6dd46345",
+  "import": {
+   "tris": 24000,
+   "neck": 0.3
+  },
+  "imported": true
+ },
+ "fancy_rat": {
+  "source": "polyhaven",
+  "path": "tools/_cache/polyhaven/models/street_rat/street_rat.gltf",
+  "name": "Street Rat",
+  "author": "Poly Haven",
+  "author_url": "https://polyhaven.com/a/street_rat",
+  "licence": "cc0",
+  "url": "https://polyhaven.com/a/street_rat",
+  "import": {
+   "rig": "quad",
+   "neck": 0.32
+  },
+  "imported": true
+ },
+ "neon_tetra": {
+  "source": "procedural",
+  "path": "tools/_cache/procedural/neon_tetra.glb",
+  "name": "modelled for this project",
+  "author": "Petishop",
+  "licence": "project",
+  "url": "tools/blender/build_animals.py",
+  "import": {
+   "rig": "fish"
+  },
+  "imported": true
+ },
+ "guppy": {
+  "source": "procedural",
+  "path": "tools/_cache/procedural/guppy.glb",
+  "name": "modelled for this project",
+  "author": "Petishop",
+  "licence": "project",
+  "url": "tools/blender/build_animals.py",
+  "import": {
+   "rig": "fish"
+  },
+  "imported": true
+ },
+ "angelfish": {
+  "source": "procedural",
+  "path": "tools/_cache/procedural/angelfish.glb",
+  "name": "modelled for this project",
+  "author": "Petishop",
+  "licence": "project",
+  "url": "tools/blender/build_animals.py",
+  "import": {
+   "rig": "fish"
+  },
+  "imported": true
+ }
+}

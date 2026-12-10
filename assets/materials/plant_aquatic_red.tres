@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "plant_aquatic_red"
+cull_mode = 2
+albedo_color = Color(0.42, 0.14, 0.08, 1.0)
+metallic_specular = 0.4
+roughness = 0.5
+backlight_enabled = true
+backlight = Color(0.45, 0.15, 0.05, 1.0)

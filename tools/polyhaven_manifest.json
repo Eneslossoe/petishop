@@ -35,7 +35,10 @@
     "single_root": "1k",
     "stone_01": "1k",
     "concrete_cat_statue": "1k",
-    "modular_urban_apartments_facade": "1k"
+    "modular_urban_apartments_facade": "1k",
+    "fern_02": "1k",
+    "dead_quiver_branch_01": "1k",
+    "street_rat": "1k"
   },
   "textures": {
     "plastered_wall_04": "2k",
@@ -52,7 +55,11 @@
     "plywood": "1k",
     "terry_cloth": "1k",
     "denim_fabric": "1k",
-    "dirty_carpet": "1k"
+    "dirty_carpet": "1k",
+    "coast_sand_01": "1k",
+    "aerial_wood_snips": "1k",
+    "curly_teddy_natural": "1k",
+    "bark_brown_01": "1k"
   },
   "hdris": {
     "urban_street_01": "2k",

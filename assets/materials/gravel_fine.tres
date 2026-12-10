@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/floor_pebbles_01/floor_pebbles_01_diff_1k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_pebbles_01/floor_pebbles_01_nor_gl_1k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_pebbles_01/floor_pebbles_01_arm_1k.jpg" id="3"]
+
+[resource]
+resource_name = "gravel_fine"
+albedo_color = Color(0.62, 0.58, 0.54, 1.0)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+uv1_scale = Vector3(4.0, 4.0, 4.0)
+texture_filter = 5

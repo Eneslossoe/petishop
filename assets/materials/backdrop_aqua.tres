@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "backdrop_aqua"
+albedo_color = Color(0.015, 0.04, 0.06, 1.0)
+roughness = 0.6

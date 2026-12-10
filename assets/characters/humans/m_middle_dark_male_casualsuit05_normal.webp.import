@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://xum4btsg05h1"
-path="res://.godot/imported/m_middle_dark_male_casualsuit05_normal.webp-269d9b2ff5d09b93174bb99636a1b558.ctex"
+path.s3tc="res://.godot/imported/m_middle_dark_male_casualsuit05_normal.webp-269d9b2ff5d09b93174bb99636a1b558.s3tc.ctex"
+path.etc2="res://.godot/imported/m_middle_dark_male_casualsuit05_normal.webp-269d9b2ff5d09b93174bb99636a1b558.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7d5649f46dff4366670902bd5065940d"
@@ -14,17 +16,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/humans/m_middle_dark_male_casualsuit05_normal.webp"
-dest_files=["res://.godot/imported/m_middle_dark_male_casualsuit05_normal.webp-269d9b2ff5d09b93174bb99636a1b558.ctex"]
+dest_files=["res://.godot/imported/m_middle_dark_male_casualsuit05_normal.webp-269d9b2ff5d09b93174bb99636a1b558.s3tc.ctex", "res://.godot/imported/m_middle_dark_male_casualsuit05_normal.webp-269d9b2ff5d09b93174bb99636a1b558.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

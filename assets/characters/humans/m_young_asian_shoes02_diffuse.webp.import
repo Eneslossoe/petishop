@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://45bfm86nx2ox"
-path="res://.godot/imported/m_young_asian_shoes02_diffuse.webp-d46bca52028938bbf7c74521c3e77c38.ctex"
+path.s3tc="res://.godot/imported/m_young_asian_shoes02_diffuse.webp-d46bca52028938bbf7c74521c3e77c38.s3tc.ctex"
+path.etc2="res://.godot/imported/m_young_asian_shoes02_diffuse.webp-d46bca52028938bbf7c74521c3e77c38.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e8af884519ac6a4d30a4fd050a8066be"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/humans/m_young_asian_shoes02_diffuse.webp"
-dest_files=["res://.godot/imported/m_young_asian_shoes02_diffuse.webp-d46bca52028938bbf7c74521c3e77c38.ctex"]
+dest_files=["res://.godot/imported/m_young_asian_shoes02_diffuse.webp-d46bca52028938bbf7c74521c3e77c38.s3tc.ctex", "res://.godot/imported/m_young_asian_shoes02_diffuse.webp-d46bca52028938bbf7c74521c3e77c38.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

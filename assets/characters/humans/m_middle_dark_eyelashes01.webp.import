@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5p5twwihje4t"
-path="res://.godot/imported/m_middle_dark_eyelashes01.webp-1dac89dc614b950a14bfbfb35e5170d3.ctex"
+path.s3tc="res://.godot/imported/m_middle_dark_eyelashes01.webp-1dac89dc614b950a14bfbfb35e5170d3.s3tc.ctex"
+path.etc2="res://.godot/imported/m_middle_dark_eyelashes01.webp-1dac89dc614b950a14bfbfb35e5170d3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b849b5e6a8b58c1cb4335a108e9352dd"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/humans/m_middle_dark_eyelashes01.webp"
-dest_files=["res://.godot/imported/m_middle_dark_eyelashes01.webp-1dac89dc614b950a14bfbfb35e5170d3.ctex"]
+dest_files=["res://.godot/imported/m_middle_dark_eyelashes01.webp-1dac89dc614b950a14bfbfb35e5170d3.s3tc.ctex", "res://.godot/imported/m_middle_dark_eyelashes01.webp-1dac89dc614b950a14bfbfb35e5170d3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -13,6 +13,7 @@ extends Node3D
 var _leaf: Node3D
 var _pivot: Node3D
 var _body: AnimatableBody3D
+var _cs: CollisionShape3D
 var _open := 0.0          # -1 .. 1 (sign = swing side)
 var _target := 0.0
 var _was := false
@@ -25,19 +26,24 @@ func _ready() -> void:
 		push_warning("swing_door: leaf %s not found" % leaf_name)
 		return
 	# solid leaf: an animatable body that follows the leaf (moves the player out of
-	# its way smoothly instead of teleporting through it)
+	# its way smoothly instead of teleporting through it). It is a sibling, not a
+	# child, of the leaf: an AnimatableBody only syncs its own local transform, so
+	# parented to the rotating leaf its collision would stay shut.
 	_body = AnimatableBody3D.new()
 	_body.name = "LeafBody"
 	_body.collision_layer = 1
 	_body.collision_mask = 0
 	_body.sync_to_physics = true
 	var cs := CollisionShape3D.new()
+	_cs = cs
 	var bs := BoxShape3D.new()
 	bs.size = Vector3(width, height, 0.06)
 	cs.shape = bs
 	cs.position = Vector3(width * 0.5, height * 0.5, 0.0)
 	_body.add_child(cs)
-	_leaf.add_child(_body)
+	add_child(_body)
+	_body.top_level = true
+	_body.global_transform = _leaf.global_transform
 
 
 func _physics_process(delta: float) -> void:
@@ -58,6 +64,9 @@ func _physics_process(delta: float) -> void:
 	var speed := 2.4 if absf(want) > absf(_open) else 1.3
 	_open = move_toward(_open, _target, delta * speed)
 	_leaf.rotation.y = -smoothstep(0.0, 1.0, absf(_open)) * deg_to_rad(95.0) * signf(_open)
+	_body.global_transform = _leaf.global_transform
+	# solid only at rest (shut or wide open): a swinging leaf never shoves anyone
+	_cs.disabled = absf(_open) > 0.04 and absf(_open) < 0.97
 	var moving := absf(_target) > 0.0
 	if moving and not _was:
 		Sfx.play_at("door_move", c + Vector3.UP, -8.0)

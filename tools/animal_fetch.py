@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
-"""Find and download FREE rigged animal models from Sketchfab for data/animals.json.
+"""Find, download and import FREE animal models for data/animals.json.
 
-    python3 tools/sketchfab_fetch.py search   [species ...]   -> tools/sketchfab_picks.json
-    python3 tools/sketchfab_fetch.py download [species ...]   -> tools/_cache/sketchfab/<species>/
-    python3 tools/sketchfab_fetch.py import   [species ...]   -> assets/characters/animals/<species>.glb
+    python3 tools/animal_fetch.py search   [species ...]   Sketchfab API search -> tools/animal_picks.json
+    python3 tools/animal_fetch.py download [species ...]   -> tools/_cache/sketchfab/<species>/<uid>/
+    python3 tools/animal_fetch.py import   [species ...]   -> assets/characters/animals/<species>.glb
 
-Only models that are free to download under CC0, CC-BY or CC-BY-SA are considered:
-Store (paid) models are skipped and nothing is ever purchased. CC-BY requires credit:
-every imported model is listed with its author, licence and link in
-assets/characters/animals/SOURCES.md and in the in-game credits.
+Sources of a pick ("source" in tools/animal_picks.json):
+  objaverse   a free Sketchfab model from the Objaverse mirror on Hugging Face (allenai/objaverse,
+              downloadable without an account; the original Sketchfab licence and author are kept)
+  sketchfab   the Sketchfab download API (needs the environment's api.sketchfab.com key,
+              sent as "Authorization: Token <key>")
+  polyhaven   a CC0 Poly Haven model already in tools/_cache/polyhaven (tools/polyhaven_fetch.py)
+  procedural  a model built for this project (tools/blender/build_animals.py)
 
-The API key comes from the environment's network secret for api.sketchfab.com
-(sent as "Authorization: Token <key>"); requests go through curl so the proxy adds it.
-A pick can be pinned by hand in tools/sketchfab_picks.json ("pinned": true).
+Only models that are free to download under CC0, CC-BY or CC-BY-SA are used: Store
+(paid) models are skipped and nothing is ever purchased. CC-BY requires credit: every
+imported model is listed with its author, licence and link in
+assets/characters/animals/SOURCES.md and in the in-game credits. A pick's "import"
+block holds per-model fixes for tools/blender/import_animal.py (see its docstring).
+A pick can be pinned by hand ("pinned": true) so search keeps it.
 """
 import json
 import os
@@ -23,7 +29,9 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.sketchfab.com/v3"
-PICKS = os.path.join(ROOT, "tools", "sketchfab_picks.json")
+PICKS = os.path.join(ROOT, "tools", "animal_picks.json")
+OBJAVERSE = "https://huggingface.co/datasets/allenai/objaverse/resolve/main/"
+OBJ_CACHE = os.path.join(ROOT, "tools", "_cache", "objaverse")
 CACHE = os.path.join(ROOT, "tools", "_cache", "sketchfab")
 OUT = os.path.join(ROOT, "assets", "characters", "animals")
 FREE_LICENCES = {"cc0": "CC0 1.0", "by": "CC BY 4.0", "by-sa": "CC BY-SA 4.0"}
@@ -166,6 +174,10 @@ def download(names):
         if any(f.endswith(".glb") for f in os.listdir(d)):
             print(f"{sp['id']}: cached", flush=True)
             continue
+        if p.get("source") == "objaverse":
+            download_objaverse(uid, os.path.join(d, "model.glb"))
+            print(f"{sp['id']}: downloaded {uid} (Objaverse)", flush=True)
+            continue
         info = curl_json(f"{API}/models/{uid}")
         if not is_free(info):
             print(f"{sp['id']}: {uid} is not free to download, skipped", flush=True)
@@ -190,7 +202,20 @@ def download(names):
         json.dump(picks, f, indent=1, ensure_ascii=False)
 
 
-def model_file(sp_id, uid):
+def download_objaverse(uid, dst):
+    """object-paths.json.gz maps a uid to its file in the dataset (glbs/000-NNN/<uid>.glb)."""
+    import gzip
+    idx = os.path.join(OBJ_CACHE, "object-paths.json.gz")
+    if not os.path.exists(idx):
+        os.makedirs(OBJ_CACHE, exist_ok=True)
+        subprocess.run(["curl", "-sSfL", "--retry", "3", "-o", idx, OBJAVERSE + "object-paths.json.gz"], check=True)
+    path = json.load(gzip.open(idx))[uid]
+    subprocess.run(["curl", "-sSfL", "--retry", "3", "--max-time", "900", "-o", dst, OBJAVERSE + path], check=True)
+
+
+def model_file(sp_id, uid, pick=None):
+    if pick and pick.get("path"):
+        return os.path.join(ROOT, pick["path"])
     d = os.path.join(CACHE, sp_id, uid)
     for base, _, files in os.walk(d):
         for f in files:
@@ -208,13 +233,15 @@ def import_models(names):
     script = os.path.join(ROOT, "tools", "blender", "import_animal.py")
     for sp in species_list(names):
         p = picks.get(sp["id"]) or {}
-        if not p.get("uid"):
+        if not p.get("uid") and not p.get("path"):
             continue
-        src = model_file(sp["id"], p["uid"])
-        if not src:
+        src = model_file(sp["id"], p.get("uid"), p)
+        if not src or not os.path.exists(src):
             print(f"{sp['id']}: not downloaded", flush=True)
             continue
-        env = dict(os.environ, ANIMAL_SPEC=json.dumps(sp))
+        env = dict(os.environ, ANIMAL_SPEC=json.dumps(dict(sp, **p.get("import", {}))))
+        if os.environ.get("PREVIEW_DIR"):
+            env["PREVIEW"] = os.path.join(os.environ["PREVIEW_DIR"], sp["id"] + ".png")
         r = subprocess.run([sys.executable, "-I", script, src, os.path.join(OUT, sp["id"] + ".glb")], env=env)
         if r.returncode == 0:
             p["imported"] = True
@@ -228,14 +255,21 @@ def write_sources(picks):
     rows = []
     for sp in data["species"]:
         p = picks.get(sp["id"]) or {}
-        if p.get("imported"):
-            rows.append(f"| `{sp['id']}.glb` | [{p['name']}]({p['url']}) | {p['author']} | {FREE_LICENCES.get(p['licence'], p['licence'])} |")
-        elif os.path.exists(os.path.join(OUT, sp["id"] + ".glb")):
-            rows.append(f"| `{sp['id']}.glb` | modelled for this project (tools/blender/build_animals.py) | Petishop | project licence |")
+        if not os.path.exists(os.path.join(OUT, sp["id"] + ".glb")):
+            continue
+        if p.get("source") == "procedural" or not p:
+            rows.append(f"| `{sp['id']}.glb` | modelled for this project (`tools/blender/build_animals.py`) | Petishop | project licence |")
+            continue
+        author = f"[{p['author']}]({p['author_url']})" if p.get("author_url") else p.get("author", "")
+        rows.append(f"| `{sp['id']}.glb` | [{p['name']}]({p['url']}) | {author} | {FREE_LICENCES.get(p['licence'], p['licence'])} |")
     with open(os.path.join(OUT, "SOURCES.md"), "w") as f:
-        f.write("# Animal model sources\n\nFree models downloaded from [Sketchfab](https://sketchfab.com) under the licence "
-                "shown (CC BY / CC BY-SA require this credit; changes: rescaled, re-oriented, textures resized, "
-                "animation clips renamed). Fetched by `tools/sketchfab_fetch.py`.\n\n"
+        f.write("# Animal model sources\n\nFree models used under the licence shown. CC BY / CC BY-SA models are "
+                "credited here and in the in-game credits; they were published on [Sketchfab](https://sketchfab.com) and "
+                "fetched from the Objaverse mirror (allenai/objaverse on Hugging Face) or Poly Haven. Changes made: "
+                "rescaled, re-oriented, display stands / branches removed, decimated, textures resized to 1024 px, "
+                "animation clips renamed; models without a skeleton were given a simple automatic rig and "
+                "procedural idle / look / eat / swim clips (`tools/blender/import_animal.py`). "
+                "Fetched by `tools/animal_fetch.py`.\n\n"
                 "| File | Model | Author | Licence |\n|---|---|---|---|\n" + "\n".join(rows) + "\n")
 
 

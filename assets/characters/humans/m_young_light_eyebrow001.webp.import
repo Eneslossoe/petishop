@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlbi63lku5smg"
-path="res://.godot/imported/m_young_light_eyebrow001.webp-6f45210283ef4cbee29ebcb8a7b3c527.ctex"
+path.s3tc="res://.godot/imported/m_young_light_eyebrow001.webp-6f45210283ef4cbee29ebcb8a7b3c527.s3tc.ctex"
+path.etc2="res://.godot/imported/m_young_light_eyebrow001.webp-6f45210283ef4cbee29ebcb8a7b3c527.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5c2ea7e03f06522e99cc9d14ae59567c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/humans/m_young_light_eyebrow001.webp"
-dest_files=["res://.godot/imported/m_young_light_eyebrow001.webp-6f45210283ef4cbee29ebcb8a7b3c527.ctex"]
+dest_files=["res://.godot/imported/m_young_light_eyebrow001.webp-6f45210283ef4cbee29ebcb8a7b3c527.s3tc.ctex", "res://.godot/imported/m_young_light_eyebrow001.webp-6f45210283ef4cbee29ebcb8a7b3c527.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

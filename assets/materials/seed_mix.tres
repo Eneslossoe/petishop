@@ -1,0 +1,16 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/aerial_wood_snips/aerial_wood_snips_diff_1k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/aerial_wood_snips/aerial_wood_snips_nor_gl_1k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/aerial_wood_snips/aerial_wood_snips_arm_1k.jpg" id="3"]
+
+[resource]
+resource_name = "seed_mix"
+albedo_color = Color(1.5, 1.3, 0.75, 1.0)
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+roughness = 0.8
+uv1_scale = Vector3(11.11111, 11.11111, 11.11111)
+texture_filter = 5

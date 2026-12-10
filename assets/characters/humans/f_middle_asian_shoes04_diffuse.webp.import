@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://doi7h6yvvukvy"
-path="res://.godot/imported/f_middle_asian_shoes04_diffuse.webp-00ff20e5dcb5ae4dbca4dc91f8c2e7bc.ctex"
+path.s3tc="res://.godot/imported/f_middle_asian_shoes04_diffuse.webp-00ff20e5dcb5ae4dbca4dc91f8c2e7bc.s3tc.ctex"
+path.etc2="res://.godot/imported/f_middle_asian_shoes04_diffuse.webp-00ff20e5dcb5ae4dbca4dc91f8c2e7bc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4a076f5d1531177e176e44e8c3457584"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/humans/f_middle_asian_shoes04_diffuse.webp"
-dest_files=["res://.godot/imported/f_middle_asian_shoes04_diffuse.webp-00ff20e5dcb5ae4dbca4dc91f8c2e7bc.ctex"]
+dest_files=["res://.godot/imported/f_middle_asian_shoes04_diffuse.webp-00ff20e5dcb5ae4dbca4dc91f8c2e7bc.s3tc.ctex", "res://.godot/imported/f_middle_asian_shoes04_diffuse.webp-00ff20e5dcb5ae4dbca4dc91f8c2e7bc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
