@@ -35,6 +35,7 @@ func _ready() -> void:
 	furniture_root = Node3D.new()
 	furniture_root.name = "Furniture"
 	store.add_child(furniture_root)
+	_add_sign_emblem()
 	_setup_environment()
 	_setup_navigation()
 	director = load("res://scripts/npc/customer_director.gd").new()
@@ -66,6 +67,30 @@ func _ready() -> void:
 	Settings.capture_mouse(true)
 	_update_environment(true)
 	Net.world_ready(self)
+
+
+## The storefront sign carries the brand emblem beside its letters; the pair is
+## re-centred on the fascia.
+func _add_sign_emblem() -> void:
+	var letters := store.find_child("sign_letters", true, false) as MeshInstance3D
+	if letters == null:
+		return
+	var box := letters.global_transform * letters.get_aabb()
+	var h := box.size.y * 1.08
+	var gap := h * 0.32
+	var shift := (h + gap) * 0.5
+	# the sign faces the street (-z): seen from there, +x is on the left
+	letters.global_position.x -= shift
+	var s := Sprite3D.new()
+	s.name = "SignEmblem"
+	s.texture = load("res://assets/ui/logo_mark.png")
+	s.pixel_size = h / float(s.texture.get_height())
+	s.shaded = false
+	s.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	store.add_child(s)
+	s.global_position = Vector3(box.end.x - shift + gap + h * 0.5, box.get_center().y, box.position.z - 0.004)
+	s.rotation.y = PI
 
 
 func _process(delta: float) -> void:

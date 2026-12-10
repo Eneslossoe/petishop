@@ -30,7 +30,9 @@ func _build() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	p.add_child(v)
-	v.add_child(UIKit.label("PETISHOP", 44, UIKit.ACCENT, UIKit.F_COND_B))
+	var logo := UIKit.logo(84)
+	logo.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	v.add_child(logo)
 	v.add_child(UIKit.label(tr("HUD_DAY") % Game.day + "  ·  " + Game.clock_text() + "  ·  " + UIKit.money(Game.money), 16, UIKit.DIM))
 	if Net.is_host():
 		v.add_child(UIKit.label(tr("PAUSE_COOP_CODE") % Net.code, 18, UIKit.ACCENT, UIKit.F_SEMI))

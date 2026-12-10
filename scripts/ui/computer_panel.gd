@@ -23,7 +23,7 @@ func setup(_hud: Node, _data: Variant) -> void:
 	add_child(m[0])
 	var v: VBoxContainer = m[1]
 	var head := HBoxContainer.new()
-	head.add_child(UIKit.label("PETISHOP", 30, UIKit.ACCENT, UIKit.F_COND_B))
+	head.add_child(UIKit.brand(30))
 	head.add_child(UIKit.label(tr("PC_TITLE"), 20, UIKit.DIM, UIKit.F_SEMI))
 	head.add_child(UIKit.hspacer())
 	_money_l = UIKit.label(UIKit.money(Game.money), 22, UIKit.TEXT, UIKit.F_SEMI)

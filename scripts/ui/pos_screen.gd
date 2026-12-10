@@ -6,6 +6,7 @@ var _font: Font = preload("res://assets/fonts/Inter_500Medium.ttf")
 var _bold: Font = preload("res://assets/fonts/Inter_700Bold.ttf")
 var _mono: Font = preload("res://assets/fonts/JetBrainsMono_500Medium.ttf")
 var _cond: Font = preload("res://assets/fonts/BarlowCondensed_700Bold.ttf")
+var _mark: Texture2D = load("res://assets/ui/logo_mark.png")
 
 const BG := Color(0.075, 0.08, 0.09)
 const PANEL := Color(0.11, 0.12, 0.135)
@@ -24,8 +25,9 @@ func _ready() -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), BG)
 	draw_rect(Rect2(0, 0, 640, 44), PANEL)
-	draw_string(_cond, Vector2(18, 31), "PETISHOP", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, ACCENT)
-	draw_string(_font, Vector2(130, 29), tr("POS_TERMINAL"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, DIM)
+	draw_texture_rect(_mark, Rect2(12, 6, 32, 32), false)
+	draw_string(_cond, Vector2(50, 31), "PETISHOP", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, ACCENT)
+	draw_string(_font, Vector2(162, 29), tr("POS_TERMINAL"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, DIM)
 	draw_string(_mono, Vector2(560, 29), Game.clock_text(), HORIZONTAL_ALIGNMENT_LEFT, -1, 17, TEXT)
 	var r = register
 	if not r.is_serving():

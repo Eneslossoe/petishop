@@ -131,10 +131,10 @@ func _build() -> void:
 			v.custom_minimum_size.y = maxf(0.0, _ui.size.y - 24 - 90)
 	_ui.resized.connect(_fit)
 	_fit.call()
-	v.add_child(UIKit.label("PETISHOP", 72 if touch else 96, Color(0.96, 0.95, 0.92), UIKit.F_COND_B))
-	var sub := UIKit.label(tr("MENU_SUBTITLE").to_upper(), 18, UIKit.ACCENT, UIKit.F_SEMI)
-	v.add_child(sub)
-	v.add_child(UIKit.spacer(16 if touch else 36))
+	var logo := UIKit.logo(104 if touch else 132)
+	logo.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	v.add_child(logo)
+	v.add_child(UIKit.spacer(18 if touch else 40))
 	_menu = v
 	var latest := SaveSystem.latest_slot()
 	if latest >= 0:

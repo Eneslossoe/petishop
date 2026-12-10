@@ -20,6 +20,12 @@ Customers and the player's hands: MakeHuman (makehumancommunity.org) assets, CC0
 
 Fonts (SIL Open Font License 1.1): Inter, Barlow Condensed, JetBrains Mono.
 
+Logo and app icon: drawn for this project as vector paths (tools/brand/make_logo.py);
+  the wordmark uses Barlow Condensed outlines.
+
+Promo reel (tools/reel): footage recorded in-game with Godot's Movie Maker; music
+  "Rabbit Bop" by code_box (freesound.org/s/575759), CC0 1.0.
+
 Sound effects and ambience: CC0 1.0 recordings from Freesound (freesound.org), trimmed
   and loudness-normalised by tools/audio/fetch_freesound.py; every file, author and
   source link is listed in assets/audio/SOURCES.md. UI tones are synthesised.

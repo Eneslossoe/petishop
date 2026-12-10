@@ -9,3 +9,5 @@ tools/_cache/
 __pycache__/
 *.pyc
 .DS_Store
+# local Godot setting overrides (e.g. reel capture window size)
+override.cfg

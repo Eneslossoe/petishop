@@ -29,6 +29,36 @@ static func label(text: String, size := 17, color := TEXT, font: Font = null) ->
 	return l
 
 
+## The PETISHOP logo (emblem + wordmark + tagline) at the given height.
+static func logo(height: float) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = load("res://assets/ui/logo.png")
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var s := t.texture.get_size()
+	t.custom_minimum_size = Vector2(height * s.x / s.y, height)
+	return t
+
+
+## Compact brand row for headers: the bag emblem and the PETISHOP name.
+static func brand(size := 30) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", int(size * 0.3))
+	var m := TextureRect.new()
+	m.texture = load("res://assets/ui/logo_mark.png")
+	m.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	m.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	m.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	m.custom_minimum_size = Vector2(size * 1.1, size * 1.1)
+	m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(m)
+	var l := label("PETISHOP", size, ACCENT, F_COND_B)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(l)
+	return h
+
+
 ## A wrapping paragraph: takes the width its container gives it.
 static func para(text: String, size := 15, color := DIM, font: Font = null) -> Label:
 	var l := label(text, size, color, font)
