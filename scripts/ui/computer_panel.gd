@@ -224,7 +224,7 @@ func _refresh_cart() -> void:
 		var plus := UIKit.button("+")
 		plus.pressed.connect(_add_to_cart.bind(sku, 1))
 		h.add_child(plus)
-		var cost := Catalog.box_cost(sku) * _cart[sku]
+		var cost: float = Catalog.box_cost(sku) * int(_cart[sku])
 		sub += cost
 		var cl := UIKit.label(UIKit.money(cost), 15, UIKit.DIM, UIKit.F_MONO)
 		cl.custom_minimum_size.x = 90

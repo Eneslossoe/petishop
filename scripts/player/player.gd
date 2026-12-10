@@ -273,7 +273,7 @@ func pick_up(box: ShippingBox) -> void:
 		return
 	held = box
 	box.set_held(true)
-	_hold_offset = Vector3(0.0, -0.34 - box.size.y * 0.35, -0.42 - box.size.z * 0.5)
+	_hold_offset = Vector3(0.0, -0.62 - box.size.y * 0.25, -0.5 - box.size.z * 0.5)
 	Sfx.play_at("box_pick", box.global_position)
 	held_changed.emit(box)
 
@@ -312,9 +312,9 @@ func _update_held(delta: float) -> void:
 		held_changed.emit(null)
 		return
 	var yaw_basis := Basis(Vector3.UP, _yaw)
-	var pitch_follow := clampf(_pitch, deg_to_rad(-35), deg_to_rad(30)) * 0.55
+	var pitch_follow := clampf(_pitch, deg_to_rad(-40), deg_to_rad(30)) * 0.4
 	var off := _hold_offset
-	off.y += sin(pitch_follow) * 0.5
+	off.y += sin(pitch_follow) * 0.45
 	var target_pos := head.global_position + yaw_basis * off
 	var target_basis := yaw_basis * Basis(Vector3.RIGHT, pitch_follow * 0.25)
 	var t := held.global_transform

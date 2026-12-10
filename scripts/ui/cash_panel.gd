@@ -90,5 +90,5 @@ func _confirm() -> void:
 	if register.submit_change(_sum()):
 		closed.emit()
 	else:
-		var diff := _sum() - register.change_due()
+		var diff: float = _sum() - float(register.change_due())
 		_msg.text = tr("CASH_WRONG_OVER") % UIKit.money(diff) if diff > 0 else tr("CASH_WRONG_UNDER") % UIKit.money(-diff)

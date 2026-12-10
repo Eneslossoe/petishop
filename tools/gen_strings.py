@@ -238,7 +238,7 @@ def main():
     keys = [k for k, _, _ in S]
     assert len(keys) == len(set(keys)), "duplicate keys"
     with open(os.path.join(ROOT, "localization", "strings.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["keys", "en", "tr"])
         for row in S:
             w.writerow(row)
