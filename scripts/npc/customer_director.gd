@@ -75,7 +75,8 @@ func spawn() -> Customer:
 	c.setup(_avatars[randi() % _avatars.size()], make_plan(), register(), self)
 	var p := point("CustomerSpawn") if randf() < 0.5 else point("CustomerExit")
 	c.position = p + Vector3(randf_range(-0.6, 0.6), 0, randf_range(-0.8, 0.8))
-	get_tree().current_scene.add_child(c)
+	# shoppers belong to this store: they go away with it
+	(get_parent() if get_parent() else get_tree().current_scene).add_child(c)
 	Game.stats.customers += 1
 	return c
 

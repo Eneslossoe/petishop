@@ -112,6 +112,17 @@ func _arrived() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	# the store went away under us (back to the menu): nothing left to do
+	if not is_instance_valid(director) or not director.is_inside_tree():
+		queue_free()
+		return
+	# the checkout was stored away mid-visit: nobody can pay, so head out
+	if (not is_instance_valid(register) or not register.is_inside_tree()) and state not in [State.LEAVING, State.DONE]:
+		register = null
+		basket.clear()
+		state = State.LEAVING
+		_route = [director.point("EntranceInside"), director.point("EntranceOutside"), director.point("CustomerExit")]
+		_go(_route.pop_front())
 	if _bubble_t > 0.0:
 		_bubble_t -= delta
 		if _bubble_t <= 0.0:
@@ -334,7 +345,8 @@ func _walk_out(text: String) -> void:
 		say(text)
 		Game.stats.walkouts += 1
 		Game.change_reputation(-1.5)
-	register.leave_queue(self)
+	if is_instance_valid(register):
+		register.leave_queue(self)
 	state = State.LEAVING
 	_route = [director.point("EntranceInside"), director.point("EntranceOutside"), director.point("CustomerExit")]
 	_go(_route.pop_front())
