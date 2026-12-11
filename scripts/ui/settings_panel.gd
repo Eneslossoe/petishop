@@ -169,6 +169,7 @@ func _controls() -> VBoxContainer:
 	_row(p, tr("SET_SENSITIVITY"), _slider(Settings.mouse_sensitivity, 0.03, 0.4, 0.005, func(x): Settings.mouse_sensitivity = x, "%.2f", 1.0))
 	_row(p, tr("SET_INVERT_Y"), _check(Settings.invert_y, func(b): Settings.invert_y = b))
 	var sc := ScrollContainer.new()
+	TouchScroll.register(sc)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var g := GridContainer.new()

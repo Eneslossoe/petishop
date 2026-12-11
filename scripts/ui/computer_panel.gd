@@ -16,22 +16,30 @@ var _price_edits: Dictionary = {}
 var _money_l: Label
 var _animal_box: VBoxContainer
 var _animal_filter := ""
+var _compact := false
 
 
 func setup(_hud: Node, _data: Variant) -> void:
+	_compact = UIKit.compact()
 	var m := UIKit.modal(1440, 820)
 	add_child(m[0])
 	var v: VBoxContainer = m[1]
 	var head := HBoxContainer.new()
-	head.add_child(UIKit.brand(30))
-	head.add_child(UIKit.label(tr("PC_TITLE"), 20, UIKit.DIM, UIKit.F_SEMI))
+	head.add_theme_constant_override("separation", 12)
+	head.add_child(UIKit.brand(24 if _compact else 30))
+	var title := UIKit.label(tr("PC_TITLE"), 17 if _compact else 20, UIKit.DIM, UIKit.F_SEMI)
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(title)
 	head.add_child(UIKit.hspacer())
 	_money_l = UIKit.label(UIKit.money(Game.money), 22, UIKit.TEXT, UIKit.F_SEMI)
+	_money_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_money_l)
-	head.add_child(UIKit.label("  " + Game.clock_text(), 20, UIKit.DIM, UIKit.F_MONO))
+	var clock := UIKit.label(Game.clock_text(), 20, UIKit.DIM, UIKit.F_MONO)
+	clock.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(clock)
 	if Settings.touch_active():
 		var cb := UIKit.button(tr("UI_CLOSE"))
-		cb.custom_minimum_size = Vector2(120, 52)
+		cb.custom_minimum_size = Vector2(110, 46) if _compact else Vector2(120, 52)
 		cb.pressed.connect(func(): closed.emit())
 		head.add_child(cb)
 	else:
@@ -70,27 +78,17 @@ func _build_order_tab() -> void:
 	root.name = tr("PC_TAB_ORDER")
 	root.add_theme_constant_override("separation", 18)
 	_tabs.add_child(root)
+	root.add_theme_constant_override("separation", 12 if _compact else 18)
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_theme_constant_override("separation", 6 if _compact else 10)
 	root.add_child(left)
-	var fh := _filter_row()
-	var all := UIKit.button(tr("PC_ALL"))
-	all.toggle_mode = true
-	all.button_pressed = true
-	var group := ButtonGroup.new()
-	all.button_group = group
-	all.pressed.connect(func(): _filter = ""; _fill_catalog())
-	fh.add_child(all)
+	var cats: Array = [["", tr("PC_ALL")]]
 	for cat in Catalog.categories:
-		var b := UIKit.button(Catalog.category_name(cat))
-		b.toggle_mode = true
-		b.button_group = group
-		b.pressed.connect(_set_filter.bind(cat))
-		fh.add_child(b)
-	left.add_child(fh)
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		cats.append([cat, Catalog.category_name(cat)])
+	left.add_child(UIKit.chip_filter(cats, _set_filter))
+	left.add_child(_catalog_row(null, true))
+	var sc := UIKit.scroll()
 	left.add_child(sc)
 	_catalog_box = VBoxContainer.new()
 	_catalog_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -98,17 +96,17 @@ func _build_order_tab() -> void:
 	sc.add_child(_catalog_box)
 	_fill_catalog()
 	# cart
-	var right := UIKit.panel(16, Color(0.045, 0.048, 0.055, 1.0))
-	right.custom_minimum_size.x = 360
+	var right := UIKit.panel(12 if _compact else 16, Color(0.045, 0.048, 0.055, 1.0))
+	right.custom_minimum_size.x = 300 if _compact else 380
 	root.add_child(right)
 	var rv := VBoxContainer.new()
+	rv.add_theme_constant_override("separation", 6)
 	right.add_child(rv)
 	rv.add_child(UIKit.caption(tr("PC_CART")))
-	var csc := ScrollContainer.new()
-	csc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	csc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var csc := UIKit.scroll()
 	_cart_box = VBoxContainer.new()
 	_cart_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cart_box.add_theme_constant_override("separation", 8)
 	csc.add_child(_cart_box)
 	rv.add_child(csc)
 	rv.add_child(UIKit.hsep())
@@ -117,10 +115,10 @@ func _build_order_tab() -> void:
 	_cart_total = UIKit.label("", 22, UIKit.TEXT, UIKit.F_SEMI)
 	rv.add_child(_cart_total)
 	_order_btn = UIKit.button(tr("PC_PLACE_ORDER"), true)
-	_order_btn.custom_minimum_size.y = 50
+	_order_btn.custom_minimum_size.y = 48
 	_order_btn.pressed.connect(_place_order)
 	rv.add_child(_order_btn)
-	rv.add_child(UIKit.spacer(6))
+	rv.add_child(UIKit.spacer(2 if _compact else 6))
 	rv.add_child(UIKit.caption(tr("PC_DELIVERIES")))
 	_deliveries = VBoxContainer.new()
 	rv.add_child(_deliveries)
@@ -149,8 +147,6 @@ func _fill_catalog() -> void:
 	for c in _catalog_box.get_children():
 		c.queue_free()
 	var counts := _stock_counts()
-	var head := _row(["", tr("PC_COL_PRODUCT"), tr("PC_COL_BOX"), tr("PC_COL_COST"), tr("PC_COL_STOCK"), ""], true)
-	_catalog_box.add_child(head)
 	for sku in Catalog.order:
 		var p := Catalog.get_product(sku)
 		if _filter != "" and p.category != _filter:
@@ -159,62 +155,81 @@ func _fill_catalog() -> void:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(1, 1, 1, 0.025)
 		sb.set_corner_radius_all(4)
-		sb.set_content_margin_all(8)
+		sb.set_content_margin_all(6 if _compact else 8)
 		row.add_theme_stylebox_override("panel", sb)
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 14)
-		row.add_child(h)
-		var thumb := TextureRect.new()
-		thumb.texture = Catalog.thumbnail(sku)
-		thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		thumb.custom_minimum_size = Vector2(54, 54)
-		h.add_child(thumb)
-		var nv := VBoxContainer.new()
-		nv.add_theme_constant_override("separation", 0)
-		nv.custom_minimum_size.x = 330
-		var nl := UIKit.label(Catalog.display_name(sku), 16, UIKit.TEXT, UIKit.F_SEMI)
-		nl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		nv.add_child(nl)
-		var sl := UIKit.label("%s · %s" % [Catalog.category_name(p.category), tr("PC_SELLS_FOR") % UIKit.money(Game.price_of(sku))], 14, UIKit.DIM)
-		sl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		nv.add_child(sl)
-		h.add_child(nv)
-		h.add_child(_cell("×%d" % Catalog.per_box(sku), 90))
-		h.add_child(_cell(UIKit.money(Catalog.box_cost(sku)), 120))
-		h.add_child(_cell("%d / %d" % [counts.shelf.get(sku, 0), counts.back.get(sku, 0)], 110))
-		var add := UIKit.button(tr("PC_ADD"))
-		add.pressed.connect(_add_to_cart.bind(sku, 1))
-		h.add_child(add)
+		row.add_child(_catalog_row(sku, false, counts))
 		_catalog_box.add_child(row)
 
 
-## Category buttons wrap onto a second line on narrow screens instead of
-## widening the panel past the screen edge.
-func _filter_row() -> HFlowContainer:
-	var f := HFlowContainer.new()
-	f.add_theme_constant_override("h_separation", 6)
-	f.add_theme_constant_override("v_separation", 6)
-	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	return f
+## Column widths of the supplier list: [thumb, name (min, it takes the rest), per
+## box, box price, stock, add]. Only the name column stretches, so a row always
+## fits the panel and never needs scrolling sideways.
+func _catalog_widths() -> Array:
+	return [44, 130, 62, 92, 86, 84] if _compact else [54, 260, 80, 120, 100, 96]
+
+
+## One supplier row, or the column header for it (sku == null). The header lines
+## up with the rows: same widths, plus the row's inner margin.
+func _catalog_row(sku: Variant, header: bool, counts := {}) -> HBoxContainer:
+	var w := _catalog_widths()
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10 if _compact else 14)
+	if header:
+		var pad := 6 if _compact else 8
+		var inner := MarginContainer.new()
+		var cols := ["", tr("PC_COL_PRODUCT"), tr("PC_COL_BOX"), tr("PC_COL_COST"), tr("PC_COL_STOCK"), ""]
+		for i in cols.size():
+			var l := UIKit.caption(cols[i])
+			l.custom_minimum_size.x = w[i]
+			l.clip_text = true
+			if i == 1:
+				l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			h.add_child(l)
+		inner.add_theme_constant_override("margin_left", pad)
+		inner.add_theme_constant_override("margin_right", pad)
+		var hb := HBoxContainer.new()
+		hb.add_child(inner)
+		inner.add_child(h)
+		inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		return hb
+	var id: String = sku
+	var p := Catalog.get_product(id)
+	var thumb := TextureRect.new()
+	thumb.texture = Catalog.thumbnail(id)
+	thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	thumb.custom_minimum_size = Vector2(w[0], w[0])
+	h.add_child(thumb)
+	var nv := VBoxContainer.new()
+	nv.add_theme_constant_override("separation", 0)
+	nv.custom_minimum_size.x = w[1]
+	nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var nl := UIKit.label(Catalog.display_name(id), 16, UIKit.TEXT, UIKit.F_SEMI)
+	nl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nv.add_child(nl)
+	var sl := UIKit.label(tr("PC_SELLS_FOR") % UIKit.money(Game.price_of(id)) if _compact else
+		"%s · %s" % [Catalog.category_name(p.category), tr("PC_SELLS_FOR") % UIKit.money(Game.price_of(id))], 14, UIKit.DIM)
+	sl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nv.add_child(sl)
+	h.add_child(nv)
+	h.add_child(_cell("×%d" % Catalog.per_box(id), w[2]))
+	h.add_child(_cell(UIKit.money(Catalog.box_cost(id)), w[3]))
+	h.add_child(_cell("%d / %d" % [counts.shelf.get(id, 0), counts.back.get(id, 0)], w[4]))
+	var add := UIKit.button(tr("PC_ADD"))
+	add.custom_minimum_size = Vector2(w[5], 44)
+	add.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	add.pressed.connect(_add_to_cart.bind(id, 1))
+	h.add_child(add)
+	return h
 
 
 func _cell(text: String, w: int) -> Label:
 	var l := UIKit.label(text, 16, UIKit.TEXT, UIKit.F_MONO)
 	l.custom_minimum_size.x = w
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.clip_text = true
 	return l
-
-
-func _row(cols: Array, header := false) -> HBoxContainer:
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 14)
-	var widths := [62, 330, 90, 120, 110, 80]
-	for i in cols.size():
-		var l := UIKit.caption(cols[i]) if header else UIKit.label(cols[i], 15)
-		l.custom_minimum_size.x = widths[i]
-		h.add_child(l)
-	return h
 
 
 func _add_to_cart(sku: String, n: int) -> void:
@@ -236,25 +251,37 @@ func _refresh_cart() -> void:
 		c.queue_free()
 	var sub := 0.0
 	for sku in _cart:
-		var h := HBoxContainer.new()
+		# name on its own line (it used to be cut to a few letters), controls below
+		var line := VBoxContainer.new()
+		line.add_theme_constant_override("separation", 2)
 		var l := UIKit.label(Catalog.display_name(sku), 15)
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		l.clip_text = true
-		h.add_child(l)
+		line.add_child(l)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 6)
 		var minus := UIKit.button("−")
+		minus.custom_minimum_size = Vector2(48, 40)
 		minus.pressed.connect(_add_to_cart.bind(sku, -1))
 		h.add_child(minus)
-		h.add_child(UIKit.label("%d" % _cart[sku], 16, UIKit.TEXT, UIKit.F_MONO))
+		var n := UIKit.label("%d" % _cart[sku], 17, UIKit.TEXT, UIKit.F_MONO)
+		n.custom_minimum_size.x = 34
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(n)
 		var plus := UIKit.button("+")
+		plus.custom_minimum_size = Vector2(48, 40)
 		plus.pressed.connect(_add_to_cart.bind(sku, 1))
 		h.add_child(plus)
 		var cost: float = Catalog.box_cost(sku) * int(_cart[sku])
 		sub += cost
-		var cl := UIKit.label(UIKit.money(cost), 15, UIKit.DIM, UIKit.F_MONO)
-		cl.custom_minimum_size.x = 90
+		var cl := UIKit.label(UIKit.money(cost), 16, UIKit.DIM, UIKit.F_MONO)
+		cl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		h.add_child(cl)
-		_cart_box.add_child(h)
+		line.add_child(h)
+		_cart_box.add_child(line)
 	if _cart.is_empty():
 		_cart_box.add_child(UIKit.label(tr("PC_CART_EMPTY"), 15, UIKit.FAINT))
 	var fee := Game.delivery_fee(_lines())
@@ -290,31 +317,16 @@ func _build_furniture_tab() -> void:
 	var root := VBoxContainer.new()
 	root.name = tr("PC_TAB_FURNITURE")
 	_tabs.add_child(root)
-	var fh := _filter_row()
-	var group := ButtonGroup.new()
-	var all := UIKit.button(tr("PC_ALL"))
-	all.toggle_mode = true
-	all.button_pressed = true
-	all.button_group = group
-	all.pressed.connect(func(): _furn_filter = ""; _fill_furniture())
-	fh.add_child(all)
+	root.add_theme_constant_override("separation", 6 if _compact else 10)
+	var cats: Array = [["", tr("PC_ALL")]]
 	for cat in Catalog.furniture_categories:
-		var has_any := false
 		for id in Catalog.furniture_order:
 			if Catalog.furniture_def(id).get("category", "") == cat:
-				has_any = true
-		if not has_any:
-			continue
-		var b := UIKit.button(tr("FURN_CAT_" + String(cat).to_upper()))
-		b.toggle_mode = true
-		b.button_group = group
-		b.pressed.connect(func(): _furn_filter = cat; _fill_furniture())
-		fh.add_child(b)
-	root.add_child(fh)
-	root.add_child(UIKit.para(tr("PC_FURNITURE_HINT") % Settings.key_label("build"), 15, UIKit.DIM))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+				cats.append([cat, tr("FURN_CAT_" + String(cat).to_upper())])
+				break
+	root.add_child(UIKit.chip_filter(cats, func(c: String): _furn_filter = c; _fill_furniture()))
+	root.add_child(UIKit.para(tr("PC_FURNITURE_HINT") % Settings.key_label("build"), 14 if _compact else 15, UIKit.DIM))
+	var sc := UIKit.scroll()
 	root.add_child(sc)
 	_furn_box = VBoxContainer.new()
 	_furn_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -337,10 +349,10 @@ func _fill_furniture() -> void:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(1, 1, 1, 0.025)
 		sb.set_corner_radius_all(4)
-		sb.set_content_margin_all(10)
+		sb.set_content_margin_all(6 if _compact else 10)
 		row.add_theme_stylebox_override("panel", sb)
 		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 16)
+		h.add_theme_constant_override("separation", 10 if _compact else 16)
 		row.add_child(h)
 		var thumb_path := "res://assets/ui/furniture/%s.png" % id
 		if ResourceLoader.exists(thumb_path):
@@ -348,7 +360,7 @@ func _fill_furniture() -> void:
 			t.texture = load(thumb_path)
 			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			t.custom_minimum_size = Vector2(96, 96)
+			t.custom_minimum_size = Vector2(64, 64) if _compact else Vector2(96, 96)
 			h.add_child(t)
 		var nv := VBoxContainer.new()
 		nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -362,13 +374,13 @@ func _fill_furniture() -> void:
 		h.add_child(nv)
 		var owned := Game.furniture_total(id)
 		var own_l := UIKit.label(tr("PC_OWNED") % owned if owned > 0 else "", 15, UIKit.DIM)
-		own_l.custom_minimum_size.x = 120
+		own_l.custom_minimum_size.x = 84 if _compact else 120
 		own_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(own_l)
-		var price := _cell(UIKit.money(float(d.price)), 120)
+		var price := _cell(UIKit.money(float(d.price)), 100 if _compact else 120)
 		h.add_child(price)
 		var buy := UIKit.button(tr("PC_BUY"), true)
-		buy.custom_minimum_size = Vector2(120, 44)
+		buy.custom_minimum_size = Vector2(110 if _compact else 120, 44)
 		buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		buy.disabled = not Game.can_buy_furniture(id) or not Game.can_afford(float(d.price))
 		if not Game.can_buy_furniture(id):
@@ -388,25 +400,13 @@ func _build_animals_tab() -> void:
 	var root := VBoxContainer.new()
 	root.name = tr("PC_TAB_ANIMALS")
 	_tabs.add_child(root)
-	var fh := _filter_row()
-	var group := ButtonGroup.new()
-	var all := UIKit.button(tr("PC_ALL"))
-	all.toggle_mode = true
-	all.button_pressed = true
-	all.button_group = group
-	all.pressed.connect(func(): _animal_filter = ""; _fill_animals())
-	fh.add_child(all)
+	root.add_theme_constant_override("separation", 6 if _compact else 10)
+	var groups: Array = [["", tr("PC_ALL")]]
 	for g in Catalog.animal_groups:
-		var b := UIKit.button(Catalog.animal_group_name(g))
-		b.toggle_mode = true
-		b.button_group = group
-		b.pressed.connect(func(): _animal_filter = g; _fill_animals())
-		fh.add_child(b)
-	root.add_child(fh)
-	root.add_child(UIKit.para(tr("PC_ANIMALS_HINT"), 15, UIKit.DIM))
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		groups.append([g, Catalog.animal_group_name(g)])
+	root.add_child(UIKit.chip_filter(groups, func(g: String): _animal_filter = g; _fill_animals()))
+	root.add_child(UIKit.para(tr("PC_ANIMALS_HINT"), 14 if _compact else 15, UIKit.DIM))
+	var sc := UIKit.scroll()
 	root.add_child(sc)
 	_animal_box = VBoxContainer.new()
 	_animal_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -428,10 +428,10 @@ func _fill_animals() -> void:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(1, 1, 1, 0.025)
 		sb.set_corner_radius_all(4)
-		sb.set_content_margin_all(10)
+		sb.set_content_margin_all(6 if _compact else 10)
 		row.add_theme_stylebox_override("panel", sb)
 		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 16)
+		h.add_theme_constant_override("separation", 10 if _compact else 16)
 		row.add_child(h)
 		var thumb := Catalog.thumbnail("an_" + id)
 		if thumb:
@@ -439,7 +439,7 @@ func _fill_animals() -> void:
 			t.texture = thumb
 			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			t.custom_minimum_size = Vector2(84, 84)
+			t.custom_minimum_size = Vector2(60, 60) if _compact else Vector2(84, 84)
 			h.add_child(t)
 		var nv := VBoxContainer.new()
 		nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -457,12 +457,12 @@ func _fill_animals() -> void:
 		h.add_child(nv)
 		var owned := Game.animals_owned(id)
 		var own_l := UIKit.label(tr("PC_IN_SHOP") % owned if owned > 0 else "", 15, UIKit.DIM)
-		own_l.custom_minimum_size.x = 120
+		own_l.custom_minimum_size.x = 84 if _compact else 120
 		own_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(own_l)
-		h.add_child(_cell(UIKit.money(float(sp.cost)), 120))
+		h.add_child(_cell(UIKit.money(float(sp.cost)), 100 if _compact else 120))
 		var buy := UIKit.button(tr("PC_BUY"), true)
-		buy.custom_minimum_size = Vector2(150, 44)
+		buy.custom_minimum_size = Vector2(130 if _compact else 150, 44)
 		buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		var why := _animal_block(id)
 		buy.disabled = why != "" or not Game.can_afford(float(sp.cost))
@@ -492,32 +492,43 @@ func _animal_block(id: String) -> String:
 
 # ------------------------------------------------------------------------- prices
 func _build_prices_tab() -> void:
-	var sc := ScrollContainer.new()
+	var sc := UIKit.scroll()
 	sc.name = tr("PC_TAB_PRICES")
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_tabs.add_child(sc)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 4)
 	sc.add_child(v)
+	# [name (min, stretches), unit cost, market, your price, margin]
+	var w := [190, 104, 104, 130, 74] if _compact else [360, 140, 140, 170, 120]
 	var hh := HBoxContainer.new()
-	for c in [[tr("PC_COL_PRODUCT"), 520], [tr("PRICE_UNIT_COST"), 140], [tr("PRICE_MARKET"), 140], [tr("PRICE_CURRENT"), 170], [tr("PC_COL_MARGIN"), 140]]:
-		var l := UIKit.caption(c[0])
-		l.custom_minimum_size.x = c[1]
+	hh.add_theme_constant_override("separation", 12)
+	var heads := [tr("PC_COL_PRODUCT"), tr("PRICE_UNIT_COST"), tr("PRICE_MARKET"), tr("PRICE_CURRENT"), tr("PC_COL_MARGIN")]
+	for i in heads.size():
+		var l := UIKit.caption(heads[i])
+		l.custom_minimum_size.x = w[i]
+		l.clip_text = true
+		if i == 0:
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hh.add_child(l)
 	v.add_child(hh)
 	for sku in Catalog.order:
 		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 12)
 		var n := UIKit.label(Catalog.display_name(sku), 16)
-		n.custom_minimum_size.x = 520
+		n.custom_minimum_size.x = w[0]
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(n)
-		h.add_child(_cell(UIKit.money(Catalog.unit_cost(sku)), 140))
-		h.add_child(_cell(UIKit.money(Catalog.market_price(sku)), 140))
+		h.add_child(_cell(UIKit.money(Catalog.unit_cost(sku)), w[1]))
+		h.add_child(_cell(UIKit.money(Catalog.market_price(sku)), w[2]))
 		var e := LineEdit.new()
 		e.text = "%.2f" % Game.price_of(sku)
-		e.custom_minimum_size.x = 150
+		e.custom_minimum_size = Vector2(w[3], 44 if _compact else 0)
 		e.add_theme_font_override("font", UIKit.F_MONO)
-		var margin := _cell("", 140)
+		e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER_DECIMAL
+		var margin := _cell("", w[4])
 		var upd := func():
 			var p := maxf(0.01, e.text.to_float())
 			margin.text = "%.0f%%" % ((p - Catalog.unit_cost(sku)) / p * 100.0)
@@ -526,50 +537,59 @@ func _build_prices_tab() -> void:
 		e.text_submitted.connect(func(t): Game.set_price(sku, t.to_float()))
 		e.focus_exited.connect(func(): Game.set_price(sku, e.text.to_float()))
 		upd.call()
-		var spacer := Control.new()
-		spacer.custom_minimum_size.x = 20
 		h.add_child(e)
-		h.add_child(spacer)
 		h.add_child(margin)
 		v.add_child(h)
 
 
 # ------------------------------------------------------------------------- stock
 func _build_stock_tab() -> void:
-	var sc := ScrollContainer.new()
+	var sc := UIKit.scroll()
 	sc.name = tr("PC_TAB_STOCK")
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_tabs.add_child(sc)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 4)
 	sc.add_child(v)
 	var counts := _stock_counts()
+	var w := [200, 130, 130, 130] if _compact else [400, 180, 180, 180]
 	var hh := HBoxContainer.new()
-	for c in [[tr("PC_COL_PRODUCT"), 560], [tr("PC_ON_SHELVES"), 180], [tr("PC_IN_STOREROOM"), 180], [tr("PC_SOLD_TODAY"), 180]]:
-		var l := UIKit.caption(c[0])
-		l.custom_minimum_size.x = c[1]
+	hh.add_theme_constant_override("separation", 12)
+	var heads := [tr("PC_COL_PRODUCT"), tr("PC_ON_SHELVES"), tr("PC_IN_STOREROOM"), tr("PC_SOLD_TODAY")]
+	for i in heads.size():
+		var l := UIKit.caption(heads[i])
+		l.custom_minimum_size.x = w[i]
+		l.clip_text = true
+		if i == 0:
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hh.add_child(l)
 	v.add_child(hh)
 	for sku in Catalog.order:
 		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 12)
 		var n := UIKit.label(Catalog.display_name(sku), 16)
-		n.custom_minimum_size.x = 560
+		n.custom_minimum_size.x = w[0]
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		h.add_child(n)
 		var on_shelf: int = counts.shelf.get(sku, 0)
-		var sh := _cell(str(on_shelf), 180)
+		var sh := _cell(str(on_shelf), w[1])
 		if on_shelf == 0:
 			sh.add_theme_color_override("font_color", UIKit.BAD)
 		h.add_child(sh)
-		h.add_child(_cell(str(counts.back.get(sku, 0)), 180))
-		h.add_child(_cell(str(Game.stats.best_seller.get(sku, 0)), 180))
+		h.add_child(_cell(str(counts.back.get(sku, 0)), w[2]))
+		h.add_child(_cell(str(Game.stats.best_seller.get(sku, 0)), w[3]))
 		v.add_child(h)
 
 
 # ------------------------------------------------------------------------- finance
 func _build_finance_tab() -> void:
+	var sc := UIKit.scroll()
+	sc.name = tr("PC_TAB_FINANCE")
+	_tabs.add_child(sc)
 	var v := VBoxContainer.new()
-	v.name = tr("PC_TAB_FINANCE")
-	_tabs.add_child(v)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(v)
 	var s := Game.stats
 	var grid := GridContainer.new()
 	grid.columns = 2

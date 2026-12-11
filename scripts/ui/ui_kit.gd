@@ -145,6 +145,68 @@ static func keycap(text: String) -> PanelContainer:
 	return p
 
 
+## True on short screens (a phone held sideways): panels drop padding, category
+## filters become one sliding strip and list rows tighten up.
+static func compact() -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or tree.root == null:
+		return false
+	return tree.root.get_visible_rect().size.y < 800.0
+
+
+## A list that never scrolls sideways and follows a finger dragged anywhere on its
+## rows, buttons included (see TouchScroll).
+static func scroll(horizontal := false) -> ScrollContainer:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if horizontal else ScrollContainer.SCROLL_MODE_DISABLED
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	TouchScroll.register(sc)
+	return sc
+
+
+## Category chips. Roomy screens wrap them onto as many lines as they need; compact
+## ones keep a single line that slides sideways under the finger, so the list
+## below keeps the height.
+## items: [[key, label], ...]; the first one starts selected.
+static func chip_filter(items: Array, on_pick: Callable) -> Control:
+	var group := ButtonGroup.new()
+	var holder: Container
+	var out: Control
+	if compact():
+		var sc := ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.set_meta("chip_strip", true)
+		TouchScroll.register(sc)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 6)
+		sc.add_child(h)
+		holder = h
+		out = sc
+	else:
+		var f := HFlowContainer.new()
+		f.add_theme_constant_override("h_separation", 6)
+		f.add_theme_constant_override("v_separation", 6)
+		f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		holder = f
+		out = f
+	for i in items.size():
+		var b := button(String(items[i][1]))
+		b.toggle_mode = true
+		b.button_group = group
+		b.button_pressed = i == 0
+		if compact():
+			b.custom_minimum_size.y = 44
+		var key: Variant = items[i][0]
+		b.pressed.connect(func(): on_pick.call(key))
+		holder.add_child(b)
+	if out is ScrollContainer:
+		# the strip is exactly one chip tall
+		out.custom_minimum_size.y = holder.get_combined_minimum_size().y
+	return out
+
+
 static func hsep() -> HSeparator:
 	return HSeparator.new()
 
@@ -178,6 +240,10 @@ static func modal(width := 720, height := 0) -> Array:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_to_group(TouchScroll.MODAL_GROUP)
+	# phones held sideways have little height to spare: thinner frame, tighter rows
+	var pad := 14 if compact() else 26
+	var gap := 8 if compact() else 12
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.45)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -185,24 +251,25 @@ static func modal(width := 720, height := 0) -> Array:
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
-	var p := panel(26)
+	var p := panel(pad)
 	center.add_child(p)
 	var frame := VBoxContainer.new()
-	frame.add_theme_constant_override("separation", 12)
+	frame.add_theme_constant_override("separation", gap)
 	p.add_child(frame)
 	# header row(s) stay fixed above the scrolling content so the close button is
 	# always on screen (see header() / top_of())
 	var top := VBoxContainer.new()
-	top.add_theme_constant_override("separation", 12)
+	top.add_theme_constant_override("separation", gap)
 	frame.add_child(top)
 	# content scrolls when the screen is smaller than the panel (phones, small windows)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	TouchScroll.register(sc)
 	frame.add_child(sc)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
+	v.add_theme_constant_override("separation", gap)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.add_child(v)
@@ -215,8 +282,9 @@ static func modal(width := 720, height := 0) -> Array:
 		var space := root.size
 		if space.x < 10.0 or space.y < 10.0:
 			space = root.get_viewport_rect().size
-		var top_h := top.get_combined_minimum_size().y + 12.0 if top.get_child_count() > 0 else 0.0
-		var avail := space - Vector2(52 + 24, 52 + 24 + top_h)
+		var top_h := top.get_combined_minimum_size().y + gap if top.get_child_count() > 0 else 0.0
+		var edge := 2.0 * pad + (8.0 if pad < 20 else 24.0)
+		var avail := space - Vector2(edge, edge + top_h)
 		var need := v.get_combined_minimum_size()
 		if need.x > avail.x:
 			_wrap_long_labels(v, avail.x)

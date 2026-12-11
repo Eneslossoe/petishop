@@ -111,6 +111,7 @@ func _build() -> void:
 	# the menu column scrolls and centres itself, so it fits a phone held sideways too
 	var touch := Settings.touch_active()
 	var scroll := ScrollContainer.new()
+	TouchScroll.register(scroll)
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_ui.add_child(scroll)

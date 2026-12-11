@@ -30,6 +30,7 @@ func setup(hud: Node, _data: Variant) -> void:
 		grid.add_child(_card(id, n))
 	if any:
 		var sc := ScrollContainer.new()
+		TouchScroll.register(sc)
 		sc.custom_minimum_size.y = 420
 		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		sc.add_child(grid)

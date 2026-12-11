@@ -53,6 +53,10 @@ func _ready() -> void:
 					tabs.current_tab = i
 					await frames(4)
 					_check_panel(hud._panel, screen, "%s computer/%s" % [tag, tabs.get_tab_title(i)])
+					if i == 0:
+						# the supplier list keeps most of the height (filters used to eat it)
+						var list: Control = hud._panel._catalog_box.get_parent()
+						check(list.size.y >= screen.size.y * 0.5, "%s supplier list height %.0f of %.0f" % [tag, list.size.y, screen.size.y])
 			else:
 				_check_panel(hud._panel, screen, "%s %s" % [tag, name])
 			hud.close_panel()
@@ -107,7 +111,7 @@ func _check_panel(root: Control, screen: Rect2, what: String) -> void:
 	var off: Array = []
 	for b in root.find_children("*", "BaseButton", true, false):
 		var btn := b as Control
-		if not btn.is_visible_in_tree():
+		if not btn.is_visible_in_tree() or _in_chip_strip(btn):
 			continue
 		var br := btn.get_global_rect()
 		if br.end.x > r.end.x + 1 or br.position.x < r.position.x - 1:
@@ -115,3 +119,22 @@ func _check_panel(root: Control, screen: Rect2, what: String) -> void:
 			off.append(btn.get("text") if btn.get("text") else btn.name)
 	check(inside and off.is_empty(), "%s fits (%.0fx%.0f in %.0fx%.0f)%s" % [what, r.size.x, r.size.y,
 		screen.size.x, screen.size.y, "" if off.is_empty() else " off-screen: " + str(off.slice(0, 5))])
+	# nothing may need scrolling sideways (category strips slide on purpose)
+	var wide: Array = []
+	for n in root.find_children("*", "ScrollContainer", true, false):
+		var sc := n as ScrollContainer
+		if not sc.is_visible_in_tree() or sc.has_meta("chip_strip"):
+			continue
+		var hb := sc.get_h_scroll_bar()
+		if hb.max_value - hb.page > 2.0:
+			wide.append("%s +%.0fpx" % [sc.get_parent().name, hb.max_value - hb.page])
+	check(wide.is_empty(), "%s no sideways scrolling%s" % [what, "" if wide.is_empty() else ": " + str(wide)])
+
+
+func _in_chip_strip(c: Node) -> bool:
+	var n := c.get_parent()
+	while n:
+		if n.has_meta("chip_strip"):
+			return true
+		n = n.get_parent()
+	return false
